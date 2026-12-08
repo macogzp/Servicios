@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16181b">
+<title>Servicios</title>
+<style>
+:root{--bg:#f3f3f1;--card:#fff;--ink:#16181b;--mut:#5b6068;--line:#e3e4e6;--acc:#d9480f;--ok:#1f7a4d;--warn:#b7791f;--bad:#c53030;--dark:#16181b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:10px}
+.top .veh{flex:1;min-width:0;background:none;border:0;color:#fff;text-align:left;padding:4px 0;display:flex;flex-direction:column}
+.top .veh b{font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .veh span{font-size:13px;color:#b9bdc4}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:#2a2d32;color:#fff;display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px}
+main{padding:14px 14px calc(env(safe-area-inset-bottom) + 150px);max-width:720px;margin:0 auto}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:10px 0 12px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--acc);font-weight:700}
+.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:6;border:0;border-radius:16px;background:var(--acc);color:#fff;font-weight:700;padding:14px 20px;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.km{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.km .n{font-size:38px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.km small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.btn{border:0;border-radius:12px;padding:12px 16px;min-height:44px;font-weight:700;background:var(--dark);color:#fff}
+.btn.acc{background:var(--acc)}.btn.lt{background:#eceded;color:var(--ink)}.btn.red{background:#fde8e8;color:var(--bad)}
+.btn.full{width:100%}
+.next{background:var(--dark);color:#fff}
+.next .lbl{font-size:13px;color:#b9bdc4}
+.next h2{margin:4px 0 2px;font-size:24px;line-height:1.15}
+.next p{margin:0;color:#e4e6ea}
+.h{font-size:13px;font-weight:700;color:var(--mut);margin:18px 4px 8px}
+.plan{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.plan .r1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.plan b{font-size:16px}
+.plan .d{color:var(--mut);font-size:14px;margin-top:4px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;flex:none}
+.p-ok{background:#e3f4ea;color:var(--ok)}.p-warn{background:#fdf1dc;color:#8a5a12}.p-bad{background:#fde8e8;color:var(--bad)}.p-none{background:#eceded;color:var(--mut)}
+.bar{height:6px;background:#eceded;border-radius:6px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.hist{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
+.hist .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.hist .s{color:var(--mut);font-size:14px;margin-top:3px}
+.empty{text-align:center;color:var(--mut);padding:40px 20px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.sheet h3{margin:0 0 12px;font-size:20px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 4px}
+input.i,select.i,textarea.i{width:100%;min-height:46px;border:1px solid #cfd2d6;border-radius:12px;padding:10px 12px;background:#fff;font-size:16px}
+textarea.i{min-height:120px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid #cfd2d6;background:#fff;border-radius:999px;padding:9px 14px;min-height:42px}
+.seg button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;margin-top:1px;accent-color:var(--acc);flex:none}
+.sub{margin:0 0 6px 34px}
+.sub .chk{padding:6px 0;border:0;font-size:15px}
+.acts{display:flex;gap:10px;margin-top:18px}.acts .btn{flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 140px);background:var(--dark);color:#fff;padding:10px 16px;border-radius:12px;z-index:40;font-size:14px;max-width:90vw}
+.vl{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;width:100%;background:#fff;text-align:left}
+.vl.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.vl .ic{width:40px;height:40px;border-radius:10px;background:#eceded;display:grid;place-items:center;flex:none}
+.vl .ic svg{width:24px;height:24px}
+.muted{color:var(--mut);font-size:14px}
+.brand{text-align:center;color:var(--mut);font-size:12px;margin-top:24px}
+.lec{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lec button{border:0;background:none;color:var(--bad);min-width:44px;min-height:32px}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="veh" id="vehBtn" aria-label="Cambiar de vehículo"><b id="vehNom">Servicios</b><span id="vehSub">Toca para elegir vehículo</span></button>
+  <button class="ib" id="cfgBtn" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div>
+<main id="main"></main>
+<button class="fab" id="fab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar servicio</button>
+<nav class="tabs" id="tabs">
+  <button data-tab="estado" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 18 0"/><path d="M12 12l4-4"/><path d="M3 16h18"/></svg>Estado</button>
+  <button data-tab="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Historial</button>
+  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Plan</button>
+</nav>
+<div id="modal"></div>
+<input type="file" id="fileIn" accept="application/json,.json" hidden>
+
+<script>
+{
+/* ================= Utilidades ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pad = n => String(n).padStart(2, '0');
+const hoyStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const parseD = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const dStr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const addMonths = (d, n) => { const x = new Date(d); const day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + n); const last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(day, last)); return x; };
+const diffDays = (a, b) => Math.round((parseD(dStr(b)) - parseD(dStr(a))) / 86400000);
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fFecha = d => { d = typeof d === 'string' ? parseD(d) : d; return d.getDate() + ' ' + MES[d.getMonth()] + ' ' + d.getFullYear(); };
+const fKm = n => Math.round(n).toLocaleString('en-US');
+const num = v => { const n = parseFloat(String(v).replace(/[, ]/g, '')); return isFinite(n) ? n : null; };
+const plugin = n => { try { return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[n]) || null; } catch (e) { return null; } };
+const nativo = () => { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; } };
+function toast(t) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2600); }
+
+/* ================= Tipos de vehículo ================= */
+const TIPOS = { moto: 'Moto', cuatri: 'Cuatrimoto', carro: 'Carro', pickup: 'Pickup', camion: 'Camión' };
+const COMB = { gasolina: 'Gasolina', diesel: 'Diésel' };
+const TRANS_MOTO = { cadena: 'Cadena', cvt: 'Automática (CVT)' };
+const TRANS_AUTO = { manual: 'Manual', auto: 'Automática' };
+const KMDIA = { moto: 30, cuatri: 10, carro: 60, pickup: 60, camion: 120 };
+const esMoto = t => t === 'moto' || t === 'cuatri';
+const ICON = {
+  moto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 17h6l3-6h-4l-2-3H8M15 6h3l1 5"/></svg>',
+  carro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+  camion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>'
+};
+const iconDe = t => esMoto(t) ? ICON.moto : (t === 'camion' ? ICON.camion : ICON.carro);
+
+/* ================= Plantillas de mantenimiento ================= */
+const P = (id, nombre, km, meses, items, incluye) => ({ id, nombre, km: km || null, meses: meses || null, items: (items || []).filter(Boolean), incluye: incluye || [], activo: true });
+
+function plantilla(t, c, tr) {
+  const d = c === 'diesel';
+  if (esMoto(t)) {
+    const cvt = tr === 'cvt', cu = t === 'cuatri';
+    const L = [
+      P('menor', 'Servicio menor', cu ? 1500 : 3000, 4, [
+        'Cambio de aceite de motor', 'Filtro de aceite (si lleva) o limpiar malla',
+        cvt ? 'Revisar banda y rodillos del CVT' : 'Limpiar, ajustar y lubricar la cadena',
+        'Limpiar filtro de aire', 'Revisar frenos (pastillas o zapatas y líquido)',
+        'Presión y desgaste de llantas', cvt ? 'Cable de acelerador' : 'Cables de acelerador y clutch', 'Luces, bocina y batería',
+        cu && 'Engrasar rótulas y puntas de eje', cu && 'Revisar guardapolvos de las flechas']),
+      P('mayor', 'Servicio mayor', cu ? 6000 : 12000, 12, [
+        'Todo el servicio menor', 'Bujía nueva', 'Filtro de aire nuevo', 'Calibrar válvulas',
+        'Limpiar carburador o cuerpo de aceleración', 'Revisar rodamientos de ruedas (catarinas) y de dirección',
+        'Revisar suspensión y retenes de horquilla', 'Revisar sistema de carga'], ['menor']),
+      P('frenos', 'Líquido de frenos', null, 24, ['Cambio completo y purga'])
+    ];
+    if (cvt) L.push(P('cvt', 'Banda CVT y rodillos', 15000, null, ['Banda de transmisión', 'Rodillos (pesos)', 'Revisar zapatas del embrague']),
+                     P('final', 'Aceite de transmisión final', 6000, 12, ['Cambio de aceite del engranaje final']));
+    else L.push(P('arrastre', 'Kit de arrastre', 20000, null, ['Cadena', 'Piñón', 'Corona (catarina trasera)']));
+    if (!cu) L.push(P('horquilla', 'Aceite de horquilla', 20000, 24, ['Cambio de aceite', 'Revisar retenes']));
+    return L;
+  }
+  if (t === 'camion') {
+    const L = [
+      P('menor', 'Servicio menor', d ? 8000 : 6000, 6, [
+        'Aceite de motor', 'Filtro(s) de aceite', d && 'Purgar trampa de agua y filtros de diésel',
+        'Engrase general: crucetas, pivotes, muelles y quinta rueda', 'Revisar y ajustar frenos',
+        'Purgar tanques de aire (si tiene frenos de aire)', 'Niveles: refrigerante, dirección y embrague',
+        'Llantas: presión, desgaste y tuercas', 'Ballestas, abrazaderas y amortiguadores', 'Luces y reflectivos',
+        'Escanear códigos (si es electrónico)']),
+      P('mayor', 'Servicio mayor', d ? 25000 : 20000, 12, [
+        'Todo el servicio menor', d ? 'Filtros de diésel primario y secundario' : 'Filtro de gasolina',
+        'Filtro de aire (primario y de seguridad)', 'Revisar aceite de caja y diferencial', 'Bandas y tensores',
+        d ? 'Revisar turbo e intercooler' : 'Bujías y encendido', 'Crucetas del cardán y soporte central',
+        'Alternador, motor de arranque y baterías', 'Secador de aire (si tiene frenos de aire)'], ['menor']),
+      P('catarinas', 'Servicio de catarinas', 30000, 12, ['Limpiar y engrasar rodamientos de rueda', 'Retenedores nuevos', 'Ajustar precarga', 'Revisar tambores y zapatas']),
+      P('caja', 'Aceite de caja de cambios', 80000, null, ['Cambio de aceite', 'Revisar respiradero']),
+      P('dif', 'Aceite de diferencial', 80000, null, ['Cambio de aceite', 'Revisar respiradero y retenes']),
+      P('refri', 'Refrigerante', null, 24, ['Cambio completo', 'Revisar mangueras y radiador']),
+      P('frenos', 'Líquido de frenos o embrague', null, 24, ['Si es hidráulico: cambio y purga'])
+    ];
+    if (d) L.push(P('valvulas', 'Calibración de válvulas', 60000, null, ['Ajuste de juego de válvulas', 'Empaque de tapa si hace falta']),
+                   P('inyectores', 'Prueba de inyectores', 150000, null, ['Presión de apertura', 'Patrón de rociado']));
+    else L.push(P('bujias', 'Bujías', 30000, null, ['Bujías nuevas', 'Revisar cables o bobinas']));
+    return L;
+  }
+  // carro y pickup
+  const pk = t === 'pickup', man = tr === 'manual';
+  const L = [
+    P('menor', 'Servicio menor', d ? 5000 : 7500, 6, [
+      'Aceite de motor (norma del fabricante)', 'Filtro de aceite', d && 'Purgar agua del filtro de diésel',
+      'Revisar filtro de aire', 'Niveles: refrigerante, frenos, dirección y limpiaparabrisas',
+      'Presión y desgaste de llantas', 'Frenos, bujes y guardapolvos', 'Fugas de aceite y mangueras',
+      pk && 'Engrasar crucetas y rótulas (si tienen grasera)', 'Escanear códigos']),
+    P('mayor', 'Servicio mayor', d ? 20000 : 30000, 12, [
+      'Todo el servicio menor', d ? 'Filtro de diésel (y purgar)' : 'Filtro de gasolina', 'Filtro de aire nuevo', 'Filtro de cabina',
+      d ? 'Limpiar admisión, EGR e intercooler' : 'Limpiar cuerpo de aceleración y sensor MAF',
+      d ? 'Revisar turbo (juego del eje y actuador)' : 'Revisar bobinas y cables de bujía',
+      'Banda de accesorios y tensor', man && 'Revisar embrague (juego y patinaje)', 'Alineación y balanceo', 'Batería y alternador'], ['menor']),
+    P('distribucion', 'Banda de tiempo y bomba de agua', 100000, 60, ['Banda de tiempo', 'Tensor y polea loca', 'Bomba de agua', 'Termostato', 'Si el motor lleva cadena, desactiva este punto']),
+    man ? P('caja', 'Aceite de caja manual', 60000, null, ['Cambio de aceite de caja'])
+        : P('caja', 'Aceite y filtro de caja automática', 50000, null, ['Aceite ATF de la norma correcta', 'Filtro y empaque del cárter', 'Revisar nivel a temperatura']),
+    P('catarinas', 'Servicio de catarinas', 40000, 24, ['Limpiar y engrasar rodamientos de rueda', 'Retenedores nuevos', 'Ajustar precarga', 'Si la maza es sellada, solo revisar juego y ruido']),
+    P('refri', 'Refrigerante', null, 30, ['Cambio completo', 'Revisar mangueras y tapón']),
+    P('frenos', 'Líquido de frenos', null, 24, ['Cambio completo y purga']),
+    P('direccion', 'Aceite de dirección hidráulica', 60000, null, ['Cambio de aceite']),
+    P('rotacion', 'Rotación de llantas', 10000, null, ['Rotar llantas', 'Revisar presión'])
+  ];
+  if (d) L.push(P('inyectores', 'Prueba de inyectores', 150000, null, ['Presión de apertura', 'Patrón de rociado']));
+  else L.push(P('bujias', 'Bujías', 40000, null, ['Bujías nuevas']));
+  if (pk) L.push(P('dif', 'Aceite de diferencial(es) y transfer', 40000, null, ['Diferencial trasero', 'Diferencial delantero y transfer (si es 4x4)']));
+  return L;
+}
+
+function plantillaJetta() {
+  return [
+    P('menor', 'Servicio menor', 6000, 6, ['Aceite VW 505.00 / 505.01 · 4.3 L', 'Filtro de aceite y empaque de tapa', 'Purgar agua del filtro de diésel', 'Revisar y sopletear filtro de aire', 'Niveles: G12, frenos y dirección', 'Fugas: CCV y mangueras de turbo', 'Bujes, guardapolvos, pastillas y llantas', 'Escanear códigos, MAF y turbo']),
+    P('mayor', 'Servicio mayor', 25000, 12, ['Todo el servicio menor', 'Filtro de diésel nuevo y purga', 'Filtro de aire nuevo', 'Filtro de cabina', 'Limpiar admisión y EGR', 'Limpiar intercooler', 'Revisar turbo VNT y aletas', 'Banda de accesorios y tensor'], ['menor']),
+    P('distribucion', 'Banda de tiempo', 100000, 60, ['Banda de tiempo', 'Tensor, polea loca y amortiguador', 'Bomba de agua', 'Termostato']),
+    P('caja', 'Caja 01M: ATF y filtro', 50000, null, ['ATF VW G 052 162', 'Filtro y empaque', 'Nivel con escáner a 35–45 °C']),
+    P('catarinas', 'Servicio de catarinas', 40000, 24, ['Revisar juego y ruido de rodamientos', 'Engrasar y ajustar donde aplique', 'Retenedores nuevos']),
+    P('refri', 'Refrigerante G12', null, 30, ['Cambio completo, no mezclar con verde']),
+    P('frenos', 'Líquido de frenos DOT 4', null, 24, ['Cambio completo y purga']),
+    P('direccion', 'Dirección hidráulica', 60000, null, ['Pentosin CHF 11S']),
+    P('inyectores', 'Prueba de inyectores', 175000, null, ['Presión de apertura', 'Patrón de rociado'])
+  ];
+}
+
+/* ================= Datos ================= */
+let D = { v: 1, vehiculos: [], actual: null, cfg: { hora: 8, avisoKm: 500, avisoDias: 7 } };
+let tab = 'estado';
+const CLAVE = 'servicios-datos';
+
+async function cargar() {
+  let txt = null;
+  const Pref = plugin('Preferences');
+  try { if (Pref) txt = (await Pref.get({ key: CLAVE })).value; } catch (e) {}
+  if (!txt) { try { txt = localStorage.getItem(CLAVE); } catch (e) {} }
+  if (txt) { try { const o = JSON.parse(txt); if (o && Array.isArray(o.vehiculos)) D = Object.assign(D, o); } catch (e) {} }
+  D.cfg = Object.assign({ hora: 8, avisoKm: 500, avisoDias: 7 }, D.cfg || {});
+}
+let tGuardar = null;
+function guardar() {
+  const txt = JSON.stringify(D);
+  const Pref = plugin('Preferences');
+  try { if (Pref) Pref.set({ key: CLAVE, value: txt }); } catch (e) {}
+  try { localStorage.setItem(CLAVE, txt); } catch (e) {}
+  clearTimeout(tGuardar); tGuardar = setTimeout(programarAvisos, 600);
+}
+const veh = () => D.vehiculos.find(v => v.id === D.actual) || D.vehiculos[0] || null;
+
+/* ================= Cálculos ================= */
+// todas las lecturas: las anotadas y las de cada servicio
+function lecturas(v) {
+  const L = v.lecturas.map(l => ({ f: l.f, km: l.km }));
+  v.servicios.forEach(s => { if (s.km != null) L.push({ f: s.f, km: s.km }); });
+  return L.sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : a.km - b.km);
+}
+function ultimaLectura(v) {
+  const L = lecturas(v); if (!L.length) return null;
+  return L.reduce((m, l) => (l.km > m.km || (l.km === m.km && l.f > m.f)) ? l : m, L[0]);
+}
+// km por día a partir de las lecturas de los últimos 120 días (si hay suficientes)
+function ritmo(v) {
+  if (v.kmDiaFijo) return { val: v.kmDiaFijo, fuente: 'fijo' };
+  const L = lecturas(v); const u = ultimaLectura(v);
+  if (u && L.length >= 2) {
+    const lim = dStr(addDays(parseD(u.f), -120));
+    const ventana = L.filter(l => l.f >= lim);
+    const base = ventana.length >= 2 ? ventana[0] : L[0];
+    const dias = diffDays(parseD(base.f), parseD(u.f));
+    const km = u.km - base.km;
+    if (dias >= 3 && km > 0) return { val: km / dias, fuente: 'calc', dias };
+  }
+  return { val: KMDIA[v.tipo] || 50, fuente: 'defecto' };
+}
+function ultimoHecho(v, p) {
+  const cubre = new Set([p.id]);
+  v.planes.forEach(q => { if ((q.incluye || []).includes(p.id)) cubre.add(q.id); });
+  let best = null;
+  v.servicios.forEach(s => { if ((s.planes || []).some(id => cubre.has(id))) { if (!best || s.f > best.f || (s.f === best.f && (s.km || 0) > (best.km || 0))) best = s; } });
+  return best;
+}
+function estadoPlan(v, p) {
+  const u = ultimaLectura(v), r = ritmo(v), hoy = parseD(hoyStr());
+  const last = ultimoHecho(v, p);
+  if (!last) return { sin: true, nivel: 'none', orden: 1e9 };
+  const res = { last, nivel: 'ok' };
+  let fechas = [];
+  if (p.km && last.km != null) {
+    res.kmTope = last.km + p.km;
+    const kmAct = u ? u.km : last.km;
+    res.kmFalta = res.kmTope - kmAct;
+    res.fracKm = 1 - res.kmFalta / p.km;
+    const base = u ? parseD(u.f) : parseD(last.f);
+    fechas.push(addDays(base, Math.max(0, res.kmFalta) / r.val));
+    if (res.kmFalta <= 0) res.nivel = 'bad';
+  }
+  if (p.meses) {
+    res.fechaTope = addMonths(parseD(last.f), p.meses);
+    res.diasFalta = diffDays(hoy, res.fechaTope);
+    res.fracT = diffDays(parseD(last.f), hoy) / Math.max(1, diffDays(parseD(last.f), res.fechaTope));
+    fechas.push(res.fechaTope);
+    if (res.diasFalta <= 0) res.nivel = 'bad';
+  }
+  if (!fechas.length) return { sin: true, nivel: 'none', orden: 1e9 };
+  res.fecha = fechas.reduce((a, b) => a < b ? a : b);
+  res.diasEst = diffDays(hoy, res.fecha);
+  if (res.nivel !== 'bad' && ((res.kmFalta != null && res.kmFalta <= D.cfg.avisoKm * 2) || res.diasEst <= Math.max(14, D.cfg.avisoDias * 2))) res.nivel = 'warn';
+  res.frac = Math.max(res.fracKm || 0, res.fracT || 0);
+  res.orden = res.diasEst;
+  return res;
+}
+function textoFalta(e) {
+  const partes = [];
+  if (e.kmFalta != null) partes.push(e.kmFalta > 0 ? 'Faltan ' + fKm(e.kmFalta) + ' km' : 'Pasado por ' + fKm(-e.kmFalta) + ' km');
+  if (e.diasEst > 0) partes.push('~' + fFecha(e.fecha));
+  else if (e.diasFalta != null && e.diasFalta <= 0) partes.push('venció el ' + fFecha(e.fechaTope));
+  else partes.push('toca ya');
+  return partes.join(' · ');
+}
+const PILL = { ok: ['p-ok', 'Al día'], warn: ['p-warn', 'Pronto'], bad: ['p-bad', 'Vencido'], none: ['p-none', 'Sin registro'] };
+const COLOR = { ok: 'var(--ok)', warn: 'var(--warn)', bad: 'var(--bad)', none: '#bbb' };
+
+/* ================= Notificaciones ================= */
+async function permisoAvisos() {
+  const LN = plugin('LocalNotifications'); if (!LN) return false;
+  try { let p = await LN.checkPermissions(); if (p.display !== 'granted') p = await LN.requestPermissions(); return p.display === 'granted'; } catch (e) { return false; }
+}
+function aLaHora(d) { const x = new Date(d); x.setHours(D.cfg.hora, 0, 0, 0); return x; }
+function proximaHora() { const ahora = new Date(); let x = aLaHora(ahora); if (x <= ahora) x = aLaHora(addDays(ahora, 1)); return x; }
+async function programarAvisos() {
+  const LN = plugin('LocalNotifications'); if (!LN) return;
+  try {
+    const pend = await LN.getPending();
+    if (pend.notifications && pend.notifications.length) await LN.cancel({ notifications: pend.notifications.map(n => ({ id: n.id })) });
+  } catch (e) {}
+  const lista = []; const ahora = new Date();
+  D.vehiculos.forEach((v, vi) => {
+    const baseId = (vi + 1) * 1000;
+    const vencidos = [];
+    v.planes.forEach((p, pi) => {
+      if (!p.activo) return;
+      const e = estadoPlan(v, p); if (e.sin) return;
+      const r = ritmo(v).val;
+      const antes = Math.max(D.cfg.avisoDias, Math.ceil(D.cfg.avisoKm / r));
+      const tAviso = aLaHora(addDays(e.fecha, -antes)), tVence = aLaHora(e.fecha);
+      if (e.nivel === 'bad' || tVence <= ahora) { vencidos.push(p.nombre); return; }
+      if (tAviso > ahora) lista.push({ id: baseId + pi * 2, title: v.nombre + ': se acerca ' + p.nombre, body: 'Te toca alrededor del ' + fFecha(e.fecha) + (e.kmTope ? ' o a los ' + fKm(e.kmTope) + ' km.' : '.'), schedule: { at: tAviso, allowWhileIdle: true } });
+      lista.push({ id: baseId + pi * 2 + 1, title: v.nombre + ': toca ' + p.nombre, body: e.kmTope ? 'Estimado a los ' + fKm(e.kmTope) + ' km. Actualiza el kilometraje para confirmar.' : 'Hoy se cumple el plazo.', schedule: { at: tVence, allowWhileIdle: true } });
+    });
+    if (vencidos.length) lista.push({ id: baseId + 900, title: v.nombre + ': servicios vencidos', body: vencidos.join(', '), schedule: { at: proximaHora(), allowWhileIdle: true } });
+    const u = ultimaLectura(v);
+    if (u) {
+      let t = aLaHora(addDays(parseD(u.f), 7)); if (t <= ahora) t = proximaHora();
+      lista.push({ id: baseId + 901, title: v.nombre + ': anota el kilometraje', body: 'Con la lectura nueva se afina la fecha del próximo servicio.', schedule: { at: t, allowWhileIdle: true } });
+    }
+  });
+  if (!lista.length) return;
+  try { await LN.schedule({ notifications: lista.slice(0, 60) }); } catch (e) {}
+}
+
+/* ================= Vistas ================= */
+function render() {
+  const v = veh();
+  $('#vehNom').textContent = v ? v.nombre : 'Servicios';
+  $('#vehSub').textContent = v ? [TIPOS[v.tipo], COMB[v.combustible], (esMoto(v.tipo) ? TRANS_MOTO : TRANS_AUTO)[v.trans]].filter(Boolean).join(' · ') + '  ▾' : 'Agrega tu primer vehículo';
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $('#fab').style.display = v && tab !== 'plan' ? 'flex' : 'none';
+  $('#tabs').style.display = v ? 'grid' : 'none';
+  if (!v) { $('#main').innerHTML = vistaInicio(); return; }
+  $('#main').innerHTML = tab === 'estado' ? vistaEstado(v) : tab === 'historial' ? vistaHistorial(v) : vistaPlan(v);
+}
+function vistaInicio() {
+  return '<div class="card" style="margin-top:20px"><h2 style="margin:0 0 6px">Bienvenido</h2><p class="muted" style="margin:0 0 16px">Agrega tus vehículos. La app arma el plan de mantenimiento según el tipo y el combustible, calcula cuándo toca cada servicio con tus lecturas de kilometraje y te avisa.</p>' +
+    '<button class="btn acc full" data-act="jetta">Agregar Jetta TDI 2002 (plantilla lista)</button><div style="height:10px"></div><button class="btn lt full" data-act="nuevoVeh">Agregar otro vehículo</button></div><div class="brand">Desarrollo GF</div>';
+}
+function vistaEstado(v) {
+  const u = ultimaLectura(v), r = ritmo(v);
+  const act = v.planes.filter(p => p.activo).map(p => ({ p, e: estadoPlan(v, p) })).sort((a, b) => a.e.orden - b.e.orden);
+  const prox = act.find(x => !x.e.sin);
+  let h = '<div class="card km"><div><div class="muted">Kilometraje</div><div class="n">' + (u ? fKm(u.km) : '—') + '</div><small>' +
+    (u ? 'Anotado ' + (diffDays(parseD(u.f), new Date()) === 0 ? 'hoy' : 'hace ' + diffDays(parseD(u.f), new Date()) + ' días') : 'Sin lecturas todavía') +
+    ' · ' + Math.round(r.val) + ' km/día ' + (r.fuente === 'calc' ? '(calculado)' : r.fuente === 'fijo' ? '(fijo)' : '(estimado)') + '</small></div><button class="btn acc" data-act="km">Anotar km</button></div>';
+  if (prox) {
+    const igual = act.filter(x => x !== prox && !x.e.sin && (prox.e.diasEst <= 0 ? x.e.diasEst <= 0 || x.e.nivel === 'bad' : Math.abs(diffDays(x.e.fecha, prox.e.fecha)) <= 7)).map(x => x.p.nombre);
+    h += '<div class="card next"><div class="lbl">Próximo servicio</div><h2>' + esc(prox.p.nombre) + '</h2><p>' + esc(prox.e.diasEst > 0 ? 'Aproximadamente el ' + fFecha(prox.e.fecha) + ' (en ' + prox.e.diasEst + ' días)' : 'Ya te toca') + (prox.e.kmTope ? ' · a los ' + fKm(prox.e.kmTope) + ' km' : '') + '</p>' +
+      (igual.length ? '<p style="margin-top:6px;color:#b9bdc4;font-size:14px">' + (prox.e.diasEst <= 0 ? 'También vencidos: ' : 'Aprovecha y haz también: ') + esc(igual.join(', ')) + '</p>' : '') + '</div>';
+  } else if (act.length) {
+    h += '<div class="card"><b>Indica cuándo se hizo cada servicio por última vez</b><p class="muted" style="margin:4px 0 0">Toca cada punto de la lista y pon la fecha y el kilometraje en que se hizo. Desde ahí la app calcula el próximo.</p></div>';
+  }
+  h += '<div class="h">Mantenimientos</div>';
+  act.forEach(({ p, e }) => {
+    const pl = PILL[e.nivel];
+    h += '<button class="plan" data-act="reg" data-plan="' + esc(p.id) + '"><div class="r1"><b>' + esc(p.nombre) + '</b><span class="pill ' + pl[0] + '">' + pl[1] + '</span></div>' +
+      '<div class="d">' + (e.sin ? 'Toca para anotar cuándo se hizo por última vez' : esc(textoFalta(e))) + '</div>' +
+      '<div class="d" style="font-size:13px">' + esc(intervaloTxt(p)) + (e.last ? ' · último: ' + fFecha(e.last.f) + (e.last.km != null ? ', ' + fKm(e.last.km) + ' km' : '') : '') + '</div>' +
+      (e.sin ? '' : '<div class="bar"><i style="width:' + Math.min(100, Math.max(3, Math.round(e.frac * 100))) + '%;background:' + COLOR[e.nivel] + '"></i></div>') + '</button>';
+  });
+  return h;
+}
+const intervaloTxt = p => 'Cada ' + [p.km ? fKm(p.km) + ' km' : '', p.meses ? p.meses + ' meses' : ''].filter(Boolean).join(' o ');
+function vistaHistorial(v) {
+  const S = v.servicios.slice().sort((a, b) => a.f < b.f ? 1 : a.f > b.f ? -1 : (b.km || 0) - (a.km || 0));
+  const total = S.reduce((t, s) => t + (s.costo || 0), 0);
+  let h = '<div class="card"><div class="row"><div><div class="muted">Servicios</div><b style="font-size:24px">' + S.length + '</b></div><div><div class="muted">Gastado</div><b style="font-size:24px">Q' + fKm(total) + '</b></div></div></div>';
+  if (!S.length) h += '<div class="empty">Todavía no hay servicios registrados.</div>';
+  S.forEach(s => {
+    const nombres = (s.planes || []).map(id => (v.planes.find(p => p.id === id) || { nombre: id }).nombre);
+    h += '<button class="hist" data-act="verServ" data-id="' + esc(s.id) + '"><div class="t"><span>' + esc(nombres.join(' + ') || 'Servicio') + '</span><span>' + (s.costo ? 'Q' + fKm(s.costo) : '') + '</span></div><div class="s">' + fFecha(s.f) + (s.km != null ? ' · ' + fKm(s.km) + ' km' : '') + (s.taller ? ' · ' + esc(s.taller) : '') + '</div></button>';
+  });
+  const L = v.lecturas.slice().sort((a, b) => a.f < b.f ? 1 : -1);
+  h += '<div class="h">Lecturas de kilometraje</div><div class="card">' + (L.length ? L.slice(0, 40).map(l => '<div class="lec"><span>' + fFecha(l.f) + '</span><span><b>' + fKm(l.km) + ' km</b><button data-act="borrarLec" data-id="' + esc(l.id) + '" aria-label="Borrar lectura">✕</button></span></div>').join('') : '<div class="muted">Sin lecturas anotadas.</div>') + '</div>';
+  return h;
+}
+function vistaPlan(v) {
+  let h = '<div class="card"><div class="r1" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:18px">' + esc(v.nombre) + '</b><div class="muted">' + esc([v.anio, TIPOS[v.tipo], COMB[v.combustible], (esMoto(v.tipo) ? TRANS_MOTO : TRANS_AUTO)[v.trans]].filter(Boolean).join(' · ')) + '</div>' + (v.notas ? '<div class="muted">' + esc(v.notas) + '</div>' : '') + '</div><button class="btn lt" data-act="editVeh">Editar</button></div></div>';
+  h += '<div class="h">Plan de mantenimiento · toca para editar</div>';
+  v.planes.forEach(p => {
+    h += '<button class="plan" data-act="editPlan" data-plan="' + esc(p.id) + '"' + (p.activo ? '' : ' style="opacity:.55"') + '><div class="r1"><b>' + esc(p.nombre) + '</b><span class="pill ' + (p.activo ? 'p-ok' : 'p-none') + '">' + (p.activo ? 'Activo' : 'Apagado') + '</span></div><div class="d">' + esc(intervaloTxt(p)) + '</div><div class="d" style="font-size:13px">' + esc(p.items.join(' · ')) + '</div></button>';
+  });
+  h += '<button class="btn lt full" data-act="nuevoPlan">Agregar mantenimiento</button><div style="height:10px"></div><button class="btn lt full" data-act="resetPlan">Restablecer plan según el tipo</button>';
+  return h;
+}
+
+/* ================= Hojas (modales) ================= */
+function abrir(html) { $('#modal').innerHTML = '<div class="sheet-bg" data-act="cerrarFondo"><div class="sheet" role="dialog" aria-modal="true">' + html + '</div></div>'; }
+function cerrar() { $('#modal').innerHTML = ''; }
+const abierto = () => !!$('#modal').firstChild;
+
+function hojaKm() {
+  const v = veh(), u = ultimaLectura(v);
+  abrir('<h3>Anotar kilometraje</h3><label class="f" for="kmV">Kilometraje del tablero</label><input class="i" id="kmV" inputmode="numeric" placeholder="' + (u ? fKm(u.km) : '0') + '"><label class="f" for="kmF">Fecha</label><input class="i" id="kmF" type="date" value="' + hoyStr() + '">' +
+    '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarKm">Guardar</button></div>');
+  setTimeout(() => $('#kmV') && $('#kmV').focus(), 150);
+}
+function guardarKm() {
+  const v = veh(), km = num($('#kmV').value), f = $('#kmF').value || hoyStr();
+  if (km == null || km < 0) return toast('Escribe el kilometraje');
+  const u = ultimaLectura(v);
+  if (u && km < u.km && f >= u.f) return toast('Es menor que la última lectura (' + fKm(u.km) + ' km)');
+  v.lecturas.push({ id: uid(), f, km }); guardar(); cerrar(); render(); toast('Kilometraje anotado');
+}
+
+let regSel = null;
+function hojaRegistro(planId, servId) {
+  const v = veh(); const s = servId ? v.servicios.find(x => x.id === servId) : null; const u = ultimaLectura(v);
+  regSel = new Set(s ? s.planes : (planId ? [planId] : []));
+  const hechos = new Set(s ? s.items : []);
+  let h = '<h3>' + (s ? 'Editar servicio' : 'Registrar servicio') + '</h3>';
+  h += '<div class="row"><div><label class="f" for="rF">Fecha</label><input class="i" id="rF" type="date" value="' + (s ? s.f : hoyStr()) + '"></div><div><label class="f" for="rK">Kilometraje</label><input class="i" id="rK" inputmode="numeric" value="' + (s && s.km != null ? s.km : (u ? u.km : '')) + '"></div></div>';
+  h += '<label class="f">¿Qué se hizo?</label>';
+  v.planes.forEach(p => {
+    const on = regSel.has(p.id);
+    h += '<label class="chk"><input type="checkbox" data-act="selPlan" data-plan="' + esc(p.id) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(p.nombre) + '</b><br><span class="muted">' + esc(intervaloTxt(p)) + '</span></span></label>';
+    h += '<div class="sub" id="sub-' + esc(p.id) + '" style="display:' + (on ? 'block' : 'none') + '">' + p.items.map(it => '<label class="chk"><input type="checkbox" class="itm" value="' + esc(p.nombre + ': ' + it) + '"' + (!s || hechos.has(p.nombre + ': ' + it) ? ' checked' : '') + '><span>' + esc(it) + '</span></label>').join('') + '</div>';
+  });
+  h += '<div class="row"><div><label class="f" for="rC">Costo (Q)</label><input class="i" id="rC" inputmode="decimal" value="' + (s && s.costo ? s.costo : '') + '"></div><div><label class="f" for="rT">Taller</label><input class="i" id="rT" value="' + esc(s ? s.taller || '' : '') + '"></div></div>';
+  h += '<label class="f" for="rN">Notas (repuestos, marcas, observaciones)</label><textarea class="i" id="rN" style="min-height:80px">' + esc(s ? s.notas || '' : '') + '</textarea>';
+  h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarReg" data-id="' + esc(servId || '') + '">Guardar</button></div>';
+  abrir(h);
+}
+function guardarReg(servId) {
+  const v = veh(); if (!regSel.size) return toast('Marca al menos un servicio');
+  const f = $('#rF').value || hoyStr(), km = num($('#rK').value);
+  const items = [...document.querySelectorAll('.itm')].filter(x => x.checked && regSel.has(x.closest('.sub').id.slice(4))).map(x => x.value);
+  const datos = { f, km, planes: [...regSel], items, costo: num($('#rC').value) || 0, taller: $('#rT').value.trim(), notas: $('#rN').value.trim() };
+  if (servId) Object.assign(v.servicios.find(x => x.id === servId), datos); else v.servicios.push(Object.assign({ id: uid() }, datos));
+  guardar(); cerrar(); render(); toast('Servicio guardado');
+}
+function hojaVerServ(id) {
+  const v = veh(), s = v.servicios.find(x => x.id === id); if (!s) return;
+  const nombres = (s.planes || []).map(pid => (v.planes.find(p => p.id === pid) || { nombre: pid }).nombre);
+  abrir('<h3>' + esc(nombres.join(' + ')) + '</h3><p class="muted" style="margin:0">' + fFecha(s.f) + (s.km != null ? ' · ' + fKm(s.km) + ' km' : '') + (s.costo ? ' · Q' + fKm(s.costo) : '') + (s.taller ? ' · ' + esc(s.taller) : '') + '</p>' +
+    (s.items && s.items.length ? '<ul style="padding-left:20px">' + s.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '') + (s.notas ? '<p style="white-space:pre-line">' + esc(s.notas) + '</p>' : '') +
+    '<div class="acts"><button class="btn red" data-act="borrarServ" data-id="' + esc(id) + '">Eliminar</button><button class="btn lt" data-act="editServ" data-id="' + esc(id) + '">Editar</button><button class="btn" data-act="cerrar">Cerrar</button></div>');
+}
+
+let vehForm = null;
+function hojaVehiculo(edit) {
+  const v = edit ? veh() : null;
+  vehForm = v ? { tipo: v.tipo, combustible: v.combustible, trans: v.trans } : { tipo: 'carro', combustible: 'gasolina', trans: 'manual' };
+  pintarVeh(v);
+}
+function pintarVeh(v) {
+  const f = vehForm; const T = esMoto(f.tipo) ? TRANS_MOTO : TRANS_AUTO;
+  if (!T[f.trans]) f.trans = Object.keys(T)[0];
+  if (esMoto(f.tipo)) f.combustible = 'gasolina';
+  const seg = (campo, opc) => '<div class="seg">' + Object.entries(opc).map(([k, t]) => '<button type="button" data-act="seg" data-campo="' + campo + '" data-val="' + k + '" class="' + (f[campo] === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
+  const keep = id => { const el = $('#' + id); return el ? el.value : null; };
+  const nombre = keep('vN') ?? (v ? v.nombre : ''), anio = keep('vA') ?? (v ? v.anio || '' : ''), notas = keep('vO') ?? (v ? v.notas || '' : ''), kmIni = keep('vK') ?? '', kmd = keep('vD') ?? (v && v.kmDiaFijo ? v.kmDiaFijo : '');
+  let h = '<h3>' + (v ? 'Editar vehículo' : 'Nuevo vehículo') + '</h3>';
+  h += '<label class="f" for="vN">Nombre</label><input class="i" id="vN" placeholder="Ej. S10 2000" value="' + esc(nombre) + '">';
+  h += '<label class="f">Tipo</label>' + seg('tipo', TIPOS);
+  h += '<label class="f">Combustible</label>' + (esMoto(f.tipo) ? '<div class="muted">Gasolina</div>' : seg('combustible', COMB));
+  h += '<label class="f">Transmisión</label>' + seg('trans', T);
+  h += '<div class="row"><div><label class="f" for="vA">Año</label><input class="i" id="vA" inputmode="numeric" value="' + esc(anio) + '"></div>' +
+    (v ? '<div><label class="f" for="vD">Km por día (fijo)</label><input class="i" id="vD" inputmode="numeric" placeholder="automático" value="' + esc(kmd) + '"></div>' : '<div><label class="f" for="vK">Kilometraje actual</label><input class="i" id="vK" inputmode="numeric" value="' + esc(kmIni) + '"></div>') + '</div>';
+  h += '<label class="f" for="vO">Notas (motor, placa, etc.)</label><input class="i" id="vO" value="' + esc(notas) + '">';
+  if (v) h += '<p class="muted">Si cambias tipo, combustible o transmisión, usa "Restablecer plan según el tipo" en la pestaña Plan para que se ajuste la lista.</p>';
+  h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarVeh" data-edit="' + (v ? '1' : '') + '">Guardar</button></div>';
+  if (v) h += '<div class="acts"><button class="btn red" data-act="borrarVeh">Eliminar vehículo</button></div>';
+  abrir(h);
+}
+function guardarVeh(edit) {
+  const nombre = $('#vN').value.trim(); if (!nombre) return toast('Ponle nombre al vehículo');
+  const f = vehForm;
+  if (edit) {
+    const v = veh(); Object.assign(v, { nombre, tipo: f.tipo, combustible: f.combustible, trans: f.trans, anio: $('#vA').value.trim(), notas: $('#vO').value.trim(), kmDiaFijo: num($('#vD').value) || null });
+  } else {
+    const v = { id: uid(), nombre, tipo: f.tipo, combustible: f.combustible, trans: f.trans, anio: $('#vA').value.trim(), notas: $('#vO').value.trim(), kmDiaFijo: null, planes: plantilla(f.tipo, f.combustible, f.trans), lecturas: [], servicios: [] };
+    const km = num($('#vK').value); if (km != null) v.lecturas.push({ id: uid(), f: hoyStr(), km });
+    D.vehiculos.push(v); D.actual = v.id; tab = 'estado';
+    permisoAvisos();
+  }
+  guardar(); cerrar(); render();
+}
+function agregarJetta() {
+  const v = { id: uid(), nombre: 'Jetta TDI 2002', tipo: 'carro', combustible: 'diesel', trans: 'auto', anio: '2002', notas: 'Motor ALH · caja 01M', kmDiaFijo: null, planes: plantillaJetta(), lecturas: [], servicios: [] };
+  D.vehiculos.push(v); D.actual = v.id; tab = 'estado'; guardar(); render(); permisoAvisos(); hojaKm();
+}
+function hojaVehiculos() {
+  let h = '<h3>Tus vehículos</h3>';
+  D.vehiculos.forEach(v => {
+    const act = v.planes.filter(p => p.activo).map(p => estadoPlan(v, p));
+    const venc = act.filter(e => e.nivel === 'bad').length, pr = act.filter(e => e.nivel === 'warn').length;
+    h += '<button class="vl' + (v.id === D.actual ? ' on' : '') + '" data-act="elegirVeh" data-id="' + esc(v.id) + '"><span class="ic">' + iconDe(v.tipo) + '</span><span style="flex:1;min-width:0"><b>' + esc(v.nombre) + '</b><br><span class="muted">' + esc(TIPOS[v.tipo] + ' · ' + COMB[v.combustible]) + '</span></span>' +
+      (venc ? '<span class="pill p-bad">' + venc + ' vencido' + (venc > 1 ? 's' : '') + '</span>' : pr ? '<span class="pill p-warn">' + pr + ' pronto</span>' : '') + '</button>';
+  });
+  h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cerrar</button><button class="btn acc" data-act="nuevoVeh">Agregar vehículo</button></div>';
+  abrir(h);
+}
+function hojaPlan(pid) {
+  const v = veh(), p = pid ? v.planes.find(x => x.id === pid) : null;
+  let h = '<h3>' + (p ? 'Editar mantenimiento' : 'Nuevo mantenimiento') + '</h3>';
+  h += '<label class="f" for="pN">Nombre</label><input class="i" id="pN" value="' + esc(p ? p.nombre : '') + '">';
+  h += '<div class="row"><div><label class="f" for="pK">Cada cuántos km</label><input class="i" id="pK" inputmode="numeric" placeholder="sin km" value="' + (p && p.km ? p.km : '') + '"></div><div><label class="f" for="pM">Cada cuántos meses</label><input class="i" id="pM" inputmode="numeric" placeholder="sin plazo" value="' + (p && p.meses ? p.meses : '') + '"></div></div>';
+  h += '<p class="muted" style="margin:6px 0 0">Toca lo que se cumpla primero.</p>';
+  h += '<label class="f" for="pI">Qué incluye (uno por línea)</label><textarea class="i" id="pI">' + esc(p ? p.items.join('\n') : '') + '</textarea>';
+  h += '<label class="chk"><input type="checkbox" id="pA"' + (!p || p.activo ? ' checked' : '') + '><span>Activo (mostrar y avisar)</span></label>';
+  h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarPlan" data-plan="' + esc(pid || '') + '">Guardar</button></div>';
+  if (p) h += '<div class="acts"><button class="btn red" data-act="borrarPlan" data-plan="' + esc(pid) + '">Eliminar mantenimiento</button></div>';
+  abrir(h);
+}
+function guardarPlan(pid) {
+  const v = veh(); const nombre = $('#pN').value.trim(); if (!nombre) return toast('Ponle nombre');
+  const km = num($('#pK').value), meses = num($('#pM').value);
+  if (!km && !meses) return toast('Pon km, meses o los dos');
+  const datos = { nombre, km: km || null, meses: meses || null, items: $('#pI').value.split('\n').map(s => s.trim()).filter(Boolean), activo: $('#pA').checked };
+  if (pid) Object.assign(v.planes.find(x => x.id === pid), datos); else v.planes.push(Object.assign({ id: uid(), incluye: [] }, datos));
+  guardar(); cerrar(); render();
+}
+function confirmar(texto, accion, etiqueta) {
+  abrir('<h3>¿Seguro?</h3><p>' + esc(texto) + '</p><div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn red" data-act="' + accion + '">' + esc(etiqueta || 'Sí, eliminar') + '</button></div>');
+}
+let pendiente = null;
+
+function hojaAjustes() {
+  const c = D.cfg;
+  abrir('<h3>Ajustes</h3><div class="row"><div><label class="f" for="cH">Hora de los avisos</label><select class="i" id="cH">' + Array.from({ length: 16 }, (_, i) => i + 5).map(hh => '<option value="' + hh + '"' + (hh === c.hora ? ' selected' : '') + '>' + (hh > 12 ? hh - 12 : hh) + ':00 ' + (hh >= 12 ? 'p. m.' : 'a. m.') + '</option>').join('') + '</select></div>' +
+    '<div><label class="f" for="cD">Avisar con días de anticipación</label><input class="i" id="cD" inputmode="numeric" value="' + c.avisoDias + '"></div></div>' +
+    '<label class="f" for="cK">Avisar con km de anticipación</label><input class="i" id="cK" inputmode="numeric" value="' + c.avisoKm + '">' +
+    '<div class="acts"><button class="btn acc" data-act="guardarCfg">Guardar ajustes</button></div>' +
+    '<div class="h">Avisos</div><button class="btn lt full" data-act="probar">Enviar un aviso de prueba</button>' +
+    '<div class="h">Respaldo</div><button class="btn lt full" data-act="exportar">Exportar respaldo (archivo)</button><div style="height:10px"></div><button class="btn lt full" data-act="csv">Exportar historial a Excel (CSV)</button><div style="height:10px"></div><button class="btn lt full" data-act="importar">Importar respaldo</button>' +
+    '<div class="acts"><button class="btn" data-act="cerrar">Cerrar</button></div><div class="brand">Servicios · Desarrollo GF</div>');
+}
+
+/* ================= Exportar / importar ================= */
+async function compartirArchivo(nombre, texto, tipo) {
+  const FS = plugin('Filesystem'), SH = plugin('Share');
+  if (FS && SH) {
+    try {
+      const r = await FS.writeFile({ path: nombre, data: texto, directory: 'CACHE', encoding: 'utf8' });
+      await SH.share({ title: nombre, files: [r.uri] }); return;
+    } catch (e) { if (String(e && e.message).toLowerCase().includes('cancel')) return; }
+  }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nombre; a.click(); } catch (e) { toast('No se pudo exportar'); }
+}
+function exportar() { compartirArchivo('servicios-respaldo-' + hoyStr() + '.json', JSON.stringify(D, null, 1), 'application/json'); }
+function csv() {
+  const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+  const filas = [['Vehículo', 'Fecha', 'Kilometraje', 'Servicios', 'Detalle', 'Costo Q', 'Taller', 'Notas'].map(q).join(',')];
+  D.vehiculos.forEach(v => v.servicios.slice().sort((a, b) => a.f < b.f ? -1 : 1).forEach(s => {
+    filas.push([v.nombre, s.f, s.km ?? '', (s.planes || []).map(id => (v.planes.find(p => p.id === id) || { nombre: id }).nombre).join(' + '), (s.items || []).join('; '), s.costo || '', s.taller, s.notas].map(q).join(','));
+  }));
+  compartirArchivo('historial-servicios-' + hoyStr() + '.csv', '﻿' + filas.join('\r\n'), 'text/csv');
+}
+$('#fileIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const o = JSON.parse(await f.text()); if (!o || !Array.isArray(o.vehiculos)) throw 0; pendiente = o; confirmar('Se reemplazarán todos los datos actuales por los del respaldo (' + o.vehiculos.length + ' vehículos).', 'confImport', 'Sí, importar'); }
+  catch (x) { toast('Ese archivo no es un respaldo válido'); }
+});
+
+/* ================= Eventos ================= */
+document.addEventListener('click', async ev => {
+  const el = ev.target.closest('[data-act],[data-tab]'); if (!el) return;
+  if (el.dataset.tab) { tab = el.dataset.tab; render(); window.scrollTo(0, 0); return; }
+  const a = el.dataset.act, v = veh();
+  switch (a) {
+    case 'cerrarFondo': if (ev.target === el) cerrar(); break;
+    case 'cerrar': cerrar(); break;
+    case 'jetta': agregarJetta(); break;
+    case 'nuevoVeh': hojaVehiculo(false); break;
+    case 'editVeh': hojaVehiculo(true); break;
+    case 'seg': vehForm[el.dataset.campo] = el.dataset.val; pintarVeh(el.closest('.sheet').querySelector('[data-edit="1"]') ? veh() : null); break;
+    case 'guardarVeh': guardarVeh(!!el.dataset.edit); break;
+    case 'borrarVeh': confirmar('Se borra ' + v.nombre + ' con todo su historial.', 'confBorrarVeh'); break;
+    case 'confBorrarVeh': D.vehiculos = D.vehiculos.filter(x => x.id !== v.id); D.actual = D.vehiculos[0] ? D.vehiculos[0].id : null; guardar(); cerrar(); render(); break;
+    case 'elegirVeh': D.actual = el.dataset.id; guardar(); cerrar(); render(); break;
+    case 'km': hojaKm(); break;
+    case 'guardarKm': guardarKm(); break;
+    case 'borrarLec': pendiente = el.dataset.id; confirmar('Se borra esa lectura de kilometraje.', 'confBorrarLec'); break;
+    case 'confBorrarLec': v.lecturas = v.lecturas.filter(l => l.id !== pendiente); guardar(); cerrar(); render(); break;
+    case 'reg': hojaRegistro(el.dataset.plan); break;
+    case 'selPlan': { const id = el.dataset.plan; if (el.checked) regSel.add(id); else regSel.delete(id); const sb = document.getElementById('sub-' + id); if (sb) sb.style.display = el.checked ? 'block' : 'none'; break; }
+    case 'guardarReg': guardarReg(el.dataset.id); break;
+    case 'verServ': hojaVerServ(el.dataset.id); break;
+    case 'editServ': hojaRegistro(null, el.dataset.id); break;
+    case 'borrarServ': pendiente = el.dataset.id; confirmar('Se borra este servicio del historial.', 'confBorrarServ'); break;
+    case 'confBorrarServ': v.servicios = v.servicios.filter(s => s.id !== pendiente); guardar(); cerrar(); render(); break;
+    case 'editPlan': hojaPlan(el.dataset.plan); break;
+    case 'nuevoPlan': hojaPlan(null); break;
+    case 'guardarPlan': guardarPlan(el.dataset.plan); break;
+    case 'borrarPlan': pendiente = el.dataset.plan; confirmar('Se elimina este mantenimiento del plan. El historial se conserva.', 'confBorrarPlan'); break;
+    case 'confBorrarPlan': v.planes = v.planes.filter(p => p.id !== pendiente); guardar(); cerrar(); render(); break;
+    case 'resetPlan': confirmar('El plan vuelve a la lista recomendada para ' + TIPOS[v.tipo].toLowerCase() + ' de ' + COMB[v.combustible].toLowerCase() + '. Se pierden los cambios que hiciste a los intervalos; el historial se conserva.', 'confReset', 'Sí, restablecer'); break;
+    case 'confReset': v.planes = plantilla(v.tipo, v.combustible, v.trans); guardar(); cerrar(); render(); break;
+    case 'guardarCfg': D.cfg.hora = +$('#cH').value; D.cfg.avisoDias = num($('#cD').value) ?? 7; D.cfg.avisoKm = num($('#cK').value) ?? 500; guardar(); cerrar(); toast('Ajustes guardados'); break;
+    case 'probar': {
+      const LN = plugin('LocalNotifications'); if (!LN) { toast('Los avisos solo funcionan en la app instalada'); break; }
+      if (!(await permisoAvisos())) { toast('Activa las notificaciones de la app en Ajustes del teléfono'); break; }
+      try { await LN.schedule({ notifications: [{ id: 99999, title: 'Servicios', body: 'Así te van a llegar los avisos.', schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] }); toast('Llega en 5 segundos'); } catch (e) { toast('No se pudo programar el aviso'); }
+      break;
+    }
+    case 'exportar': exportar(); break;
+    case 'csv': csv(); break;
+    case 'importar': $('#fileIn').click(); break;
+    case 'confImport': D = Object.assign({ v: 1, vehiculos: [], actual: null, cfg: { hora: 8, avisoKm: 500, avisoDias: 7 } }, pendiente); D.actual = D.actual || (D.vehiculos[0] && D.vehiculos[0].id); guardar(); cerrar(); render(); toast('Respaldo importado'); break;
+  }
+});
+$('#vehBtn').addEventListener('click', () => { if (D.vehiculos.length) hojaVehiculos(); });
+$('#cfgBtn').addEventListener('click', hojaAjustes);
+$('#fab').addEventListener('click', () => hojaRegistro(null));
+
+// botón atrás de Android: primero cierra la hoja abierta
+const App = plugin('App');
+if (App) { try { App.addListener('backButton', () => { if (abierto()) cerrar(); else if (tab !== 'estado') { tab = 'estado'; render(); } else App.exitApp(); }); } catch (e) {} }
+const LN0 = plugin('LocalNotifications');
+if (LN0) { try { LN0.addListener('localNotificationActionPerformed', () => { tab = 'estado'; render(); }); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+
+cargar().then(() => { if (!D.actual && D.vehiculos[0]) D.actual = D.vehiculos[0].id; render(); programarAvisos(); });
+}
+</script>
+</body>
+</html>

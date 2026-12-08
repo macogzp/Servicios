@@ -1,0 +1,124 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear la plataforma Android
+        run: npx cap add android
+
+      - name: Generar iconos y pantalla de inicio
+        continue-on-error: true
+        run: npx @capacitor/assets generate --android
+
+      # icono blanco para la barra de notificaciones (Android exige uno de un solo color)
+      - name: Agregar el icono de notificaciones
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp native/ic_stat_servicio.xml android/app/src/main/res/drawable/ic_stat_servicio.xml
+
+      - name: Sincronizar la app web
+        run: npx cap sync android
+
+      # La firma debe ser SIEMPRE la misma: asi cada version nueva se instala
+      # encima de la anterior y el historial guardado no se pierde.
+      - name: Preparar la llave de firma
+        run: |
+          if [ ! -f firma/llave.jks ]; then
+            echo "::error::Falta firma/llave.jks. Sin esa llave el APK no se puede actualizar sin perder datos."
+            exit 1
+          fi
+          cp firma/llave.jks android/app/llave.jks
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  firmaFija {
+                      storeFile file("llave.jks")
+                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEYSTORE_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.firmaFija
+                  }
+              }
+          }
+          GRADLE
+
+      - name: Compilar el APK firmado
+        env:
+          SECRETO: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: servicio
+        run: |
+          if [ -n "$SECRETO" ]; then
+            export KEYSTORE_PASSWORD="$SECRETO"
+          else
+            export KEYSTORE_PASSWORD="$(tr -d '\r\n' < firma/clave.txt)"
+          fi
+          chmod +x android/gradlew
+          set -o pipefail
+          ( cd android && ./gradlew assembleRelease --no-daemon ) 2>&1 | tee compilacion.log
+
+      - name: Guardar el registro si fallo la compilacion
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-compilacion
+          path: compilacion.log
+
+      - name: Renombrar el APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk servicios.apk
+
+      - name: Comprobar que quedo firmado
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
+          if [ -z "$APKSIGNER" ]; then
+            echo "::warning::No se encontro apksigner; no se pudo comprobar la firma."
+            exit 0
+          fi
+          "$APKSIGNER" verify --print-certs servicios.apk
+
+      - name: Guardar el APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: servicios.apk
+          path: servicios.apk
+
+      - name: Publicar el APK en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ultima
+          name: Servicios - ultima version
+          body: |
+            APK generado automaticamente desde el ultimo cambio de la rama main.
+            Se instala encima de la version anterior sin perder el historial.
+          files: servicios.apk

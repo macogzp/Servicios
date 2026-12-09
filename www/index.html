@@ -6,70 +6,77 @@
 <meta name="theme-color" content="#16181b">
 <title>Servicios</title>
 <style>
-:root{--bg:#f3f3f1;--card:#fff;--ink:#16181b;--mut:#5b6068;--line:#e3e4e6;--acc:#d9480f;--ok:#1f7a4d;--warn:#b7791f;--bad:#c53030;--dark:#16181b}
+:root{--bg:#f2f2f0;--card:#fff;--ink:#16181b;--mut:#5d626a;--line:#e6e7e9;--acc:#d9480f;--ok:#1f7a4d;--warn:#b7791f;--bad:#c53030;--dark:#16181b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
-.top{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:10px}
-.top .veh{flex:1;min-width:0;background:none;border:0;color:#fff;text-align:left;padding:4px 0;display:flex;flex-direction:column}
-.top .veh b{font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top .veh span{font-size:13px;color:#b9bdc4}
-.ib{width:44px;height:44px;border-radius:12px;border:0;background:#2a2d32;color:#fff;display:grid;place-items:center;flex:none}
-.ib svg{width:22px;height:22px}
-main{padding:14px 14px calc(env(safe-area-inset-bottom) + 150px);max-width:720px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;align-items:center;gap:8px}
+.top .veh{flex:1;min-width:0;background:none;border:0;color:#fff;text-align:left;padding:2px 0;display:flex;flex-direction:column}
+.top .veh b{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .veh span{font-size:12px;color:#b9bdc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:10px;border:0;background:#2a2d32;color:#fff;display:grid;place-items:center;flex:none}
+.ib svg{width:20px;height:20px}
+main{padding:10px 10px calc(env(safe-area-inset-bottom) + 130px);max-width:720px;margin:0 auto}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{border:0;background:none;padding:10px 0 12px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}
-.tabs button svg{width:22px;height:22px}
+.tabs button{border:0;background:none;padding:7px 0 8px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button svg{width:20px;height:20px}
 .tabs button.on{color:var(--acc);font-weight:700}
-.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:6;border:0;border-radius:16px;background:var(--acc);color:#fff;font-weight:700;padding:14px 20px;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
-.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.km{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.km .n{font-size:38px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.km small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
-.btn{border:0;border-radius:12px;padding:12px 16px;min-height:44px;font-weight:700;background:var(--dark);color:#fff}
-.btn.acc{background:var(--acc)}.btn.lt{background:#eceded;color:var(--ink)}.btn.red{background:#fde8e8;color:var(--bad)}
+.fab{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 64px);z-index:6;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;padding:11px 16px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;gap:6px;align-items:center;font-size:14px}
+.card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:8px}
+.hd{background:var(--dark);color:#fff;border-radius:12px;padding:12px;margin-bottom:8px}
+.hd .r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd .n{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.hd .n small{font-size:14px;font-weight:600;color:#b9bdc4}
+.hd .s{font-size:12px;color:#b9bdc4;margin-top:3px}
+.hd .nx{margin-top:10px;padding-top:9px;border-top:1px solid #33363b;font-size:13px;color:#d9dce0}
+.hd .nx b{color:#fff;font-size:15px}
+.btn{border:0;border-radius:10px;padding:9px 14px;min-height:40px;font-weight:700;background:var(--dark);color:#fff;font-size:14px}
+.btn.acc{background:var(--acc)}.btn.lt{background:#ebeced;color:var(--ink)}.btn.red{background:#fde8e8;color:var(--bad)}
 .btn.full{width:100%}
-.next{background:var(--dark);color:#fff}
-.next .lbl{font-size:13px;color:#b9bdc4}
-.next h2{margin:4px 0 2px;font-size:24px;line-height:1.15}
-.next p{margin:0;color:#e4e6ea}
-.h{font-size:13px;font-weight:700;color:var(--mut);margin:18px 4px 8px}
-.plan{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.plan .r1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.plan b{font-size:16px}
-.plan .d{color:var(--mut);font-size:14px;margin-top:4px}
-.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;flex:none}
-.p-ok{background:#e3f4ea;color:var(--ok)}.p-warn{background:#fdf1dc;color:#8a5a12}.p-bad{background:#fde8e8;color:var(--bad)}.p-none{background:#eceded;color:var(--mut)}
-.bar{height:6px;background:#eceded;border-radius:6px;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:6px}
-.hist{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
-.hist .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}
-.hist .s{color:var(--mut);font-size:14px;margin-top:3px}
-.empty{text-align:center;color:var(--mut);padding:40px 20px}
+.h{font-size:12px;font-weight:700;color:var(--mut);margin:12px 4px 6px;display:flex;justify-content:space-between}
+.list{background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.it{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it .a{display:flex;align-items:center;gap:8px}
+.it .a b{flex:1;min-width:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .a em{font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.it .b{font-size:12px;color:var(--mut);margin:2px 0 0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.bar{height:3px;background:#ebeced;border-radius:3px;margin:6px 0 0 16px;overflow:hidden}
+.bar i{display:block;height:100%}
+.empty{text-align:center;color:var(--mut);padding:30px 16px}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px)}
-.sheet h3{margin:0 0 12px;font-size:20px}
-label.f{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 4px}
-input.i,select.i,textarea.i{width:100%;min-height:46px;border:1px solid #cfd2d6;border-radius:12px;padding:10px 12px;background:#fff;font-size:16px}
-textarea.i{min-height:120px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{border:1px solid #cfd2d6;background:#fff;border-radius:999px;padding:9px 14px;min-height:42px}
+.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom) + 14px)}
+.sheet h3{margin:0 0 8px;font-size:18px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 3px}
+input.i,select.i,textarea.i{width:100%;min-height:42px;border:1px solid #cfd2d6;border-radius:10px;padding:8px 10px;background:#fff;font-size:16px}
+textarea.i{min-height:110px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #cfd2d6;background:#fff;border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
 .seg button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
-.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
-.chk input{width:22px;height:22px;margin-top:1px;accent-color:var(--acc);flex:none}
-.sub{margin:0 0 6px 34px}
-.sub .chk{padding:6px 0;border:0;font-size:15px}
-.acts{display:flex;gap:10px;margin-top:18px}.acts .btn{flex:1}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 140px);background:var(--dark);color:#fff;padding:10px 16px;border-radius:12px;z-index:40;font-size:14px;max-width:90vw}
-.vl{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;width:100%;background:#fff;text-align:left}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--acc);flex:none}
+.sub{margin:0 0 4px 30px}
+.sub .chk{padding:4px 0;border:0;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:14px}.acts .btn{flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 118px);background:var(--dark);color:#fff;padding:9px 14px;border-radius:10px;z-index:40;font-size:14px;max-width:90vw}
+.vl{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;width:100%;background:#fff;text-align:left}
 .vl.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.vl .ic{width:40px;height:40px;border-radius:10px;background:#eceded;display:grid;place-items:center;flex:none}
-.vl .ic svg{width:24px;height:24px}
-.muted{color:var(--mut);font-size:14px}
-.brand{text-align:center;color:var(--mut);font-size:12px;margin-top:24px}
-.lec{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.lec button{border:0;background:none;color:var(--bad);min-width:44px;min-height:32px}
+.vl .ic{width:34px;height:34px;border-radius:8px;background:#ebeced;display:grid;place-items:center;flex:none}
+.vl .ic svg{width:22px;height:22px}
+.muted{color:var(--mut);font-size:13px}
+.brand{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+.lec{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lec:last-child{border:0}
+.lec button{border:0;background:none;color:var(--bad);min-width:40px;min-height:30px}
+.cat{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+.cat button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:8px 10px}
+.cat button small{display:block;color:var(--mut);font-size:12px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#fdf0e9;color:#9a3412;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px;width:100%}
+.chip button{margin-left:auto;border:0;background:none;color:#9a3412;font-weight:700;min-height:28px}
+.ficha{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.5}
+.ficha b{color:var(--ink);font-weight:600}
 .splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--dark);transition:opacity .55s ease}
 .splash.out{opacity:0;pointer-events:none}
 .splash svg{width:132px;height:132px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
@@ -91,7 +98,7 @@ textarea.i{min-height:120px}
   <button class="ib" id="cfgBtn" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div>
 <main id="main"></main>
-<button class="fab" id="fab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar servicio</button>
+<button class="fab" id="fab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Servicio</button>
 <nav class="tabs" id="tabs">
   <button data-tab="estado" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 18 0"/><path d="M12 12l4-4"/><path d="M3 16h18"/></svg>Estado</button>
   <button data-tab="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Historial</button>
@@ -115,103 +122,103 @@ const addMonths = (d, n) => { const x = new Date(d); const day = x.getDate(); x.
 const diffDays = (a, b) => Math.round((parseD(dStr(b)) - parseD(dStr(a))) / 86400000);
 const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fFecha = d => { d = typeof d === 'string' ? parseD(d) : d; return d.getDate() + ' ' + MES[d.getMonth()] + ' ' + d.getFullYear(); };
-const fKm = n => Math.round(n).toLocaleString('en-US');
+const fCorta = d => { d = typeof d === 'string' ? parseD(d) : d; return d.getDate() + ' ' + MES[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + String(d.getFullYear()).slice(2) : ''); };
+const fN = n => Math.round(n).toLocaleString('en-US');
 const num = v => { const n = parseFloat(String(v).replace(/[, ]/g, '')); return isFinite(n) ? n : null; };
 const plugin = n => { try { return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[n]) || null; } catch (e) { return null; } };
-const nativo = () => { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; } };
 function toast(t) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2600); }
 
-/* ================= Tipos de vehículo ================= */
-const TIPOS = { moto: 'Moto', cuatri: 'Cuatrimoto', carro: 'Carro', pickup: 'Pickup', camion: 'Camión' };
+/* ================= Tipos ================= */
+const TIPOS = { moto: 'Moto', cuatri: 'Cuatrimoto', carro: 'Carro', pickup: 'Pickup', camion: 'Camión', tractor: 'Tractor' };
 const COMB = { gasolina: 'Gasolina', diesel: 'Diésel' };
 const TRANS_MOTO = { cadena: 'Cadena', cvt: 'Automática (CVT)' };
 const TRANS_AUTO = { manual: 'Manual', auto: 'Automática' };
-const KMDIA = { moto: 30, cuatri: 10, carro: 60, pickup: 60, camion: 120 };
+const TRANS_TRAC = { manual: 'Mecánica', semi: 'Semiautomática', auto: 'Powershift / CVT' };
+const TRAC = { '4x2': '4x2', '4x4': '4x4' };
+const DIST = { banda: 'Banda', cadena: 'Cadena', engranes: 'Engranes' };
+const DIA = { moto: 30, cuatri: 10, carro: 60, pickup: 60, camion: 120, tractor: 3 };
 const esMoto = t => t === 'moto' || t === 'cuatri';
+const transDe = t => esMoto(t) ? TRANS_MOTO : t === 'tractor' ? TRANS_TRAC : TRANS_AUTO;
+const uni = v => v && v.tipo === 'tractor' ? 'h' : 'km';
+const fU = (n, v) => fN(n) + ' ' + uni(v);
 const ICON = {
   moto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 17h6l3-6h-4l-2-3H8M15 6h3l1 5"/></svg>',
   carro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
-  camion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>'
+  camion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+  tractor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="16" r="4"/><circle cx="19" cy="18" r="2"/><path d="M5 12V6h6l2 6h6v4M11 6v6"/></svg>'
 };
-const iconDe = t => esMoto(t) ? ICON.moto : (t === 'camion' ? ICON.camion : ICON.carro);
+const iconDe = t => esMoto(t) ? ICON.moto : t === 'camion' ? ICON.camion : t === 'tractor' ? ICON.tractor : ICON.carro;
 
-/* ================= Plantillas de mantenimiento ================= */
+/* ================= Catálogo de modelos =================
+   d: distribución (banda/cadena/engranes), dk: km para cambiar banda,
+   ac: aceite de motor, bk: km de bujías, x: extras del motor               */
+const CAT = [
+  // --- tus vehículos ---
+  { id: 'jetta-a4', m: 'Volkswagen Jetta A4 / Golf IV', a: '1999–2005', t: 'carro', mot: [
+    { id: 'alh', n: '1.9 TDI ALH (diésel)', c: 'diesel', d: 'banda', dk: 100000, ac: 'VW 505.00 / 505.01 · 4.3 L con filtro', esp: 'jettaALH' },
+    { id: 'aeg', n: '2.0 gasolina 8V', c: 'gasolina', d: 'banda', dk: 100000, bk: 40000 }] },
+  { id: 'jetta-sw', m: 'Volkswagen Jetta Sportwagen / Golf TDI', a: '2009–2014', t: 'carro', mot: [
+    { id: 'cjaa', n: '2.0 TDI CJAA common rail', c: 'diesel', d: 'banda', dk: 150000, ac: 'VW 507.00 5W-30', x: ['dpf', 'dsg'] }] },
+  { id: 's10', m: 'Chevrolet S10', a: '1994–2004', t: 'pickup', mot: [
+    { id: '22', n: '2.2 L 4 cil.', c: 'gasolina', d: 'cadena', ac: '5W-30', bk: 50000 },
+    { id: '43', n: '4.3 L V6 Vortec', c: 'gasolina', d: 'cadena', ac: '5W-30', bk: 50000 }] },
+  { id: 'tacoma1', m: 'Toyota Tacoma', a: '1995–2004', t: 'pickup', mot: [
+    { id: '2rz', n: '2.4 L 2RZ-FE 4 cil.', c: 'gasolina', d: 'cadena', ac: '5W-30', bk: 48000 },
+    { id: '3rz', n: '2.7 L 3RZ-FE 4 cil.', c: 'gasolina', d: 'cadena', ac: '5W-30 · 5.4 L con filtro (4x4)', bk: 48000 },
+    { id: '5vz', n: '3.4 L 5VZ-FE V6', c: 'gasolina', d: 'banda', dk: 144000, ac: '5W-30 · 5.2 L con filtro (4x4)', bk: 48000 }] },
+  { id: 'navi', m: 'Honda Navi', a: '2016–', t: 'moto', tr: 'cvt', mot: [{ id: '110', n: '110 cc', c: 'gasolina' }] },
+  { id: 'klr250', m: 'Kawasaki KLR250', a: '1985–2005', t: 'moto', tr: 'cadena', mot: [{ id: '250', n: '249 cc enfriada por agua', c: 'gasolina', x: ['liq'] }] },
+  { id: 'atv180', m: 'Italika ATV180', a: '', t: 'cuatri', tr: 'cvt', mot: [{ id: '180', n: '180 cc', c: 'gasolina' }] },
+  { id: 'jd6615', m: 'John Deere 6415 / 6615', a: '2004–2010', t: 'tractor', tr: 'manual', trac: '4x4', mot: [
+    { id: '6615', n: '6615 · 6.8 L 6068HL271', c: 'diesel', esp: 'jd', nom: 'John Deere 6615' }, { id: '6415', n: '6415 · 4.5 L 4045HL272', c: 'diesel', esp: 'jd', nom: 'John Deere 6415' }] },
+  { id: 'maxxum', m: 'Case IH Maxxum 110–140', a: '2008–2013', t: 'tractor', tr: 'semi', trac: '4x4', mot: [{ id: '125', n: 'Maxxum 125 · FPT 6.7 L', c: 'diesel', esp: 'case', nom: 'Case IH Maxxum 125' }] },
+  { id: 'mf-comp', m: 'Massey Ferguson compacto con pala', a: '', t: 'tractor', tr: 'manual', trac: '4x4', pala: true, mot: [{ id: 'mf', n: 'Modelo por confirmar', c: 'diesel', esp: 'mf' }] },
+  // --- pickups ---
+  { id: 'hilux1', m: 'Toyota Hilux', a: '1989–2005', t: 'pickup', mot: [
+    { id: '2l', n: '2.4 L 2L diésel', c: 'diesel', d: 'banda', dk: 100000 }, { id: '3l', n: '2.8 L 3L diésel', c: 'diesel', d: 'banda', dk: 100000 },
+    { id: '22r', n: '2.4 L 22R gasolina', c: 'gasolina', d: 'cadena', bk: 40000 }] },
+  { id: 'hilux2', m: 'Toyota Hilux', a: '2005–2015', t: 'pickup', mot: [
+    { id: '2kd', n: '2.5 L 2KD-FTV D-4D', c: 'diesel', d: 'banda', dk: 150000 }, { id: '1kd', n: '3.0 L 1KD-FTV D-4D', c: 'diesel', d: 'banda', dk: 150000 },
+    { id: '2tr', n: '2.7 L 2TR-FE gasolina', c: 'gasolina', d: 'cadena', bk: 40000 }] },
+  { id: 'hilux3', m: 'Toyota Hilux', a: '2016–', t: 'pickup', mot: [
+    { id: '2gd', n: '2.4 L 2GD-FTV', c: 'diesel', d: 'cadena' }, { id: '1gd', n: '2.8 L 1GD-FTV', c: 'diesel', d: 'cadena' },
+    { id: '2tr', n: '2.7 L 2TR-FE gasolina', c: 'gasolina', d: 'cadena', bk: 40000 }] },
+  { id: 'frontier1', m: 'Nissan Frontier D22 / NP300', a: '1998–2015', t: 'pickup', mot: [
+    { id: 'yd25', n: '2.5 L YD25 diésel', c: 'diesel', d: 'cadena' }, { id: 'ka24', n: '2.4 L KA24 gasolina', c: 'gasolina', d: 'cadena', bk: 40000 }] },
+  { id: 'l200a', m: 'Mitsubishi L200', a: '1996–2015', t: 'pickup', mot: [
+    { id: '4d56', n: '2.5 L 4D56 diésel', c: 'diesel', d: 'banda', dk: 100000 }, { id: '4g64', n: '2.4 L 4G64 gasolina', c: 'gasolina', d: 'banda', dk: 100000, bk: 40000 }] },
+  { id: 'l200b', m: 'Mitsubishi L200', a: '2016–', t: 'pickup', mot: [{ id: '4n15', n: '2.4 L 4N15 diésel', c: 'diesel', d: 'cadena' }] },
+  { id: 'bt50', m: 'Mazda BT-50', a: '2006–2011', t: 'pickup', mot: [{ id: 'wlc', n: '2.5 L WL-C diésel', c: 'diesel', d: 'banda', dk: 100000 }] },
+  { id: 'ranger', m: 'Ford Ranger', a: '2012–', t: 'pickup', mot: [{ id: '22', n: '2.2 L TDCi', c: 'diesel', d: 'cadena' }, { id: '32', n: '3.2 L TDCi', c: 'diesel', d: 'cadena' }] },
+  { id: 'dmax', m: 'Isuzu D-Max', a: '2007–', t: 'pickup', mot: [{ id: '4jj1', n: '3.0 L 4JJ1 diésel', c: 'diesel', d: 'engranes' }] },
+  // --- carros ---
+  { id: 'corolla', m: 'Toyota Corolla', a: '2003–2019', t: 'carro', mot: [{ id: '18', n: '1.8 L', c: 'gasolina', d: 'cadena', ac: '5W-30 / 0W-20', bk: 100000 }] },
+  { id: 'yaris', m: 'Toyota Yaris', a: '2006–', t: 'carro', mot: [{ id: '13', n: '1.3 / 1.5 L', c: 'gasolina', d: 'cadena', bk: 100000 }] },
+  { id: 'civic1', m: 'Honda Civic', a: '1996–2000', t: 'carro', mot: [{ id: 'd16', n: '1.6 L D16', c: 'gasolina', d: 'banda', dk: 100000, bk: 50000 }] },
+  { id: 'civic2', m: 'Honda Civic', a: '2006–2015', t: 'carro', mot: [{ id: 'r18', n: '1.8 L R18', c: 'gasolina', d: 'cadena', bk: 100000 }] },
+  { id: 'sentra', m: 'Nissan Sentra', a: '2007–2019', t: 'carro', mot: [{ id: 'mr18', n: '1.8 / 2.0 L', c: 'gasolina', d: 'cadena', bk: 100000 }] },
+  { id: 'accent1', m: 'Hyundai Accent', a: '2000–2005', t: 'carro', mot: [{ id: 'alfa', n: '1.5 / 1.6 L Alpha', c: 'gasolina', d: 'banda', dk: 90000, bk: 40000 }] },
+  { id: 'accent2', m: 'Hyundai Accent / Kia Rio', a: '2012–', t: 'carro', mot: [{ id: 'gamma', n: '1.4 / 1.6 L Gamma', c: 'gasolina', d: 'cadena', bk: 100000 }] },
+  { id: 'mazda3', m: 'Mazda 3', a: '2004–', t: 'carro', mot: [{ id: '20', n: '2.0 / 2.5 L', c: 'gasolina', d: 'cadena', bk: 100000 }] },
+  // --- camiones ---
+  { id: 'npr', m: 'Isuzu NPR / NQR', a: '2008–', t: 'camion', mot: [{ id: '4hk1', n: '5.2 L 4HK1', c: 'diesel', d: 'engranes' }] },
+  { id: 'nkr', m: 'Isuzu NKR', a: '2008–', t: 'camion', mot: [{ id: '4jj1', n: '3.0 L 4JJ1', c: 'diesel', d: 'engranes' }] },
+  { id: 'hino300', m: 'Hino Serie 300 (Dutro)', a: '2004–', t: 'camion', mot: [{ id: 'n04c', n: '4.0 L N04C', c: 'diesel', d: 'engranes' }] },
+  { id: 'intl', m: 'International 4300 / 4700', a: '', t: 'camion', mot: [{ id: 'dt466', n: 'DT466 / MaxxForce DT', c: 'diesel', d: 'engranes' }] },
+  { id: 'fl-m2', m: 'Freightliner M2 106', a: '2003–', t: 'camion', mot: [{ id: 'isb', n: 'Cummins ISB / ISC', c: 'diesel', d: 'engranes' }, { id: 'mbe', n: 'Mercedes MBE 900', c: 'diesel', d: 'engranes' }] },
+  // --- motos ---
+  { id: 'cg125', m: 'Honda CG125 / CB125F', a: '', t: 'moto', tr: 'cadena', mot: [{ id: '125', n: '125 cc', c: 'gasolina' }] },
+  { id: 'xr150', m: 'Honda XR150L', a: '2014–', t: 'moto', tr: 'cadena', mot: [{ id: '150', n: '150 cc', c: 'gasolina' }] },
+  { id: 'ybr', m: 'Yamaha YBR125', a: '', t: 'moto', tr: 'cadena', mot: [{ id: '125', n: '125 cc', c: 'gasolina' }] },
+  { id: 'bws', m: 'Scooter 110–150 cc (BWS, Dio, Vision)', a: '', t: 'moto', tr: 'cvt', mot: [{ id: 'sc', n: '110–150 cc', c: 'gasolina' }] },
+  { id: 'gn125', m: 'Suzuki GN125 / EN125', a: '', t: 'moto', tr: 'cadena', mot: [{ id: '125', n: '125 cc', c: 'gasolina' }] },
+  { id: 'ft150', m: 'Italika FT150 / DM150', a: '', t: 'moto', tr: 'cadena', mot: [{ id: '150', n: '150 cc', c: 'gasolina' }] },
+  { id: 'bajaj', m: 'Bajaj Boxer / Pulsar 150', a: '', t: 'moto', tr: 'cadena', mot: [{ id: '150', n: '100–150 cc', c: 'gasolina' }] }
+];
+const catPor = id => CAT.find(c => c.id === id);
+
+/* ================= Plantillas ================= */
 const P = (id, nombre, km, meses, items, incluye) => ({ id, nombre, km: km || null, meses: meses || null, items: (items || []).filter(Boolean), incluye: incluye || [], activo: true });
-
-function plantilla(t, c, tr) {
-  const d = c === 'diesel';
-  if (esMoto(t)) {
-    const cvt = tr === 'cvt', cu = t === 'cuatri';
-    const L = [
-      P('menor', 'Servicio menor', cu ? 1500 : 3000, 4, [
-        'Cambio de aceite de motor', 'Filtro de aceite (si lleva) o limpiar malla',
-        cvt ? 'Revisar banda y rodillos del CVT' : 'Limpiar, ajustar y lubricar la cadena',
-        'Limpiar filtro de aire', 'Revisar frenos (pastillas o zapatas y líquido)',
-        'Presión y desgaste de llantas', cvt ? 'Cable de acelerador' : 'Cables de acelerador y clutch', 'Luces, bocina y batería',
-        cu && 'Engrasar rótulas y puntas de eje', cu && 'Revisar guardapolvos de las flechas']),
-      P('mayor', 'Servicio mayor', cu ? 6000 : 12000, 12, [
-        'Todo el servicio menor', 'Bujía nueva', 'Filtro de aire nuevo', 'Calibrar válvulas',
-        'Limpiar carburador o cuerpo de aceleración', 'Revisar rodamientos de ruedas (catarinas) y de dirección',
-        'Revisar suspensión y retenes de horquilla', 'Revisar sistema de carga'], ['menor']),
-      P('frenos', 'Líquido de frenos', null, 24, ['Cambio completo y purga'])
-    ];
-    if (cvt) L.push(P('cvt', 'Banda CVT y rodillos', 15000, null, ['Banda de transmisión', 'Rodillos (pesos)', 'Revisar zapatas del embrague']),
-                     P('final', 'Aceite de transmisión final', 6000, 12, ['Cambio de aceite del engranaje final']));
-    else L.push(P('arrastre', 'Kit de arrastre', 20000, null, ['Cadena', 'Piñón', 'Corona (catarina trasera)']));
-    if (!cu) L.push(P('horquilla', 'Aceite de horquilla', 20000, 24, ['Cambio de aceite', 'Revisar retenes']));
-    return L;
-  }
-  if (t === 'camion') {
-    const L = [
-      P('menor', 'Servicio menor', d ? 8000 : 6000, 6, [
-        'Aceite de motor', 'Filtro(s) de aceite', d && 'Purgar trampa de agua y filtros de diésel',
-        'Engrase general: crucetas, pivotes, muelles y quinta rueda', 'Revisar y ajustar frenos',
-        'Purgar tanques de aire (si tiene frenos de aire)', 'Niveles: refrigerante, dirección y embrague',
-        'Llantas: presión, desgaste y tuercas', 'Ballestas, abrazaderas y amortiguadores', 'Luces y reflectivos',
-        'Escanear códigos (si es electrónico)']),
-      P('mayor', 'Servicio mayor', d ? 25000 : 20000, 12, [
-        'Todo el servicio menor', d ? 'Filtros de diésel primario y secundario' : 'Filtro de gasolina',
-        'Filtro de aire (primario y de seguridad)', 'Revisar aceite de caja y diferencial', 'Bandas y tensores',
-        d ? 'Revisar turbo e intercooler' : 'Bujías y encendido', 'Crucetas del cardán y soporte central',
-        'Alternador, motor de arranque y baterías', 'Secador de aire (si tiene frenos de aire)'], ['menor']),
-      P('catarinas', 'Servicio de catarinas', 30000, 12, ['Limpiar y engrasar rodamientos de rueda', 'Retenedores nuevos', 'Ajustar precarga', 'Revisar tambores y zapatas']),
-      P('caja', 'Aceite de caja de cambios', 80000, null, ['Cambio de aceite', 'Revisar respiradero']),
-      P('dif', 'Aceite de diferencial', 80000, null, ['Cambio de aceite', 'Revisar respiradero y retenes']),
-      P('refri', 'Refrigerante', null, 24, ['Cambio completo', 'Revisar mangueras y radiador']),
-      P('frenos', 'Líquido de frenos o embrague', null, 24, ['Si es hidráulico: cambio y purga'])
-    ];
-    if (d) L.push(P('valvulas', 'Calibración de válvulas', 60000, null, ['Ajuste de juego de válvulas', 'Empaque de tapa si hace falta']),
-                   P('inyectores', 'Prueba de inyectores', 150000, null, ['Presión de apertura', 'Patrón de rociado']));
-    else L.push(P('bujias', 'Bujías', 30000, null, ['Bujías nuevas', 'Revisar cables o bobinas']));
-    return L;
-  }
-  // carro y pickup
-  const pk = t === 'pickup', man = tr === 'manual';
-  const L = [
-    P('menor', 'Servicio menor', d ? 5000 : 7500, 6, [
-      'Aceite de motor (norma del fabricante)', 'Filtro de aceite', d && 'Purgar agua del filtro de diésel',
-      'Revisar filtro de aire', 'Niveles: refrigerante, frenos, dirección y limpiaparabrisas',
-      'Presión y desgaste de llantas', 'Frenos, bujes y guardapolvos', 'Fugas de aceite y mangueras',
-      pk && 'Engrasar crucetas y rótulas (si tienen grasera)', 'Escanear códigos']),
-    P('mayor', 'Servicio mayor', d ? 20000 : 30000, 12, [
-      'Todo el servicio menor', d ? 'Filtro de diésel (y purgar)' : 'Filtro de gasolina', 'Filtro de aire nuevo', 'Filtro de cabina',
-      d ? 'Limpiar admisión, EGR e intercooler' : 'Limpiar cuerpo de aceleración y sensor MAF',
-      d ? 'Revisar turbo (juego del eje y actuador)' : 'Revisar bobinas y cables de bujía',
-      'Banda de accesorios y tensor', man && 'Revisar embrague (juego y patinaje)', 'Alineación y balanceo', 'Batería y alternador'], ['menor']),
-    P('distribucion', 'Banda de tiempo y bomba de agua', 100000, 60, ['Banda de tiempo', 'Tensor y polea loca', 'Bomba de agua', 'Termostato', 'Si el motor lleva cadena, desactiva este punto']),
-    man ? P('caja', 'Aceite de caja manual', 60000, null, ['Cambio de aceite de caja'])
-        : P('caja', 'Aceite y filtro de caja automática', 50000, null, ['Aceite ATF de la norma correcta', 'Filtro y empaque del cárter', 'Revisar nivel a temperatura']),
-    P('catarinas', 'Servicio de catarinas', 40000, 24, ['Limpiar y engrasar rodamientos de rueda', 'Retenedores nuevos', 'Ajustar precarga', 'Si la maza es sellada, solo revisar juego y ruido']),
-    P('refri', 'Refrigerante', null, 30, ['Cambio completo', 'Revisar mangueras y tapón']),
-    P('frenos', 'Líquido de frenos', null, 24, ['Cambio completo y purga']),
-    P('direccion', 'Aceite de dirección hidráulica', 60000, null, ['Cambio de aceite']),
-    P('rotacion', 'Rotación de llantas', 10000, null, ['Rotar llantas', 'Revisar presión'])
-  ];
-  if (d) L.push(P('inyectores', 'Prueba de inyectores', 150000, null, ['Presión de apertura', 'Patrón de rociado']));
-  else L.push(P('bujias', 'Bujías', 40000, null, ['Bujías nuevas']));
-  if (pk) L.push(P('dif', 'Aceite de diferencial(es) y transfer', 40000, null, ['Diferencial trasero', 'Diferencial delantero y transfer (si es 4x4)']));
-  return L;
-}
 
 function plantillaJetta() {
   return [
@@ -227,8 +234,110 @@ function plantillaJetta() {
   ];
 }
 
+// intervalos de tractores (horas). Fuentes: guías de servicio de cada marca; el MF es genérico.
+const TRACT = {
+  jd: { ac: 250, acT: 'Aceite Plus-50 II 15W-40 · 20 L (6615)', acN: 'Con Plus-50 II, filtro JD y diésel bajo en azufre se puede llevar a 500 h', comb: 500, filt: 750, th: 1500, thT: 'Hy-Gard · 52 L (+3 L con doble tracción)', eje: 1500, ejeT: 'Hy-Gard · carcasa 6.3 L + 0.75 L por mando final', aire: 1500, valv: 2000 },
+  case: { ac: 600, acT: 'Aceite 15W-40 · 15 L', comb: 600, filt: 1200, th: 1200, thT: 'Aceite de transmisión/hidráulico · 62 L', eje: 1200, ejeT: 'Diferencial delantero · 9 L', aire: 1200, valv: 1800 },
+  mf: { ac: 250, acT: 'Aceite de motor 15W-40', comb: 500, filt: 500, th: 1000, thT: 'Aceite de transmisión/hidráulico', eje: 1000, ejeT: 'Eje delantero y mandos finales', aire: 1000, valv: 1000 }
+};
+function plantTractor(f) {
+  const k = TRACT[f.esp] || TRACT.mf, cuatro = f.traccion !== '4x2';
+  return [
+    P('semanal', 'Engrase y revisión semanal', 50, null, ['Niveles: aceite de motor, transmisión/hidráulico y refrigerante (diario)',
+      'Limpiar rejillas y radiador', 'Purgar agua del filtro de combustible', 'Engrasar pivotes del eje delantero y dirección', cuatro && 'Engrasar crucetas de la flecha delantera',
+      f.pala && 'Pala: engrasar pasadores y cilindros (diario si trabaja mucho)', f.pala && 'Pala: revisar mangueras, acoples y fugas', 'Presión de llantas y tuercas', 'Limpiar elemento primario del filtro de aire si hay polvo']),
+    P('motor', 'Aceite de motor y filtro', k.ac, 12, [k.acT, 'Filtro de aceite', k.acN]),
+    P('comb', 'Filtros de combustible', k.comb, 12, ['Filtro primario (trampa de agua)', 'Filtro secundario', 'Purgar el sistema']),
+    P('filtros', 'Filtros de transmisión e hidráulico', k.filt, 12, ['Filtro de transmisión', 'Filtro hidráulico', 'Revisar nivel del aceite']),
+    P('th', 'Aceite de transmisión e hidráulico', k.th, 24, [k.thT, 'Cambiar también los filtros', 'Limpiar rejilla de succión si tiene']),
+    cuatro && P('eje', 'Eje delantero 4x4', k.eje, 24, [k.ejeT, 'Revisar respiraderos y retenes']),
+    P('aire', 'Filtro de aire', k.aire, 24, ['Elemento primario nuevo', 'Elemento de seguridad (cada tercer cambio)', 'Filtro de cabina si tiene']),
+    P('refri', 'Refrigerante', null, 24, ['Cambio completo', 'Revisar mangueras y bandas']),
+    P('valvulas', 'Calibración de válvulas', k.valv, null, ['Ajuste de juego de válvulas (verifica la hora exacta en el manual)']),
+    f.pala && P('pala', 'Pala: revisión a fondo', 500, 12, ['Pasadores y bujes (juego)', 'Sellos de cilindros', 'Mangueras y acoples rápidos', 'Soldaduras y soportes'])
+  ].filter(Boolean);
+}
+
+function plantilla(f) {
+  const t = f.tipo, d = f.combustible === 'diesel', x = f.x || [];
+  if (t === 'tractor') return plantTractor(f);
+  if (f.esp === 'jettaALH') return plantillaJetta();
+  if (esMoto(t)) {
+    const cvt = f.trans === 'cvt', cu = t === 'cuatri';
+    const L = [
+      P('menor', 'Servicio menor', cu ? 1500 : 3000, 4, [
+        'Cambio de aceite de motor', 'Filtro de aceite (si lleva) o limpiar malla',
+        cvt ? 'Revisar banda y rodillos del CVT' : 'Limpiar, ajustar y lubricar la cadena',
+        'Limpiar filtro de aire', 'Revisar frenos (pastillas o zapatas y líquido)', 'Presión y desgaste de llantas',
+        cvt ? 'Cable de acelerador' : 'Cables de acelerador y clutch', 'Luces, bocina y batería',
+        cu && 'Engrasar rótulas y puntas de eje', cu && 'Revisar guardapolvos de las flechas']),
+      P('mayor', 'Servicio mayor', cu ? 6000 : 12000, 12, [
+        'Todo el servicio menor', 'Bujía nueva', 'Filtro de aire nuevo', 'Calibrar válvulas', 'Limpiar carburador o cuerpo de aceleración',
+        'Revisar rodamientos de ruedas (catarinas) y de dirección', !cu && 'Revisar suspensión y retenes de horquilla', 'Revisar sistema de carga'], ['menor']),
+      P('frenos', 'Líquido de frenos', null, 24, ['Cambio completo y purga'])
+    ];
+    if (cvt) L.push(P('cvt', 'Banda CVT y rodillos', 15000, null, ['Banda de transmisión', 'Rodillos (pesos)', 'Revisar zapatas del embrague']), P('final', 'Aceite de transmisión final', 6000, 12, ['Cambio de aceite del engranaje final']));
+    else L.push(P('arrastre', 'Kit de arrastre', 20000, null, ['Cadena', 'Piñón', 'Corona']));
+    if (!cu) L.push(P('horquilla', 'Aceite de horquilla', 20000, 24, ['Cambio de aceite', 'Revisar retenes']));
+    if (x.includes('liq')) L.push(P('refri', 'Refrigerante', null, 24, ['Cambio completo', 'Revisar mangueras y radiador']));
+    return L;
+  }
+  const cuatro = f.traccion === '4x4';
+  const banda = f.dist === 'banda' || !f.dist;
+  const plDist = banda ? P('distribucion', 'Banda de tiempo y bomba de agua', f.dk || 100000, 60, ['Banda de tiempo', 'Tensor y polea loca', 'Bomba de agua', 'Termostato', !f.dist && 'Si el motor lleva cadena o engranes, apaga este punto']) : null;
+  if (t === 'camion') {
+    const L = [
+      P('menor', 'Servicio menor', d ? 8000 : 6000, 6, [
+        f.ac ? 'Aceite ' + f.ac : 'Aceite de motor', 'Filtro(s) de aceite', d && 'Purgar trampa de agua y filtros de diésel',
+        'Engrase general: crucetas, pivotes, muelles y quinta rueda', 'Revisar y ajustar frenos', 'Purgar tanques de aire (si tiene frenos de aire)',
+        'Niveles: refrigerante, dirección y embrague', 'Llantas: presión, desgaste y tuercas', 'Ballestas, abrazaderas y amortiguadores', 'Luces y reflectivos', 'Escanear códigos (si es electrónico)']),
+      P('mayor', 'Servicio mayor', d ? 25000 : 20000, 12, [
+        'Todo el servicio menor', d ? 'Filtros de diésel primario y secundario' : 'Filtro de gasolina', 'Filtro de aire (primario y de seguridad)',
+        'Revisar aceite de caja y diferencial', 'Bandas y tensores', d ? 'Revisar turbo e intercooler' : 'Bujías y encendido',
+        'Crucetas del cardán y soporte central', 'Alternador, motor de arranque y baterías', 'Secador de aire (si tiene frenos de aire)'], ['menor']),
+      P('catarinas', 'Servicio de catarinas', 30000, 12, ['Limpiar y engrasar rodamientos de rueda', 'Retenedores nuevos', 'Ajustar precarga', 'Revisar tambores y zapatas']),
+      P('caja', 'Aceite de caja de cambios', 80000, null, ['Cambio de aceite', 'Revisar respiradero']),
+      P('dif', 'Aceite de diferencial', 80000, null, ['Cambio de aceite', 'Revisar respiradero y retenes']),
+      P('refri', 'Refrigerante', null, 24, ['Cambio completo', 'Revisar mangueras y radiador']),
+      P('frenos', 'Líquido de frenos o embrague', null, 24, ['Si es hidráulico: cambio y purga'])
+    ];
+    if (f.dist === 'banda') L.push(plDist);
+    if (d) L.push(P('valvulas', 'Calibración de válvulas', 60000, null, ['Ajuste de juego de válvulas']), P('inyectores', 'Prueba de inyectores', 150000, null, ['Presión de apertura', 'Patrón de rociado']));
+    else L.push(P('bujias', 'Bujías', f.bk || 30000, null, ['Bujías nuevas', 'Revisar cables o bobinas']));
+    if (cuatro) L.push(P('del', 'Eje delantero y transfer (4x4)', 40000, null, ['Diferencial delantero', 'Caja de transferencia', 'Engrasar flechas']));
+    return L;
+  }
+  // carro y pickup
+  const pk = t === 'pickup', man = f.trans === 'manual';
+  const L = [
+    P('menor', 'Servicio menor', d ? 5000 : 7500, 6, [
+      f.ac ? 'Aceite ' + f.ac : 'Aceite de motor (norma del fabricante)', 'Filtro de aceite', d && 'Purgar agua del filtro de diésel',
+      'Revisar filtro de aire', 'Niveles: refrigerante, frenos, dirección y limpiaparabrisas', 'Presión y desgaste de llantas', 'Frenos, bujes y guardapolvos',
+      'Fugas de aceite y mangueras', (pk || cuatro) && 'Engrasar crucetas y rótulas (si tienen grasera)', 'Escanear códigos']),
+    P('mayor', 'Servicio mayor', d ? 20000 : 30000, 12, [
+      'Todo el servicio menor', d ? 'Filtro de diésel (y purgar)' : 'Filtro de gasolina', 'Filtro de aire nuevo', 'Filtro de cabina',
+      d ? 'Limpiar admisión, EGR e intercooler' : 'Limpiar cuerpo de aceleración y sensor MAF', d ? 'Revisar turbo (juego del eje y actuador)' : 'Revisar bobinas y cables de bujía',
+      x.includes('dpf') && 'Revisar DPF y regeneraciones con escáner', f.dist === 'cadena' && 'Escuchar ruido de cadena al arrancar en frío',
+      cuatro && 'Revisar manzanas de rueda libre y homocinéticas', 'Banda de accesorios y tensor', man && 'Revisar embrague (juego y patinaje)', 'Alineación y balanceo', 'Batería y alternador'], ['menor']),
+    plDist,
+    man ? P('caja', 'Aceite de caja manual', 60000, null, ['Cambio de aceite de caja'])
+        : x.includes('dsg') ? P('caja', 'Aceite y filtro DSG', 60000, null, ['Aceite DSG y filtro', 'Si es caja manual, cambia este punto'])
+        : P('caja', 'Aceite y filtro de caja automática', 50000, null, ['Aceite ATF de la norma correcta', 'Filtro y empaque del cárter', 'Revisar nivel a temperatura']),
+    P('catarinas', 'Servicio de catarinas', 40000, 24, ['Limpiar y engrasar rodamientos de rueda', 'Retenedores nuevos', 'Ajustar precarga', 'Si la maza es sellada, solo revisar juego y ruido']),
+    P('refri', 'Refrigerante', null, 30, ['Cambio completo', 'Revisar mangueras y tapón']),
+    P('frenos', 'Líquido de frenos', null, 24, ['Cambio completo y purga']),
+    P('direccion', 'Aceite de dirección hidráulica', 60000, null, ['Cambio de aceite']),
+    P('rotacion', 'Rotación de llantas', 10000, null, ['Rotar llantas', 'Revisar presión'])
+  ].filter(Boolean);
+  if (d) L.push(P('inyectores', 'Prueba de inyectores', 150000, null, ['Presión de apertura', 'Patrón de rociado']));
+  else L.push(P('bujias', 'Bujías', f.bk || 40000, null, ['Bujías nuevas']));
+  if (pk || cuatro) L.push(P('dif', cuatro ? 'Diferenciales y transfer (4x4)' : 'Aceite de diferencial', 40000, null, ['Diferencial trasero', cuatro && 'Diferencial delantero', cuatro && 'Caja de transferencia', cuatro && 'Engrasar flechas cardán']));
+  return L;
+}
+
 /* ================= Datos ================= */
-let D = { v: 1, vehiculos: [], actual: null, cfg: { hora: 8, avisoKm: 500, avisoDias: 7 } };
+const CFG0 = { hora: 8, avisoKm: 500, avisoH: 10, avisoDias: 7 };
+let D = { v: 2, vehiculos: [], actual: null, cfg: Object.assign({}, CFG0) };
 let tab = 'estado';
 const CLAVE = 'servicios-datos';
 
@@ -238,7 +347,8 @@ async function cargar() {
   try { if (Pref) txt = (await Pref.get({ key: CLAVE })).value; } catch (e) {}
   if (!txt) { try { txt = localStorage.getItem(CLAVE); } catch (e) {} }
   if (txt) { try { const o = JSON.parse(txt); if (o && Array.isArray(o.vehiculos)) D = Object.assign(D, o); } catch (e) {} }
-  D.cfg = Object.assign({ hora: 8, avisoKm: 500, avisoDias: 7 }, D.cfg || {});
+  D.cfg = Object.assign({}, CFG0, D.cfg || {});
+  D.vehiculos.forEach(v => { v.lecturas = v.lecturas || []; v.servicios = v.servicios || []; v.planes = v.planes || []; v.traccion = v.traccion || '4x2'; });
 }
 let tGuardar = null;
 function guardar() {
@@ -251,7 +361,6 @@ function guardar() {
 const veh = () => D.vehiculos.find(v => v.id === D.actual) || D.vehiculos[0] || null;
 
 /* ================= Cálculos ================= */
-// todas las lecturas: las anotadas y las de cada servicio
 function lecturas(v) {
   const L = v.lecturas.map(l => ({ f: l.f, km: l.km }));
   v.servicios.forEach(s => { if (s.km != null) L.push({ f: s.f, km: s.km }); });
@@ -261,7 +370,6 @@ function ultimaLectura(v) {
   const L = lecturas(v); if (!L.length) return null;
   return L.reduce((m, l) => (l.km > m.km || (l.km === m.km && l.f > m.f)) ? l : m, L[0]);
 }
-// km por día a partir de las lecturas de los últimos 120 días (si hay suficientes)
 function ritmo(v) {
   if (v.kmDiaFijo) return { val: v.kmDiaFijo, fuente: 'fijo' };
   const L = lecturas(v); const u = ultimaLectura(v);
@@ -271,9 +379,9 @@ function ritmo(v) {
     const base = ventana.length >= 2 ? ventana[0] : L[0];
     const dias = diffDays(parseD(base.f), parseD(u.f));
     const km = u.km - base.km;
-    if (dias >= 3 && km > 0) return { val: km / dias, fuente: 'calc', dias };
+    if (dias >= 3 && km > 0) return { val: km / dias, fuente: 'calc' };
   }
-  return { val: KMDIA[v.tipo] || 50, fuente: 'defecto' };
+  return { val: DIA[v.tipo] || 50, fuente: 'defecto' };
 }
 function ultimoHecho(v, p) {
   const cubre = new Set([p.id]);
@@ -282,19 +390,18 @@ function ultimoHecho(v, p) {
   v.servicios.forEach(s => { if ((s.planes || []).some(id => cubre.has(id))) { if (!best || s.f > best.f || (s.f === best.f && (s.km || 0) > (best.km || 0))) best = s; } });
   return best;
 }
+const anticipo = v => uni(v) === 'h' ? D.cfg.avisoH : D.cfg.avisoKm;
 function estadoPlan(v, p) {
   const u = ultimaLectura(v), r = ritmo(v), hoy = parseD(hoyStr());
   const last = ultimoHecho(v, p);
   if (!last) return { sin: true, nivel: 'none', orden: 1e9 };
-  const res = { last, nivel: 'ok' };
-  let fechas = [];
+  const res = { last, nivel: 'ok' }; const fechas = [];
   if (p.km && last.km != null) {
     res.kmTope = last.km + p.km;
     const kmAct = u ? u.km : last.km;
     res.kmFalta = res.kmTope - kmAct;
     res.fracKm = 1 - res.kmFalta / p.km;
-    const base = u ? parseD(u.f) : parseD(last.f);
-    fechas.push(addDays(base, Math.max(0, res.kmFalta) / r.val));
+    fechas.push(addDays(u ? parseD(u.f) : parseD(last.f), Math.max(0, res.kmFalta) / r.val));
     if (res.kmFalta <= 0) res.nivel = 'bad';
   }
   if (p.meses) {
@@ -307,21 +414,13 @@ function estadoPlan(v, p) {
   if (!fechas.length) return { sin: true, nivel: 'none', orden: 1e9 };
   res.fecha = fechas.reduce((a, b) => a < b ? a : b);
   res.diasEst = diffDays(hoy, res.fecha);
-  if (res.nivel !== 'bad' && ((res.kmFalta != null && res.kmFalta <= D.cfg.avisoKm * 2) || res.diasEst <= Math.max(14, D.cfg.avisoDias * 2))) res.nivel = 'warn';
+  if (res.nivel !== 'bad' && ((res.kmFalta != null && res.kmFalta <= anticipo(v) * 2) || res.diasEst <= Math.max(14, D.cfg.avisoDias * 2))) res.nivel = 'warn';
   res.frac = Math.max(res.fracKm || 0, res.fracT || 0);
   res.orden = res.diasEst;
   return res;
 }
-function textoFalta(e) {
-  const partes = [];
-  if (e.kmFalta != null) partes.push(e.kmFalta > 0 ? 'Faltan ' + fKm(e.kmFalta) + ' km' : 'Pasado por ' + fKm(-e.kmFalta) + ' km');
-  if (e.diasEst > 0) partes.push('~' + fFecha(e.fecha));
-  else if (e.diasFalta != null && e.diasFalta <= 0) partes.push('venció el ' + fFecha(e.fechaTope));
-  else partes.push('toca ya');
-  return partes.join(' · ');
-}
-const PILL = { ok: ['p-ok', 'Al día'], warn: ['p-warn', 'Pronto'], bad: ['p-bad', 'Vencido'], none: ['p-none', 'Sin registro'] };
-const COLOR = { ok: 'var(--ok)', warn: 'var(--warn)', bad: 'var(--bad)', none: '#bbb' };
+const intervaloTxt = (p, v) => 'Cada ' + [p.km ? fU(p.km, v) : '', p.meses ? p.meses + ' meses' : ''].filter(Boolean).join(' o ');
+const COLOR = { ok: 'var(--ok)', warn: 'var(--warn)', bad: 'var(--bad)', none: '#b8bbbf' };
 
 /* ================= Notificaciones ================= */
 async function permisoAvisos() {
@@ -332,29 +431,24 @@ function aLaHora(d) { const x = new Date(d); x.setHours(D.cfg.hora, 0, 0, 0); re
 function proximaHora() { const ahora = new Date(); let x = aLaHora(ahora); if (x <= ahora) x = aLaHora(addDays(ahora, 1)); return x; }
 async function programarAvisos() {
   const LN = plugin('LocalNotifications'); if (!LN) return;
-  try {
-    const pend = await LN.getPending();
-    if (pend.notifications && pend.notifications.length) await LN.cancel({ notifications: pend.notifications.map(n => ({ id: n.id })) });
-  } catch (e) {}
+  try { const pend = await LN.getPending(); if (pend.notifications && pend.notifications.length) await LN.cancel({ notifications: pend.notifications.map(n => ({ id: n.id })) }); } catch (e) {}
   const lista = []; const ahora = new Date();
   D.vehiculos.forEach((v, vi) => {
-    const baseId = (vi + 1) * 1000;
-    const vencidos = [];
+    const baseId = (vi + 1) * 1000, vencidos = [], r = ritmo(v).val;
     v.planes.forEach((p, pi) => {
       if (!p.activo) return;
       const e = estadoPlan(v, p); if (e.sin) return;
-      const r = ritmo(v).val;
-      const antes = Math.max(D.cfg.avisoDias, Math.ceil(D.cfg.avisoKm / r));
+      const antes = Math.max(D.cfg.avisoDias, Math.ceil(anticipo(v) / r));
       const tAviso = aLaHora(addDays(e.fecha, -antes)), tVence = aLaHora(e.fecha);
       if (e.nivel === 'bad' || tVence <= ahora) { vencidos.push(p.nombre); return; }
-      if (tAviso > ahora) lista.push({ id: baseId + pi * 2, title: v.nombre + ': se acerca ' + p.nombre, body: 'Te toca alrededor del ' + fFecha(e.fecha) + (e.kmTope ? ' o a los ' + fKm(e.kmTope) + ' km.' : '.'), schedule: { at: tAviso, allowWhileIdle: true } });
-      lista.push({ id: baseId + pi * 2 + 1, title: v.nombre + ': toca ' + p.nombre, body: e.kmTope ? 'Estimado a los ' + fKm(e.kmTope) + ' km. Actualiza el kilometraje para confirmar.' : 'Hoy se cumple el plazo.', schedule: { at: tVence, allowWhileIdle: true } });
+      if (tAviso > ahora) lista.push({ id: baseId + pi * 2, title: v.nombre + ': se acerca ' + p.nombre, body: 'Toca alrededor del ' + fFecha(e.fecha) + (e.kmTope ? ' o a las ' + fU(e.kmTope, v) + '.' : '.'), schedule: { at: tAviso, allowWhileIdle: true } });
+      lista.push({ id: baseId + pi * 2 + 1, title: v.nombre + ': toca ' + p.nombre, body: e.kmTope ? 'Estimado a ' + fU(e.kmTope, v) + '. Anota la lectura para confirmar.' : 'Hoy se cumple el plazo.', schedule: { at: tVence, allowWhileIdle: true } });
     });
     if (vencidos.length) lista.push({ id: baseId + 900, title: v.nombre + ': servicios vencidos', body: vencidos.join(', '), schedule: { at: proximaHora(), allowWhileIdle: true } });
     const u = ultimaLectura(v);
     if (u) {
       let t = aLaHora(addDays(parseD(u.f), 7)); if (t <= ahora) t = proximaHora();
-      lista.push({ id: baseId + 901, title: v.nombre + ': anota el kilometraje', body: 'Con la lectura nueva se afina la fecha del próximo servicio.', schedule: { at: t, allowWhileIdle: true } });
+      lista.push({ id: baseId + 901, title: v.nombre + ': anota ' + (uni(v) === 'h' ? 'el horómetro' : 'el kilometraje'), body: 'Con la lectura nueva se afina la fecha del próximo servicio.', schedule: { at: t, allowWhileIdle: true } });
     }
   });
   if (!lista.length) return;
@@ -362,10 +456,11 @@ async function programarAvisos() {
 }
 
 /* ================= Vistas ================= */
+const descVeh = v => [TIPOS[v.tipo], v.tipo !== 'tractor' && !esMoto(v.tipo) ? COMB[v.combustible] : '', v.traccion === '4x4' && !esMoto(v.tipo) ? '4x4' : '', transDe(v.tipo)[v.trans]].filter(Boolean).join(' · ');
 function render() {
   const v = veh();
   $('#vehNom').textContent = v ? v.nombre : 'Servicios';
-  $('#vehSub').textContent = v ? [TIPOS[v.tipo], COMB[v.combustible], (esMoto(v.tipo) ? TRANS_MOTO : TRANS_AUTO)[v.trans]].filter(Boolean).join(' · ') + '  ▾' : 'Agrega tu primer vehículo';
+  $('#vehSub').textContent = v ? descVeh(v) + '  ▾' : 'Agrega tu primer vehículo';
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   $('#fab').style.display = v && tab !== 'plan' ? 'flex' : 'none';
   $('#tabs').style.display = v ? 'grid' : 'none';
@@ -373,74 +468,95 @@ function render() {
   $('#main').innerHTML = tab === 'estado' ? vistaEstado(v) : tab === 'historial' ? vistaHistorial(v) : vistaPlan(v);
 }
 function vistaInicio() {
-  return '<div class="card" style="margin-top:20px"><h2 style="margin:0 0 6px">Bienvenido</h2><p class="muted" style="margin:0 0 16px">Agrega tus vehículos. La app arma el plan de mantenimiento según el tipo y el combustible, calcula cuándo toca cada servicio con tus lecturas de kilometraje y te avisa.</p>' +
-    '<button class="btn acc full" data-act="jetta">Agregar Jetta TDI 2002 (plantilla lista)</button><div style="height:10px"></div><button class="btn lt full" data-act="nuevoVeh">Agregar otro vehículo</button></div><div class="brand">Desarrollo GF</div>';
+  return '<div class="card" style="margin-top:14px"><h2 style="margin:0 0 4px;font-size:20px">Bienvenido</h2><p class="muted" style="margin:0 0 12px">Agrega tus vehículos y tractores. Elige el modelo del catálogo o llena la ficha, y la app arma el plan de mantenimiento, calcula cuándo toca cada servicio con tus lecturas y te avisa.</p>' +
+    '<button class="btn acc full" data-act="nuevoVeh">Agregar vehículo</button></div><div class="brand">Desarrollo GF</div>';
 }
 function vistaEstado(v) {
-  const u = ultimaLectura(v), r = ritmo(v);
+  const u = ultimaLectura(v), r = ritmo(v), U = uni(v);
   const act = v.planes.filter(p => p.activo).map(p => ({ p, e: estadoPlan(v, p) })).sort((a, b) => a.e.orden - b.e.orden);
   const prox = act.find(x => !x.e.sin);
-  let h = '<div class="card km"><div><div class="muted">Kilometraje</div><div class="n">' + (u ? fKm(u.km) : '—') + '</div><small>' +
-    (u ? 'Anotado ' + (diffDays(parseD(u.f), new Date()) === 0 ? 'hoy' : 'hace ' + diffDays(parseD(u.f), new Date()) + ' días') : 'Sin lecturas todavía') +
-    ' · ' + Math.round(r.val) + ' km/día ' + (r.fuente === 'calc' ? '(calculado)' : r.fuente === 'fijo' ? '(fijo)' : '(estimado)') + '</small></div><button class="btn acc" data-act="km">Anotar km</button></div>';
+  const hace = u ? diffDays(parseD(u.f), new Date()) : null;
+  let h = '<div class="hd"><div class="r"><div><div class="n">' + (u ? fN(u.km) : '—') + ' <small>' + U + '</small></div><div class="s">' +
+    (u ? (hace === 0 ? 'Anotado hoy' : 'Hace ' + hace + ' días') : 'Sin lecturas') + ' · ' + (Math.round(r.val * 10) / 10) + ' ' + U + '/día ' + (r.fuente === 'calc' ? 'calculado' : r.fuente === 'fijo' ? 'fijo' : 'estimado') + '</div></div>' +
+    '<button class="btn acc" data-act="km">' + (U === 'h' ? 'Anotar horas' : 'Anotar km') + '</button></div>';
   if (prox) {
-    const igual = act.filter(x => x !== prox && !x.e.sin && (prox.e.diasEst <= 0 ? x.e.diasEst <= 0 || x.e.nivel === 'bad' : Math.abs(diffDays(x.e.fecha, prox.e.fecha)) <= 7)).map(x => x.p.nombre);
-    h += '<div class="card next"><div class="lbl">Próximo servicio</div><h2>' + esc(prox.p.nombre) + '</h2><p>' + esc(prox.e.diasEst > 0 ? 'Aproximadamente el ' + fFecha(prox.e.fecha) + ' (en ' + prox.e.diasEst + ' días)' : 'Ya te toca') + (prox.e.kmTope ? ' · a los ' + fKm(prox.e.kmTope) + ' km' : '') + '</p>' +
-      (igual.length ? '<p style="margin-top:6px;color:#b9bdc4;font-size:14px">' + (prox.e.diasEst <= 0 ? 'También vencidos: ' : 'Aprovecha y haz también: ') + esc(igual.join(', ')) + '</p>' : '') + '</div>';
-  } else if (act.length) {
-    h += '<div class="card"><b>Indica cuándo se hizo cada servicio por última vez</b><p class="muted" style="margin:4px 0 0">Toca cada punto de la lista y pon la fecha y el kilometraje en que se hizo. Desde ahí la app calcula el próximo.</p></div>';
-  }
-  h += '<div class="h">Mantenimientos</div>';
+    const venc = prox.e.diasEst <= 0;
+    const otros = act.filter(x => x !== prox && !x.e.sin && (venc ? x.e.nivel === 'bad' || x.e.diasEst <= 0 : Math.abs(diffDays(x.e.fecha, prox.e.fecha)) <= 7)).map(x => x.p.nombre);
+    h += '<div class="nx">Próximo: <b>' + esc(prox.p.nombre) + '</b><br>' + (venc ? 'Ya toca' : '~' + fFecha(prox.e.fecha) + ' (' + prox.e.diasEst + ' días)') + (prox.e.kmTope ? ' · a ' + fU(prox.e.kmTope, v) : '') +
+      (otros.length ? '<br><span style="color:#b9bdc4">' + (venc ? 'También vencidos: ' : 'Junto con: ') + esc(otros.join(', ')) + '</span>' : '') + '</div>';
+  } else if (act.length) h += '<div class="nx">Toca cada mantenimiento y anota cuándo se hizo por última vez para calcular el próximo.</div>';
+  h += '</div><div class="h"><span>Mantenimientos</span><span>' + act.length + '</span></div><div class="list">';
   act.forEach(({ p, e }) => {
-    const pl = PILL[e.nivel];
-    h += '<button class="plan" data-act="reg" data-plan="' + esc(p.id) + '"><div class="r1"><b>' + esc(p.nombre) + '</b><span class="pill ' + pl[0] + '">' + pl[1] + '</span></div>' +
-      '<div class="d">' + (e.sin ? 'Toca para anotar cuándo se hizo por última vez' : esc(textoFalta(e))) + '</div>' +
-      '<div class="d" style="font-size:13px">' + esc(intervaloTxt(p)) + (e.last ? ' · último: ' + fFecha(e.last.f) + (e.last.km != null ? ', ' + fKm(e.last.km) + ' km' : '') : '') + '</div>' +
+    let der = '', lin2 = '';
+    if (e.sin) { der = '<em style="color:var(--mut);font-weight:600">anotar</em>'; lin2 = intervaloTxt(p, v); }
+    else {
+      der = '<em style="color:' + COLOR[e.nivel] + '">' + (e.kmFalta != null ? (e.kmFalta > 0 ? fN(e.kmFalta) + ' ' + U : '+' + fN(-e.kmFalta) + ' ' + U) : (e.diasEst > 0 ? e.diasEst + ' d' : 'vencido')) + '</em>';
+      lin2 = (e.diasEst > 0 ? '~' + fCorta(e.fecha) : 'toca ya') + (e.kmTope ? ' · a ' + fU(e.kmTope, v) : '') + ' · último ' + fCorta(e.last.f);
+    }
+    h += '<button class="it" data-act="reg" data-plan="' + esc(p.id) + '"><div class="a"><span class="dot" style="background:' + COLOR[e.nivel] + '"></span><b>' + esc(p.nombre) + '</b>' + der + '</div><div class="b">' + esc(lin2) + '</div>' +
       (e.sin ? '' : '<div class="bar"><i style="width:' + Math.min(100, Math.max(3, Math.round(e.frac * 100))) + '%;background:' + COLOR[e.nivel] + '"></i></div>') + '</button>';
   });
-  return h;
+  return h + '</div>';
 }
-const intervaloTxt = p => 'Cada ' + [p.km ? fKm(p.km) + ' km' : '', p.meses ? p.meses + ' meses' : ''].filter(Boolean).join(' o ');
 function vistaHistorial(v) {
   const S = v.servicios.slice().sort((a, b) => a.f < b.f ? 1 : a.f > b.f ? -1 : (b.km || 0) - (a.km || 0));
   const total = S.reduce((t, s) => t + (s.costo || 0), 0);
-  let h = '<div class="card"><div class="row"><div><div class="muted">Servicios</div><b style="font-size:24px">' + S.length + '</b></div><div><div class="muted">Gastado</div><b style="font-size:24px">Q' + fKm(total) + '</b></div></div></div>';
+  let h = '<div class="hd"><div class="r"><div><div class="s">Servicios</div><div class="n">' + S.length + '</div></div><div style="text-align:right"><div class="s">Gastado</div><div class="n">Q' + fN(total) + '</div></div></div></div>';
+  h += '<div class="h"><span>Servicios</span></div>';
   if (!S.length) h += '<div class="empty">Todavía no hay servicios registrados.</div>';
-  S.forEach(s => {
-    const nombres = (s.planes || []).map(id => (v.planes.find(p => p.id === id) || { nombre: id }).nombre);
-    h += '<button class="hist" data-act="verServ" data-id="' + esc(s.id) + '"><div class="t"><span>' + esc(nombres.join(' + ') || 'Servicio') + '</span><span>' + (s.costo ? 'Q' + fKm(s.costo) : '') + '</span></div><div class="s">' + fFecha(s.f) + (s.km != null ? ' · ' + fKm(s.km) + ' km' : '') + (s.taller ? ' · ' + esc(s.taller) : '') + '</div></button>';
-  });
+  else {
+    h += '<div class="list">';
+    S.forEach(s => {
+      const nombres = (s.planes || []).map(id => (v.planes.find(p => p.id === id) || { nombre: id }).nombre);
+      h += '<button class="it" data-act="verServ" data-id="' + esc(s.id) + '"><div class="a"><b style="margin-left:0">' + esc(nombres.join(' + ') || 'Servicio') + '</b><em>' + (s.costo ? 'Q' + fN(s.costo) : '') + '</em></div><div class="b" style="margin-left:0">' + fFecha(s.f) + (s.km != null ? ' · ' + fU(s.km, v) : '') + (s.taller ? ' · ' + esc(s.taller) : '') + '</div></button>';
+    });
+    h += '</div>';
+  }
   const L = v.lecturas.slice().sort((a, b) => a.f < b.f ? 1 : -1);
-  h += '<div class="h">Lecturas de kilometraje</div><div class="card">' + (L.length ? L.slice(0, 40).map(l => '<div class="lec"><span>' + fFecha(l.f) + '</span><span><b>' + fKm(l.km) + ' km</b><button data-act="borrarLec" data-id="' + esc(l.id) + '" aria-label="Borrar lectura">✕</button></span></div>').join('') : '<div class="muted">Sin lecturas anotadas.</div>') + '</div>';
+  h += '<div class="h"><span>Lecturas de ' + (uni(v) === 'h' ? 'horómetro' : 'kilometraje') + '</span></div><div class="card">' + (L.length ? L.slice(0, 40).map(l => '<div class="lec"><span>' + fFecha(l.f) + '</span><span><b>' + fU(l.km, v) + '</b><button data-act="borrarLec" data-id="' + esc(l.id) + '" aria-label="Borrar lectura">✕</button></span></div>').join('') : '<div class="muted">Sin lecturas anotadas.</div>') + '</div>';
   return h;
 }
+function fichaTxt(v) {
+  const c = v.cat ? catPor(v.cat) : null, m = c && c.mot.find(x => x.id === v.motor);
+  const filas = [];
+  if (c) filas.push(['Modelo', c.m + (c.a ? ' (' + c.a + ')' : '')]);
+  if (m) filas.push(['Motor', m.n]);
+  if (v.anio) filas.push(['Año', v.anio]);
+  if (!esMoto(v.tipo)) filas.push(['Tracción', v.traccion || '4x2']);
+  if (v.dist && !esMoto(v.tipo) && v.tipo !== 'tractor') filas.push(['Distribución', DIST[v.dist] + (v.dist === 'banda' && v.dk ? ', cambio cada ' + fN(v.dk) + ' km' : '')]);
+  if (v.ac) filas.push(['Aceite', v.ac]);
+  if (v.pala) filas.push(['Implemento', 'Pala hidráulica']);
+  if (v.notas) filas.push(['Notas', v.notas]);
+  return filas.map(f => '<b>' + esc(f[0]) + ':</b> ' + esc(f[1])).join('<br>');
+}
 function vistaPlan(v) {
-  let h = '<div class="card"><div class="r1" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:18px">' + esc(v.nombre) + '</b><div class="muted">' + esc([v.anio, TIPOS[v.tipo], COMB[v.combustible], (esMoto(v.tipo) ? TRANS_MOTO : TRANS_AUTO)[v.trans]].filter(Boolean).join(' · ')) + '</div>' + (v.notas ? '<div class="muted">' + esc(v.notas) + '</div>' : '') + '</div><button class="btn lt" data-act="editVeh">Editar</button></div></div>';
-  h += '<div class="h">Plan de mantenimiento · toca para editar</div>';
+  let h = '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="min-width:0"><b style="font-size:16px">' + esc(v.nombre) + '</b><div class="muted">' + esc(descVeh(v)) + '</div></div><button class="btn lt" data-act="editVeh">Editar</button></div><div class="ficha">' + fichaTxt(v) + '</div>' +
+    (v.cat ? '<div class="muted" style="margin-top:6px;font-size:12px">Datos de referencia del catálogo. Confírmalos con el manual de tu unidad.</div>' : '') + '</div>';
+  h += '<div class="h"><span>Plan de mantenimiento</span><span>toca para editar</span></div><div class="list">';
   v.planes.forEach(p => {
-    h += '<button class="plan" data-act="editPlan" data-plan="' + esc(p.id) + '"' + (p.activo ? '' : ' style="opacity:.55"') + '><div class="r1"><b>' + esc(p.nombre) + '</b><span class="pill ' + (p.activo ? 'p-ok' : 'p-none') + '">' + (p.activo ? 'Activo' : 'Apagado') + '</span></div><div class="d">' + esc(intervaloTxt(p)) + '</div><div class="d" style="font-size:13px">' + esc(p.items.join(' · ')) + '</div></button>';
+    h += '<button class="it" data-act="editPlan" data-plan="' + esc(p.id) + '"' + (p.activo ? '' : ' style="opacity:.5"') + '><div class="a"><b style="margin-left:0">' + esc(p.nombre) + '</b><em style="color:var(--mut);font-weight:600">' + esc(intervaloTxt(p, v).replace('Cada ', '')) + '</em></div><div class="b" style="margin-left:0">' + (p.activo ? '' : 'Apagado · ') + esc(p.items.join(' · ')) + '</div></button>';
   });
-  h += '<button class="btn lt full" data-act="nuevoPlan">Agregar mantenimiento</button><div style="height:10px"></div><button class="btn lt full" data-act="resetPlan">Restablecer plan según el tipo</button>';
+  h += '</div><div class="row"><button class="btn lt" data-act="nuevoPlan">Agregar</button><button class="btn lt" data-act="resetPlan">Restablecer</button></div>';
   return h;
 }
 
-/* ================= Hojas (modales) ================= */
+/* ================= Hojas ================= */
 function abrir(html) { $('#modal').innerHTML = '<div class="sheet-bg" data-act="cerrarFondo"><div class="sheet" role="dialog" aria-modal="true">' + html + '</div></div>'; }
 function cerrar() { $('#modal').innerHTML = ''; }
 const abierto = () => !!$('#modal').firstChild;
 
 function hojaKm() {
-  const v = veh(), u = ultimaLectura(v);
-  abrir('<h3>Anotar kilometraje</h3><label class="f" for="kmV">Kilometraje del tablero</label><input class="i" id="kmV" inputmode="numeric" placeholder="' + (u ? fKm(u.km) : '0') + '"><label class="f" for="kmF">Fecha</label><input class="i" id="kmF" type="date" value="' + hoyStr() + '">' +
+  const v = veh(), u = ultimaLectura(v), H = uni(v) === 'h';
+  abrir('<h3>' + (H ? 'Anotar horómetro' : 'Anotar kilometraje') + '</h3><div class="row"><div><label class="f" for="kmV">' + (H ? 'Horas' : 'Kilometraje') + '</label><input class="i" id="kmV" inputmode="numeric" placeholder="' + (u ? fN(u.km) : '0') + '"></div><div><label class="f" for="kmF">Fecha</label><input class="i" id="kmF" type="date" value="' + hoyStr() + '"></div></div>' +
     '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarKm">Guardar</button></div>');
   setTimeout(() => $('#kmV') && $('#kmV').focus(), 150);
 }
 function guardarKm() {
   const v = veh(), km = num($('#kmV').value), f = $('#kmF').value || hoyStr();
-  if (km == null || km < 0) return toast('Escribe el kilometraje');
+  if (km == null || km < 0) return toast('Escribe la lectura');
   const u = ultimaLectura(v);
-  if (u && km < u.km && f >= u.f) return toast('Es menor que la última lectura (' + fKm(u.km) + ' km)');
-  v.lecturas.push({ id: uid(), f, km }); guardar(); cerrar(); render(); toast('Kilometraje anotado');
+  if (u && km < u.km && f >= u.f) return toast('Es menor que la última lectura (' + fU(u.km, v) + ')');
+  v.lecturas.push({ id: uid(), f, km }); guardar(); cerrar(); render(); toast('Lectura anotada');
 }
 
 let regSel = null;
@@ -449,15 +565,15 @@ function hojaRegistro(planId, servId) {
   regSel = new Set(s ? s.planes : (planId ? [planId] : []));
   const hechos = new Set(s ? s.items : []);
   let h = '<h3>' + (s ? 'Editar servicio' : 'Registrar servicio') + '</h3>';
-  h += '<div class="row"><div><label class="f" for="rF">Fecha</label><input class="i" id="rF" type="date" value="' + (s ? s.f : hoyStr()) + '"></div><div><label class="f" for="rK">Kilometraje</label><input class="i" id="rK" inputmode="numeric" value="' + (s && s.km != null ? s.km : (u ? u.km : '')) + '"></div></div>';
+  h += '<div class="row"><div><label class="f" for="rF">Fecha</label><input class="i" id="rF" type="date" value="' + (s ? s.f : hoyStr()) + '"></div><div><label class="f" for="rK">' + (uni(v) === 'h' ? 'Horómetro' : 'Kilometraje') + '</label><input class="i" id="rK" inputmode="numeric" value="' + (s && s.km != null ? s.km : (u ? u.km : '')) + '"></div></div>';
   h += '<label class="f">¿Qué se hizo?</label>';
   v.planes.forEach(p => {
     const on = regSel.has(p.id);
-    h += '<label class="chk"><input type="checkbox" data-act="selPlan" data-plan="' + esc(p.id) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(p.nombre) + '</b><br><span class="muted">' + esc(intervaloTxt(p)) + '</span></span></label>';
+    h += '<label class="chk"><input type="checkbox" data-act="selPlan" data-plan="' + esc(p.id) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(p.nombre) + '</b> <span class="muted">' + esc(intervaloTxt(p, v)) + '</span></span></label>';
     h += '<div class="sub" id="sub-' + esc(p.id) + '" style="display:' + (on ? 'block' : 'none') + '">' + p.items.map(it => '<label class="chk"><input type="checkbox" class="itm" value="' + esc(p.nombre + ': ' + it) + '"' + (!s || hechos.has(p.nombre + ': ' + it) ? ' checked' : '') + '><span>' + esc(it) + '</span></label>').join('') + '</div>';
   });
   h += '<div class="row"><div><label class="f" for="rC">Costo (Q)</label><input class="i" id="rC" inputmode="decimal" value="' + (s && s.costo ? s.costo : '') + '"></div><div><label class="f" for="rT">Taller</label><input class="i" id="rT" value="' + esc(s ? s.taller || '' : '') + '"></div></div>';
-  h += '<label class="f" for="rN">Notas (repuestos, marcas, observaciones)</label><textarea class="i" id="rN" style="min-height:80px">' + esc(s ? s.notas || '' : '') + '</textarea>';
+  h += '<label class="f" for="rN">Notas (repuestos, marcas, observaciones)</label><textarea class="i" id="rN" style="min-height:70px">' + esc(s ? s.notas || '' : '') + '</textarea>';
   h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarReg" data-id="' + esc(servId || '') + '">Guardar</button></div>';
   abrir(h);
 }
@@ -472,71 +588,110 @@ function guardarReg(servId) {
 function hojaVerServ(id) {
   const v = veh(), s = v.servicios.find(x => x.id === id); if (!s) return;
   const nombres = (s.planes || []).map(pid => (v.planes.find(p => p.id === pid) || { nombre: pid }).nombre);
-  abrir('<h3>' + esc(nombres.join(' + ')) + '</h3><p class="muted" style="margin:0">' + fFecha(s.f) + (s.km != null ? ' · ' + fKm(s.km) + ' km' : '') + (s.costo ? ' · Q' + fKm(s.costo) : '') + (s.taller ? ' · ' + esc(s.taller) : '') + '</p>' +
-    (s.items && s.items.length ? '<ul style="padding-left:20px">' + s.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '') + (s.notas ? '<p style="white-space:pre-line">' + esc(s.notas) + '</p>' : '') +
+  abrir('<h3>' + esc(nombres.join(' + ')) + '</h3><p class="muted" style="margin:0">' + fFecha(s.f) + (s.km != null ? ' · ' + fU(s.km, v) : '') + (s.costo ? ' · Q' + fN(s.costo) : '') + (s.taller ? ' · ' + esc(s.taller) : '') + '</p>' +
+    (s.items && s.items.length ? '<ul style="padding-left:20px;font-size:14px">' + s.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '') + (s.notas ? '<p style="white-space:pre-line;font-size:14px">' + esc(s.notas) + '</p>' : '') +
     '<div class="acts"><button class="btn red" data-act="borrarServ" data-id="' + esc(id) + '">Eliminar</button><button class="btn lt" data-act="editServ" data-id="' + esc(id) + '">Editar</button><button class="btn" data-act="cerrar">Cerrar</button></div>');
 }
 
-let vehForm = null;
+/* ---- vehículo: catálogo + ficha ---- */
+let F = null, editando = false, busca = '';
 function hojaVehiculo(edit) {
+  editando = edit; busca = '';
   const v = edit ? veh() : null;
-  vehForm = v ? { tipo: v.tipo, combustible: v.combustible, trans: v.trans } : { tipo: 'carro', combustible: 'gasolina', trans: 'manual' };
-  pintarVeh(v);
+  F = v ? { nombre: v.nombre, tipo: v.tipo, combustible: v.combustible, trans: v.trans, traccion: v.traccion || '4x2', dist: v.dist || '', dk: v.dk || '', ac: v.ac || '', bk: v.bk || null, anio: v.anio || '', notas: v.notas || '', cat: v.cat || null, motor: v.motor || null, esp: v.esp || null, x: v.x || [], pala: !!v.pala, kmd: v.kmDiaFijo || '', kmIni: '' }
+        : { nombre: '', tipo: 'carro', combustible: 'gasolina', trans: 'manual', traccion: '4x2', dist: '', dk: '', ac: '', bk: null, anio: '', notas: '', cat: null, motor: null, esp: null, x: [], pala: false, kmd: '', kmIni: '' };
+  pintarVeh();
 }
-function pintarVeh(v) {
-  const f = vehForm; const T = esMoto(f.tipo) ? TRANS_MOTO : TRANS_AUTO;
-  if (!T[f.trans]) f.trans = Object.keys(T)[0];
-  if (esMoto(f.tipo)) f.combustible = 'gasolina';
-  const seg = (campo, opc) => '<div class="seg">' + Object.entries(opc).map(([k, t]) => '<button type="button" data-act="seg" data-campo="' + campo + '" data-val="' + k + '" class="' + (f[campo] === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
-  const keep = id => { const el = $('#' + id); return el ? el.value : null; };
-  const nombre = keep('vN') ?? (v ? v.nombre : ''), anio = keep('vA') ?? (v ? v.anio || '' : ''), notas = keep('vO') ?? (v ? v.notas || '' : ''), kmIni = keep('vK') ?? '', kmd = keep('vD') ?? (v && v.kmDiaFijo ? v.kmDiaFijo : '');
-  let h = '<h3>' + (v ? 'Editar vehículo' : 'Nuevo vehículo') + '</h3>';
-  h += '<label class="f" for="vN">Nombre</label><input class="i" id="vN" placeholder="Ej. S10 2000" value="' + esc(nombre) + '">';
-  h += '<label class="f">Tipo</label>' + seg('tipo', TIPOS);
-  h += '<label class="f">Combustible</label>' + (esMoto(f.tipo) ? '<div class="muted">Gasolina</div>' : seg('combustible', COMB));
-  h += '<label class="f">Transmisión</label>' + seg('trans', T);
-  h += '<div class="row"><div><label class="f" for="vA">Año</label><input class="i" id="vA" inputmode="numeric" value="' + esc(anio) + '"></div>' +
-    (v ? '<div><label class="f" for="vD">Km por día (fijo)</label><input class="i" id="vD" inputmode="numeric" placeholder="automático" value="' + esc(kmd) + '"></div>' : '<div><label class="f" for="vK">Kilometraje actual</label><input class="i" id="vK" inputmode="numeric" value="' + esc(kmIni) + '"></div>') + '</div>';
-  h += '<label class="f" for="vO">Notas (motor, placa, etc.)</label><input class="i" id="vO" value="' + esc(notas) + '">';
-  if (v) h += '<p class="muted">Si cambias tipo, combustible o transmisión, usa "Restablecer plan según el tipo" en la pestaña Plan para que se ajuste la lista.</p>';
-  h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarVeh" data-edit="' + (v ? '1' : '') + '">Guardar</button></div>';
-  if (v) h += '<div class="acts"><button class="btn red" data-act="borrarVeh">Eliminar vehículo</button></div>';
-  abrir(h);
+function leerCampos() {
+  const g = id => { const el = $('#' + id); return el ? el.value : null; };
+  [['vN', 'nombre'], ['vA', 'anio'], ['vO', 'notas'], ['vAc', 'ac'], ['vDk', 'dk'], ['vK', 'kmIni'], ['vD', 'kmd']].forEach(([id, k]) => { const x = g(id); if (x !== null) F[k] = x; });
+  const pl = $('#vPala'); if (pl) F.pala = pl.checked;
 }
-function guardarVeh(edit) {
-  const nombre = $('#vN').value.trim(); if (!nombre) return toast('Ponle nombre al vehículo');
-  const f = vehForm;
-  if (edit) {
-    const v = veh(); Object.assign(v, { nombre, tipo: f.tipo, combustible: f.combustible, trans: f.trans, anio: $('#vA').value.trim(), notas: $('#vO').value.trim(), kmDiaFijo: num($('#vD').value) || null });
+function aplicarCat(c, m) {
+  F.cat = c.id; F.motor = m.id; F.tipo = c.t; F.combustible = m.c; F.esp = m.esp || null; F.x = m.x || [];
+  F.dist = m.d || ''; F.dk = m.dk || ''; F.ac = m.ac || ''; F.bk = m.bk || null;
+  if (c.tr) F.trans = c.tr; if (c.trac) F.traccion = c.trac; if (c.pala) F.pala = true;
+  const auto = m.nom || c.m.split(' / ')[0];
+  if (!F.nombre || F.nombre === F.autoNombre) F.nombre = auto;
+  F.autoNombre = auto;
+}
+function pintarVeh() {
+  const T = transDe(F.tipo);
+  if (!T[F.trans]) F.trans = Object.keys(T)[0];
+  if (esMoto(F.tipo)) F.combustible = 'gasolina';
+  if (F.tipo === 'tractor') F.combustible = 'diesel';
+  const seg = (campo, opc) => '<div class="seg">' + Object.entries(opc).map(([k, t]) => '<button type="button" data-act="seg" data-campo="' + campo + '" data-val="' + k + '" class="' + (F[campo] === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
+  const c = F.cat ? catPor(F.cat) : null, m = c && c.mot.find(x => x.id === F.motor);
+  let h = '<h3>' + (editando ? 'Editar vehículo' : 'Nuevo vehículo') + '</h3>';
+  // catálogo
+  h += '<label class="f" for="vBus">Buscar modelo en el catálogo (opcional)</label>';
+  if (c) {
+    h += '<div class="chip"><span><b>' + esc(c.m) + '</b>' + (c.a ? ' ' + esc(c.a) : '') + (m ? '<br>' + esc(m.n) : '') + '</span><button data-act="quitarCat">Quitar</button></div>';
+    if (c.mot.length > 1) h += '<label class="f">Motor</label><div class="seg">' + c.mot.map(x => '<button type="button" data-act="motor" data-id="' + esc(x.id) + '" class="' + (x.id === F.motor ? 'on' : '') + '">' + esc(x.n) + '</button>').join('') + '</div>';
   } else {
-    const v = { id: uid(), nombre, tipo: f.tipo, combustible: f.combustible, trans: f.trans, anio: $('#vA').value.trim(), notas: $('#vO').value.trim(), kmDiaFijo: null, planes: plantilla(f.tipo, f.combustible, f.trans), lecturas: [], servicios: [] };
-    const km = num($('#vK').value); if (km != null) v.lecturas.push({ id: uid(), f: hoyStr(), km });
+    h += '<input class="i" id="vBus" placeholder="Ej. Tacoma, Hilux, NPR, John Deere…" value="' + esc(busca) + '" autocomplete="off"><div class="cat" id="catList">' + listaCat() + '</div>';
+  }
+  h += '<label class="f" for="vN">Nombre</label><input class="i" id="vN" placeholder="Ej. Tacoma 1999 King Cab" value="' + esc(F.nombre) + '">';
+  h += '<label class="f">Tipo</label>' + seg('tipo', TIPOS);
+  if (!esMoto(F.tipo) && F.tipo !== 'tractor') h += '<label class="f">Combustible</label>' + seg('combustible', COMB);
+  h += '<label class="f">Transmisión</label>' + seg('trans', T);
+  if (!esMoto(F.tipo)) h += '<label class="f">Tracción</label>' + seg('traccion', TRAC);
+  if (!esMoto(F.tipo) && F.tipo !== 'tractor') {
+    h += '<label class="f">Distribución del motor</label>' + seg('dist', DIST);
+    if (F.dist === 'banda') h += '<label class="f" for="vDk">Cambiar banda cada (km)</label><input class="i" id="vDk" inputmode="numeric" placeholder="100000" value="' + esc(F.dk) + '">';
+  }
+  if (F.tipo === 'tractor') h += '<label class="chk"><input type="checkbox" id="vPala"' + (F.pala ? ' checked' : '') + '><span>Tiene pala o cargador frontal</span></label>';
+  h += '<label class="f" for="vAc">Aceite de motor (tipo y cantidad)</label><input class="i" id="vAc" placeholder="Ej. 5W-30 · 5.4 L con filtro" value="' + esc(F.ac) + '">';
+  h += '<div class="row"><div><label class="f" for="vA">Año</label><input class="i" id="vA" inputmode="numeric" value="' + esc(F.anio) + '"></div>' +
+    (editando ? '<div><label class="f" for="vD">' + (F.tipo === 'tractor' ? 'Horas' : 'Km') + ' por día (fijo)</label><input class="i" id="vD" inputmode="numeric" placeholder="automático" value="' + esc(F.kmd) + '"></div>'
+              : '<div><label class="f" for="vK">' + (F.tipo === 'tractor' ? 'Horómetro actual' : 'Kilometraje actual') + '</label><input class="i" id="vK" inputmode="numeric" value="' + esc(F.kmIni) + '"></div>') + '</div>';
+  h += '<label class="f" for="vO">Notas (placa, serie, etc.)</label><input class="i" id="vO" value="' + esc(F.notas) + '">';
+  if (editando) h += '<label class="chk"><input type="checkbox" id="vRe"><span>Rehacer el plan con esta ficha (se pierden los cambios hechos a mano; el historial se conserva)</span></label>';
+  h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarVeh">Guardar</button></div>';
+  if (editando) h += '<div class="acts"><button class="btn red" data-act="borrarVeh">Eliminar vehículo</button></div>';
+  abrir(h);
+  const b = $('#vBus'); if (b) b.addEventListener('input', () => { busca = b.value; $('#catList').innerHTML = listaCat(); });
+}
+function listaCat() {
+  const q = busca.trim().toLowerCase();
+  const L = CAT.filter(c => !q || (c.m + ' ' + c.a + ' ' + TIPOS[c.t] + ' ' + c.mot.map(m => m.n).join(' ')).toLowerCase().includes(q));
+  if (!L.length) return '<div class="muted" style="padding:10px">No está en el catálogo. Llena la ficha abajo y el plan se arma igual.</div>';
+  return L.map(c => '<button type="button" data-act="elegirCat" data-id="' + esc(c.id) + '"><b>' + esc(c.m) + '</b> ' + esc(c.a) + '<small>' + esc(TIPOS[c.t] + ' · ' + c.mot.map(m => m.n).join(', ')) + '</small></button>').join('');
+}
+function guardarVeh() {
+  leerCampos();
+  if (!F.nombre.trim()) return toast('Ponle nombre al vehículo');
+  const ficha = { nombre: F.nombre.trim(), tipo: F.tipo, combustible: F.combustible, trans: F.trans, traccion: esMoto(F.tipo) ? '4x2' : F.traccion, dist: F.dist || '', dk: num(F.dk) || null, ac: F.ac.trim(), bk: F.bk, anio: F.anio.trim(), notas: F.notas.trim(), cat: F.cat, motor: F.motor, esp: F.esp, x: F.x, pala: F.tipo === 'tractor' && F.pala };
+  if (editando) {
+    const v = veh(); const re = $('#vRe') && $('#vRe').checked;
+    Object.assign(v, ficha, { kmDiaFijo: num(F.kmd) || null });
+    if (re) v.planes = plantilla(v);
+  } else {
+    const v = Object.assign({ id: uid(), kmDiaFijo: null, lecturas: [], servicios: [] }, ficha);
+    v.planes = plantilla(v);
+    const km = num(F.kmIni); if (km != null) v.lecturas.push({ id: uid(), f: hoyStr(), km });
     D.vehiculos.push(v); D.actual = v.id; tab = 'estado';
     permisoAvisos();
   }
   guardar(); cerrar(); render();
-}
-function agregarJetta() {
-  const v = { id: uid(), nombre: 'Jetta TDI 2002', tipo: 'carro', combustible: 'diesel', trans: 'auto', anio: '2002', notas: 'Motor ALH · caja 01M', kmDiaFijo: null, planes: plantillaJetta(), lecturas: [], servicios: [] };
-  D.vehiculos.push(v); D.actual = v.id; tab = 'estado'; guardar(); render(); permisoAvisos(); hojaKm();
 }
 function hojaVehiculos() {
   let h = '<h3>Tus vehículos</h3>';
   D.vehiculos.forEach(v => {
     const act = v.planes.filter(p => p.activo).map(p => estadoPlan(v, p));
     const venc = act.filter(e => e.nivel === 'bad').length, pr = act.filter(e => e.nivel === 'warn').length;
-    h += '<button class="vl' + (v.id === D.actual ? ' on' : '') + '" data-act="elegirVeh" data-id="' + esc(v.id) + '"><span class="ic">' + iconDe(v.tipo) + '</span><span style="flex:1;min-width:0"><b>' + esc(v.nombre) + '</b><br><span class="muted">' + esc(TIPOS[v.tipo] + ' · ' + COMB[v.combustible]) + '</span></span>' +
-      (venc ? '<span class="pill p-bad">' + venc + ' vencido' + (venc > 1 ? 's' : '') + '</span>' : pr ? '<span class="pill p-warn">' + pr + ' pronto</span>' : '') + '</button>';
+    h += '<button class="vl' + (v.id === D.actual ? ' on' : '') + '" data-act="elegirVeh" data-id="' + esc(v.id) + '"><span class="ic">' + iconDe(v.tipo) + '</span><span style="flex:1;min-width:0"><b>' + esc(v.nombre) + '</b><br><span class="muted">' + esc(descVeh(v)) + '</span></span>' +
+      (venc ? '<span class="muted" style="color:var(--bad);font-weight:700">' + venc + ' vencido' + (venc > 1 ? 's' : '') + '</span>' : pr ? '<span class="muted" style="color:var(--warn);font-weight:700">' + pr + ' pronto</span>' : '') + '</button>';
   });
-  h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cerrar</button><button class="btn acc" data-act="nuevoVeh">Agregar vehículo</button></div>';
+  h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cerrar</button><button class="btn acc" data-act="nuevoVeh">Agregar</button></div>';
   abrir(h);
 }
 function hojaPlan(pid) {
-  const v = veh(), p = pid ? v.planes.find(x => x.id === pid) : null;
+  const v = veh(), p = pid ? v.planes.find(x => x.id === pid) : null, U = uni(v);
   let h = '<h3>' + (p ? 'Editar mantenimiento' : 'Nuevo mantenimiento') + '</h3>';
   h += '<label class="f" for="pN">Nombre</label><input class="i" id="pN" value="' + esc(p ? p.nombre : '') + '">';
-  h += '<div class="row"><div><label class="f" for="pK">Cada cuántos km</label><input class="i" id="pK" inputmode="numeric" placeholder="sin km" value="' + (p && p.km ? p.km : '') + '"></div><div><label class="f" for="pM">Cada cuántos meses</label><input class="i" id="pM" inputmode="numeric" placeholder="sin plazo" value="' + (p && p.meses ? p.meses : '') + '"></div></div>';
-  h += '<p class="muted" style="margin:6px 0 0">Toca lo que se cumpla primero.</p>';
+  h += '<div class="row"><div><label class="f" for="pK">Cada cuántos ' + (U === 'h' ? 'horas' : 'km') + '</label><input class="i" id="pK" inputmode="numeric" placeholder="sin ' + U + '" value="' + (p && p.km ? p.km : '') + '"></div><div><label class="f" for="pM">Cada cuántos meses</label><input class="i" id="pM" inputmode="numeric" placeholder="sin plazo" value="' + (p && p.meses ? p.meses : '') + '"></div></div>';
+  h += '<p class="muted" style="margin:4px 0 0">Toca lo que se cumpla primero.</p>';
   h += '<label class="f" for="pI">Qué incluye (uno por línea)</label><textarea class="i" id="pI">' + esc(p ? p.items.join('\n') : '') + '</textarea>';
   h += '<label class="chk"><input type="checkbox" id="pA"' + (!p || p.activo ? ' checked' : '') + '><span>Activo (mostrar y avisar)</span></label>';
   h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarPlan" data-plan="' + esc(pid || '') + '">Guardar</button></div>';
@@ -546,24 +701,24 @@ function hojaPlan(pid) {
 function guardarPlan(pid) {
   const v = veh(); const nombre = $('#pN').value.trim(); if (!nombre) return toast('Ponle nombre');
   const km = num($('#pK').value), meses = num($('#pM').value);
-  if (!km && !meses) return toast('Pon km, meses o los dos');
+  if (!km && !meses) return toast('Pon ' + uni(v) + ', meses o los dos');
   const datos = { nombre, km: km || null, meses: meses || null, items: $('#pI').value.split('\n').map(s => s.trim()).filter(Boolean), activo: $('#pA').checked };
   if (pid) Object.assign(v.planes.find(x => x.id === pid), datos); else v.planes.push(Object.assign({ id: uid(), incluye: [] }, datos));
   guardar(); cerrar(); render();
 }
 function confirmar(texto, accion, etiqueta) {
-  abrir('<h3>¿Seguro?</h3><p>' + esc(texto) + '</p><div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn red" data-act="' + accion + '">' + esc(etiqueta || 'Sí, eliminar') + '</button></div>');
+  abrir('<h3>¿Seguro?</h3><p style="font-size:14px">' + esc(texto) + '</p><div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn red" data-act="' + accion + '">' + esc(etiqueta || 'Sí, eliminar') + '</button></div>');
 }
 let pendiente = null;
 
 function hojaAjustes() {
   const c = D.cfg;
   abrir('<h3>Ajustes</h3><div class="row"><div><label class="f" for="cH">Hora de los avisos</label><select class="i" id="cH">' + Array.from({ length: 16 }, (_, i) => i + 5).map(hh => '<option value="' + hh + '"' + (hh === c.hora ? ' selected' : '') + '>' + (hh > 12 ? hh - 12 : hh) + ':00 ' + (hh >= 12 ? 'p. m.' : 'a. m.') + '</option>').join('') + '</select></div>' +
-    '<div><label class="f" for="cD">Avisar con días de anticipación</label><input class="i" id="cD" inputmode="numeric" value="' + c.avisoDias + '"></div></div>' +
-    '<label class="f" for="cK">Avisar con km de anticipación</label><input class="i" id="cK" inputmode="numeric" value="' + c.avisoKm + '">' +
+    '<div><label class="f" for="cD">Días de anticipación</label><input class="i" id="cD" inputmode="numeric" value="' + c.avisoDias + '"></div></div>' +
+    '<div class="row"><div><label class="f" for="cK">Km de anticipación</label><input class="i" id="cK" inputmode="numeric" value="' + c.avisoKm + '"></div><div><label class="f" for="cHh">Horas de anticipación (tractores)</label><input class="i" id="cHh" inputmode="numeric" value="' + c.avisoH + '"></div></div>' +
     '<div class="acts"><button class="btn acc" data-act="guardarCfg">Guardar ajustes</button></div>' +
-    '<div class="h">Avisos</div><button class="btn lt full" data-act="probar">Enviar un aviso de prueba</button>' +
-    '<div class="h">Respaldo</div><button class="btn lt full" data-act="exportar">Exportar respaldo (archivo)</button><div style="height:10px"></div><button class="btn lt full" data-act="csv">Exportar historial a Excel (CSV)</button><div style="height:10px"></div><button class="btn lt full" data-act="importar">Importar respaldo</button>' +
+    '<div class="h"><span>Avisos</span></div><button class="btn lt full" data-act="probar">Enviar un aviso de prueba</button>' +
+    '<div class="h"><span>Respaldo</span></div><div class="row"><button class="btn lt" data-act="exportar">Exportar respaldo</button><button class="btn lt" data-act="importar">Importar respaldo</button></div><div style="height:8px"></div><button class="btn lt full" data-act="csv">Exportar historial a Excel (CSV)</button>' +
     '<div class="acts"><button class="btn" data-act="cerrar">Cerrar</button></div><div class="brand">Servicios · Desarrollo GF</div>');
 }
 
@@ -571,19 +726,16 @@ function hojaAjustes() {
 async function compartirArchivo(nombre, texto, tipo) {
   const FS = plugin('Filesystem'), SH = plugin('Share');
   if (FS && SH) {
-    try {
-      const r = await FS.writeFile({ path: nombre, data: texto, directory: 'CACHE', encoding: 'utf8' });
-      await SH.share({ title: nombre, files: [r.uri] }); return;
-    } catch (e) { if (String(e && e.message).toLowerCase().includes('cancel')) return; }
+    try { const r = await FS.writeFile({ path: nombre, data: texto, directory: 'CACHE', encoding: 'utf8' }); await SH.share({ title: nombre, files: [r.uri] }); return; }
+    catch (e) { if (String(e && e.message).toLowerCase().includes('cancel')) return; }
   }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nombre; a.click(); } catch (e) { toast('No se pudo exportar'); }
 }
-function exportar() { compartirArchivo('servicios-respaldo-' + hoyStr() + '.json', JSON.stringify(D, null, 1), 'application/json'); }
 function csv() {
   const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
-  const filas = [['Vehículo', 'Fecha', 'Kilometraje', 'Servicios', 'Detalle', 'Costo Q', 'Taller', 'Notas'].map(q).join(',')];
+  const filas = [['Vehículo', 'Fecha', 'Lectura', 'Unidad', 'Servicios', 'Detalle', 'Costo Q', 'Taller', 'Notas'].map(q).join(',')];
   D.vehiculos.forEach(v => v.servicios.slice().sort((a, b) => a.f < b.f ? -1 : 1).forEach(s => {
-    filas.push([v.nombre, s.f, s.km ?? '', (s.planes || []).map(id => (v.planes.find(p => p.id === id) || { nombre: id }).nombre).join(' + '), (s.items || []).join('; '), s.costo || '', s.taller, s.notas].map(q).join(','));
+    filas.push([v.nombre, s.f, s.km ?? '', uni(v), (s.planes || []).map(id => (v.planes.find(p => p.id === id) || { nombre: id }).nombre).join(' + '), (s.items || []).join('; '), s.costo || '', s.taller, s.notas].map(q).join(','));
   }));
   compartirArchivo('historial-servicios-' + hoyStr() + '.csv', '﻿' + filas.join('\r\n'), 'text/csv');
 }
@@ -601,17 +753,19 @@ document.addEventListener('click', async ev => {
   switch (a) {
     case 'cerrarFondo': if (ev.target === el) cerrar(); break;
     case 'cerrar': cerrar(); break;
-    case 'jetta': agregarJetta(); break;
     case 'nuevoVeh': hojaVehiculo(false); break;
     case 'editVeh': hojaVehiculo(true); break;
-    case 'seg': vehForm[el.dataset.campo] = el.dataset.val; pintarVeh(el.closest('.sheet').querySelector('[data-edit="1"]') ? veh() : null); break;
-    case 'guardarVeh': guardarVeh(!!el.dataset.edit); break;
+    case 'seg': leerCampos(); F[el.dataset.campo] = el.dataset.val; pintarVeh(); break;
+    case 'elegirCat': { leerCampos(); const c = catPor(el.dataset.id); aplicarCat(c, c.mot[0]); pintarVeh(); break; }
+    case 'motor': { leerCampos(); const c = catPor(F.cat); aplicarCat(c, c.mot.find(m => m.id === el.dataset.id)); pintarVeh(); break; }
+    case 'quitarCat': leerCampos(); F.cat = null; F.motor = null; F.esp = null; F.x = []; pintarVeh(); break;
+    case 'guardarVeh': guardarVeh(); break;
     case 'borrarVeh': confirmar('Se borra ' + v.nombre + ' con todo su historial.', 'confBorrarVeh'); break;
     case 'confBorrarVeh': D.vehiculos = D.vehiculos.filter(x => x.id !== v.id); D.actual = D.vehiculos[0] ? D.vehiculos[0].id : null; guardar(); cerrar(); render(); break;
     case 'elegirVeh': D.actual = el.dataset.id; guardar(); cerrar(); render(); break;
     case 'km': hojaKm(); break;
     case 'guardarKm': guardarKm(); break;
-    case 'borrarLec': pendiente = el.dataset.id; confirmar('Se borra esa lectura de kilometraje.', 'confBorrarLec'); break;
+    case 'borrarLec': pendiente = el.dataset.id; confirmar('Se borra esa lectura.', 'confBorrarLec'); break;
     case 'confBorrarLec': v.lecturas = v.lecturas.filter(l => l.id !== pendiente); guardar(); cerrar(); render(); break;
     case 'reg': hojaRegistro(el.dataset.plan); break;
     case 'selPlan': { const id = el.dataset.plan; if (el.checked) regSel.add(id); else regSel.delete(id); const sb = document.getElementById('sub-' + id); if (sb) sb.style.display = el.checked ? 'block' : 'none'; break; }
@@ -625,34 +779,32 @@ document.addEventListener('click', async ev => {
     case 'guardarPlan': guardarPlan(el.dataset.plan); break;
     case 'borrarPlan': pendiente = el.dataset.plan; confirmar('Se elimina este mantenimiento del plan. El historial se conserva.', 'confBorrarPlan'); break;
     case 'confBorrarPlan': v.planes = v.planes.filter(p => p.id !== pendiente); guardar(); cerrar(); render(); break;
-    case 'resetPlan': confirmar('El plan vuelve a la lista recomendada para ' + TIPOS[v.tipo].toLowerCase() + ' de ' + COMB[v.combustible].toLowerCase() + '. Se pierden los cambios que hiciste a los intervalos; el historial se conserva.', 'confReset', 'Sí, restablecer'); break;
-    case 'confReset': v.planes = plantilla(v.tipo, v.combustible, v.trans); guardar(); cerrar(); render(); break;
-    case 'guardarCfg': D.cfg.hora = +$('#cH').value; D.cfg.avisoDias = num($('#cD').value) ?? 7; D.cfg.avisoKm = num($('#cK').value) ?? 500; guardar(); cerrar(); toast('Ajustes guardados'); break;
+    case 'resetPlan': confirmar('El plan vuelve a la lista recomendada según la ficha del vehículo. Se pierden los cambios hechos a mano; el historial se conserva.', 'confReset', 'Sí, restablecer'); break;
+    case 'confReset': v.planes = plantilla(v); guardar(); cerrar(); render(); break;
+    case 'guardarCfg': D.cfg.hora = +$('#cH').value; D.cfg.avisoDias = num($('#cD').value) ?? 7; D.cfg.avisoKm = num($('#cK').value) ?? 500; D.cfg.avisoH = num($('#cHh').value) ?? 10; guardar(); cerrar(); toast('Ajustes guardados'); break;
     case 'probar': {
       const LN = plugin('LocalNotifications'); if (!LN) { toast('Los avisos solo funcionan en la app instalada'); break; }
       if (!(await permisoAvisos())) { toast('Activa las notificaciones de la app en Ajustes del teléfono'); break; }
       try { await LN.schedule({ notifications: [{ id: 99999, title: 'Servicios', body: 'Así te van a llegar los avisos.', schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] }); toast('Llega en 5 segundos'); } catch (e) { toast('No se pudo programar el aviso'); }
       break;
     }
-    case 'exportar': exportar(); break;
+    case 'exportar': compartirArchivo('servicios-respaldo-' + hoyStr() + '.json', JSON.stringify(D, null, 1), 'application/json'); break;
     case 'csv': csv(); break;
     case 'importar': $('#fileIn').click(); break;
-    case 'confImport': D = Object.assign({ v: 1, vehiculos: [], actual: null, cfg: { hora: 8, avisoKm: 500, avisoDias: 7 } }, pendiente); D.actual = D.actual || (D.vehiculos[0] && D.vehiculos[0].id); guardar(); cerrar(); render(); toast('Respaldo importado'); break;
+    case 'confImport': D = Object.assign({ v: 2, vehiculos: [], actual: null, cfg: Object.assign({}, CFG0) }, pendiente); D.cfg = Object.assign({}, CFG0, D.cfg); D.actual = D.actual || (D.vehiculos[0] && D.vehiculos[0].id); guardar(); cerrar(); render(); toast('Respaldo importado'); break;
   }
 });
 $('#vehBtn').addEventListener('click', () => { if (D.vehiculos.length) hojaVehiculos(); });
 $('#cfgBtn').addEventListener('click', hojaAjustes);
 $('#fab').addEventListener('click', () => hojaRegistro(null));
 
-// botón atrás de Android: primero cierra la hoja abierta
 const App = plugin('App');
 if (App) { try { App.addListener('backButton', () => { if (abierto()) cerrar(); else if (tab !== 'estado') { tab = 'estado'; render(); } else App.exitApp(); }); } catch (e) {} }
 const LN0 = plugin('LocalNotifications');
 if (LN0) { try { LN0.addListener('localNotificationActionPerformed', () => { tab = 'estado'; render(); }); } catch (e) {} }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !abierto()) render(); });
 
 cargar().then(() => { if (!D.actual && D.vehiculos[0]) D.actual = D.vehiculos[0].id; render(); programarAvisos(); });
-// pantalla de inicio: se va sola a los 4 s o al tocarla
 { const sp = $('#splash'); let ido = false; const fuera = () => { if (ido) return; ido = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 700); }; setTimeout(fuera, 4000); sp.addEventListener('click', fuera); }
 }
 </script>

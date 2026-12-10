@@ -222,7 +222,7 @@ const P = (id, nombre, km, meses, items, incluye) => ({ id, nombre, km: km || nu
 
 function plantillaJetta() {
   return [
-    P('menor', 'Servicio menor', 6000, 6, ['Aceite VW 505.00 / 505.01 · 4.3 L', 'Filtro de aceite y empaque de tapa', 'Purgar agua del filtro de diésel', 'Revisar y sopletear filtro de aire', 'Niveles: G12, frenos y dirección', 'Fugas: CCV y mangueras de turbo', 'Bujes, guardapolvos, pastillas y llantas', 'Escanear códigos, MAF y turbo']),
+    P('menor', 'Servicio menor', 5000, 6, ['Aceite VW 505.00 / 505.01 · 4.3 L', 'Filtro de aceite y empaque de tapa', 'Purgar agua del filtro de diésel', 'Revisar y sopletear filtro de aire', 'Niveles: G12, frenos y dirección', 'Fugas: CCV y mangueras de turbo', 'Bujes, guardapolvos, pastillas y llantas', 'Escanear códigos, MAF y turbo']),
     P('mayor', 'Servicio mayor', 25000, 12, ['Todo el servicio menor', 'Filtro de diésel nuevo y purga', 'Filtro de aire nuevo', 'Filtro de cabina', 'Limpiar admisión y EGR', 'Limpiar intercooler', 'Revisar turbo VNT y aletas', 'Banda de accesorios y tensor'], ['menor']),
     P('distribucion', 'Banda de tiempo', 100000, 60, ['Banda de tiempo', 'Tensor, polea loca y amortiguador', 'Bomba de agua', 'Termostato']),
     P('caja', 'Caja 01M: ATF y filtro', 50000, null, ['ATF VW G 052 162', 'Filtro y empaque', 'Nivel con escáner a 35–45 °C']),

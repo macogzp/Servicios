@@ -77,6 +77,19 @@ textarea.i{min-height:110px}
 .chip button{margin-left:auto;border:0;background:none;color:#9a3412;font-weight:700;min-height:28px}
 .ficha{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.5}
 .ficha b{color:var(--ink);font-weight:600}
+.gar{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--card);border-radius:12px;padding:12px;margin-bottom:8px}
+.gar .ic{width:44px;height:44px;border-radius:10px;background:var(--dark);color:#fff;display:grid;place-items:center;flex:none}
+.gar .ic svg{width:26px;height:26px}
+.gar .tx{flex:1;min-width:0}
+.gar .nm{display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px}
+.gar .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.placa{font-size:11px;font-weight:800;letter-spacing:.04em;border:1.5px solid var(--ink);border-radius:5px;padding:1px 5px;white-space:nowrap;flex:none}
+.gar .ds{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gar .px{font-size:13px;margin-top:4px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.gar .px span:last-child{overflow:hidden;text-overflow:ellipsis}
+.gar .lec{font-size:13px;font-weight:700;text-align:right;flex:none;border:0;padding:0;display:block}
+.gar .lec small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:2px dashed #c9ccd0;background:none;border-radius:12px;padding:12px;font-weight:700;color:var(--acc);margin-bottom:10px;font-size:15px}
 .splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--dark);transition:opacity .55s ease}
 .splash.out{opacity:0;pointer-events:none}
 .splash svg{width:132px;height:132px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
@@ -94,6 +107,7 @@ textarea.i{min-height:110px}
   <div class="ssub">Servicios</div>
 </div>
 <div class="top">
+  <button class="ib" id="backBtn" aria-label="Volver al garaje" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
   <button class="veh" id="vehBtn" aria-label="Cambiar de vehículo"><b id="vehNom">Servicios</b><span id="vehSub">Toca para elegir vehículo</span></button>
   <button class="ib" id="cfgBtn" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div>
@@ -338,7 +352,7 @@ function plantilla(f) {
 /* ================= Datos ================= */
 const CFG0 = { hora: 8, avisoKm: 500, avisoH: 10, avisoDias: 7 };
 let D = { v: 2, vehiculos: [], actual: null, cfg: Object.assign({}, CFG0) };
-let tab = 'estado';
+let tab = 'estado', vista = 'garaje';
 const CLAVE = 'servicios-datos';
 
 async function cargar() {
@@ -459,17 +473,35 @@ async function programarAvisos() {
 const descVeh = v => [TIPOS[v.tipo], v.tipo !== 'tractor' && !esMoto(v.tipo) ? COMB[v.combustible] : '', v.traccion === '4x4' && !esMoto(v.tipo) ? '4x4' : '', transDe(v.tipo)[v.trans]].filter(Boolean).join(' · ');
 function render() {
   const v = veh();
-  $('#vehNom').textContent = v ? v.nombre : 'Servicios';
-  $('#vehSub').textContent = v ? descVeh(v) + '  ▾' : 'Agrega tu primer vehículo';
+  const enGaraje = vista === 'garaje' || !v;
+  $('#backBtn').style.display = enGaraje ? 'none' : 'grid';
+  $('#vehNom').textContent = enGaraje ? 'Mi garaje' : v.nombre;
+  $('#vehSub').textContent = enGaraje ? (D.vehiculos.length ? D.vehiculos.length + (D.vehiculos.length === 1 ? ' vehículo' : ' vehículos') + ' · Desarrollo GF' : 'Desarrollo GF') : [v.placa, descVeh(v)].filter(Boolean).join(' · ');
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  $('#fab').style.display = v && tab !== 'plan' ? 'flex' : 'none';
-  $('#tabs').style.display = v ? 'grid' : 'none';
-  if (!v) { $('#main').innerHTML = vistaInicio(); return; }
+  $('#fab').style.display = !enGaraje && tab !== 'plan' ? 'flex' : 'none';
+  $('#tabs').style.display = enGaraje ? 'none' : 'grid';
+  if (enGaraje) { $('#main').innerHTML = vistaGaraje(); return; }
   $('#main').innerHTML = tab === 'estado' ? vistaEstado(v) : tab === 'historial' ? vistaHistorial(v) : vistaPlan(v);
 }
+function vistaGaraje() {
+  let h = '<button class="add" data-act="nuevoVeh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar vehículo</button>';
+  if (!D.vehiculos.length) return h + vistaInicio();
+  D.vehiculos.forEach(v => {
+    const u = ultimaLectura(v);
+    const act = v.planes.filter(p => p.activo).map(p => ({ p, e: estadoPlan(v, p) })).sort((a, b) => a.e.orden - b.e.orden);
+    const prox = act.find(x => !x.e.sin), venc = act.filter(x => x.e.nivel === 'bad').length;
+    let linea;
+    if (prox) linea = '<span class="dot" style="background:' + COLOR[prox.e.nivel] + '"></span><span>' + (venc > 1 ? venc + ' servicios vencidos' : esc(prox.p.nombre) + ' · ' + (prox.e.diasEst > 0 ? '~' + fCorta(prox.e.fecha) : 'ya toca')) + '</span>';
+    else linea = '<span class="dot" style="background:' + COLOR.none + '"></span><span class="muted">Anota los últimos servicios</span>';
+    h += '<button class="gar" data-act="abrirVeh" data-id="' + esc(v.id) + '"><span class="ic">' + iconDe(v.tipo) + '</span><span class="tx"><span class="nm"><span>' + esc(v.nombre) + '</span>' + (v.placa ? '<span class="placa">' + esc(v.placa) + '</span>' : '') + '</span>' +
+      '<span class="ds" style="display:block">' + esc(descVeh(v)) + '</span><span class="px">' + linea + '</span></span>' +
+      '<span class="lec">' + (u ? fN(u.km) + '<small>' + uni(v) + '</small>' : '<small>sin lectura</small>') + '</span></button>';
+  });
+  return h + '<div class="brand">Desarrollo GF</div>';
+}
 function vistaInicio() {
-  return '<div class="card" style="margin-top:14px"><h2 style="margin:0 0 4px;font-size:20px">Bienvenido</h2><p class="muted" style="margin:0 0 12px">Agrega tus vehículos y tractores. Elige el modelo del catálogo o llena la ficha, y la app arma el plan de mantenimiento, calcula cuándo toca cada servicio con tus lecturas y te avisa.</p>' +
-    '<button class="btn acc full" data-act="nuevoVeh">Agregar vehículo</button></div><div class="brand">Desarrollo GF</div>';
+  return '<div class="card" style="margin-top:14px"><h2 style="margin:0 0 4px;font-size:20px">Bienvenido</h2><p class="muted" style="margin:0 0 12px">Toca Agregar vehículo para registrar tus carros, motos, camiones y tractores, con el nombre que tú quieras y su placa. Elige el modelo del catálogo o llena la ficha, y la app arma el plan de mantenimiento, calcula cuándo toca cada servicio con tus lecturas y te avisa.</p>' +
+    '</div><div class="brand">Desarrollo GF</div>';
 }
 function vistaEstado(v) {
   const u = ultimaLectura(v), r = ritmo(v), U = uni(v);
@@ -521,6 +553,7 @@ function fichaTxt(v) {
   const filas = [];
   if (c) filas.push(['Modelo', c.m + (c.a ? ' (' + c.a + ')' : '')]);
   if (m) filas.push(['Motor', m.n]);
+  if (v.placa) filas.push(['Placa', v.placa]);
   if (v.anio) filas.push(['Año', v.anio]);
   if (!esMoto(v.tipo)) filas.push(['Tracción', v.traccion || '4x2']);
   if (v.dist && !esMoto(v.tipo) && v.tipo !== 'tractor') filas.push(['Distribución', DIST[v.dist] + (v.dist === 'banda' && v.dk ? ', cambio cada ' + fN(v.dk) + ' km' : '')]);
@@ -598,13 +631,13 @@ let F = null, editando = false, busca = '';
 function hojaVehiculo(edit) {
   editando = edit; busca = '';
   const v = edit ? veh() : null;
-  F = v ? { nombre: v.nombre, tipo: v.tipo, combustible: v.combustible, trans: v.trans, traccion: v.traccion || '4x2', dist: v.dist || '', dk: v.dk || '', ac: v.ac || '', bk: v.bk || null, anio: v.anio || '', notas: v.notas || '', cat: v.cat || null, motor: v.motor || null, esp: v.esp || null, x: v.x || [], pala: !!v.pala, kmd: v.kmDiaFijo || '', kmIni: '' }
-        : { nombre: '', tipo: 'carro', combustible: 'gasolina', trans: 'manual', traccion: '4x2', dist: '', dk: '', ac: '', bk: null, anio: '', notas: '', cat: null, motor: null, esp: null, x: [], pala: false, kmd: '', kmIni: '' };
+  F = v ? { nombre: v.nombre, tipo: v.tipo, combustible: v.combustible, trans: v.trans, traccion: v.traccion || '4x2', dist: v.dist || '', dk: v.dk || '', ac: v.ac || '', bk: v.bk || null, anio: v.anio || '', placa: v.placa || '', notas: v.notas || '', cat: v.cat || null, motor: v.motor || null, esp: v.esp || null, x: v.x || [], pala: !!v.pala, kmd: v.kmDiaFijo || '', kmIni: '' }
+        : { nombre: '', tipo: 'carro', combustible: 'gasolina', trans: 'manual', traccion: '4x2', dist: '', dk: '', ac: '', bk: null, anio: '', placa: '', notas: '', cat: null, motor: null, esp: null, x: [], pala: false, kmd: '', kmIni: '' };
   pintarVeh();
 }
 function leerCampos() {
   const g = id => { const el = $('#' + id); return el ? el.value : null; };
-  [['vN', 'nombre'], ['vA', 'anio'], ['vO', 'notas'], ['vAc', 'ac'], ['vDk', 'dk'], ['vK', 'kmIni'], ['vD', 'kmd']].forEach(([id, k]) => { const x = g(id); if (x !== null) F[k] = x; });
+  [['vN', 'nombre'], ['vA', 'anio'], ['vP', 'placa'], ['vO', 'notas'], ['vAc', 'ac'], ['vDk', 'dk'], ['vK', 'kmIni'], ['vD', 'kmd']].forEach(([id, k]) => { const x = g(id); if (x !== null) F[k] = x; });
   const pl = $('#vPala'); if (pl) F.pala = pl.checked;
 }
 function aplicarCat(c, m) {
@@ -631,7 +664,7 @@ function pintarVeh() {
   } else {
     h += '<input class="i" id="vBus" placeholder="Ej. Tacoma, Hilux, NPR, John Deere…" value="' + esc(busca) + '" autocomplete="off"><div class="cat" id="catList">' + listaCat() + '</div>';
   }
-  h += '<label class="f" for="vN">Nombre</label><input class="i" id="vN" placeholder="Ej. Tacoma 1999 King Cab" value="' + esc(F.nombre) + '">';
+  h += '<div class="row"><div><label class="f" for="vN">Nombre (como tú le dices)</label><input class="i" id="vN" placeholder="Ej. La Tacoma" value="' + esc(F.nombre) + '"></div><div><label class="f" for="vP">Placa</label><input class="i" id="vP" placeholder="Ej. P123ABC" autocapitalize="characters" value="' + esc(F.placa) + '"></div></div>';
   h += '<label class="f">Tipo</label>' + seg('tipo', TIPOS);
   if (!esMoto(F.tipo) && F.tipo !== 'tractor') h += '<label class="f">Combustible</label>' + seg('combustible', COMB);
   h += '<label class="f">Transmisión</label>' + seg('trans', T);
@@ -645,7 +678,7 @@ function pintarVeh() {
   h += '<div class="row"><div><label class="f" for="vA">Año</label><input class="i" id="vA" inputmode="numeric" value="' + esc(F.anio) + '"></div>' +
     (editando ? '<div><label class="f" for="vD">' + (F.tipo === 'tractor' ? 'Horas' : 'Km') + ' por día (fijo)</label><input class="i" id="vD" inputmode="numeric" placeholder="automático" value="' + esc(F.kmd) + '"></div>'
               : '<div><label class="f" for="vK">' + (F.tipo === 'tractor' ? 'Horómetro actual' : 'Kilometraje actual') + '</label><input class="i" id="vK" inputmode="numeric" value="' + esc(F.kmIni) + '"></div>') + '</div>';
-  h += '<label class="f" for="vO">Notas (placa, serie, etc.)</label><input class="i" id="vO" value="' + esc(F.notas) + '">';
+  h += '<label class="f" for="vO">Notas (serie, color, etc.)</label><input class="i" id="vO" value="' + esc(F.notas) + '">';
   if (editando) h += '<label class="chk"><input type="checkbox" id="vRe"><span>Rehacer el plan con esta ficha (se pierden los cambios hechos a mano; el historial se conserva)</span></label>';
   h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarVeh">Guardar</button></div>';
   if (editando) h += '<div class="acts"><button class="btn red" data-act="borrarVeh">Eliminar vehículo</button></div>';
@@ -660,8 +693,9 @@ function listaCat() {
 }
 function guardarVeh() {
   leerCampos();
-  if (!F.nombre.trim()) return toast('Ponle nombre al vehículo');
-  const ficha = { nombre: F.nombre.trim(), tipo: F.tipo, combustible: F.combustible, trans: F.trans, traccion: esMoto(F.tipo) ? '4x2' : F.traccion, dist: F.dist || '', dk: num(F.dk) || null, ac: F.ac.trim(), bk: F.bk, anio: F.anio.trim(), notas: F.notas.trim(), cat: F.cat, motor: F.motor, esp: F.esp, x: F.x, pala: F.tipo === 'tractor' && F.pala };
+  if (!F.nombre.trim() && !F.placa.trim()) return toast('Ponle un nombre o la placa');
+  if (!F.nombre.trim()) F.nombre = F.placa;
+  const ficha = { nombre: F.nombre.trim(), tipo: F.tipo, combustible: F.combustible, trans: F.trans, traccion: esMoto(F.tipo) ? '4x2' : F.traccion, dist: F.dist || '', dk: num(F.dk) || null, ac: F.ac.trim(), bk: F.bk, anio: F.anio.trim(), placa: F.placa.trim().toUpperCase(), notas: F.notas.trim(), cat: F.cat, motor: F.motor, esp: F.esp, x: F.x, pala: F.tipo === 'tractor' && F.pala };
   if (editando) {
     const v = veh(); const re = $('#vRe') && $('#vRe').checked;
     Object.assign(v, ficha, { kmDiaFijo: num(F.kmd) || null });
@@ -670,7 +704,7 @@ function guardarVeh() {
     const v = Object.assign({ id: uid(), kmDiaFijo: null, lecturas: [], servicios: [] }, ficha);
     v.planes = plantilla(v);
     const km = num(F.kmIni); if (km != null) v.lecturas.push({ id: uid(), f: hoyStr(), km });
-    D.vehiculos.push(v); D.actual = v.id; tab = 'estado';
+    D.vehiculos.push(v); D.actual = v.id; tab = 'estado'; vista = 'veh';
     permisoAvisos();
   }
   guardar(); cerrar(); render();
@@ -761,7 +795,8 @@ document.addEventListener('click', async ev => {
     case 'quitarCat': leerCampos(); F.cat = null; F.motor = null; F.esp = null; F.x = []; pintarVeh(); break;
     case 'guardarVeh': guardarVeh(); break;
     case 'borrarVeh': confirmar('Se borra ' + v.nombre + ' con todo su historial.', 'confBorrarVeh'); break;
-    case 'confBorrarVeh': D.vehiculos = D.vehiculos.filter(x => x.id !== v.id); D.actual = D.vehiculos[0] ? D.vehiculos[0].id : null; guardar(); cerrar(); render(); break;
+    case 'confBorrarVeh': D.vehiculos = D.vehiculos.filter(x => x.id !== v.id); D.actual = D.vehiculos[0] ? D.vehiculos[0].id : null; vista = 'garaje'; guardar(); cerrar(); render(); break;
+    case 'abrirVeh': D.actual = el.dataset.id; vista = 'veh'; tab = 'estado'; guardar(); render(); window.scrollTo(0, 0); break;
     case 'elegirVeh': D.actual = el.dataset.id; guardar(); cerrar(); render(); break;
     case 'km': hojaKm(); break;
     case 'guardarKm': guardarKm(); break;
@@ -794,14 +829,16 @@ document.addEventListener('click', async ev => {
     case 'confImport': D = Object.assign({ v: 2, vehiculos: [], actual: null, cfg: Object.assign({}, CFG0) }, pendiente); D.cfg = Object.assign({}, CFG0, D.cfg); D.actual = D.actual || (D.vehiculos[0] && D.vehiculos[0].id); guardar(); cerrar(); render(); toast('Respaldo importado'); break;
   }
 });
-$('#vehBtn').addEventListener('click', () => { if (D.vehiculos.length) hojaVehiculos(); });
+const alGaraje = () => { vista = 'garaje'; render(); window.scrollTo(0, 0); };
+$('#vehBtn').addEventListener('click', () => { if (vista !== 'garaje') alGaraje(); });
+$('#backBtn').addEventListener('click', alGaraje);
 $('#cfgBtn').addEventListener('click', hojaAjustes);
 $('#fab').addEventListener('click', () => hojaRegistro(null));
 
 const App = plugin('App');
-if (App) { try { App.addListener('backButton', () => { if (abierto()) cerrar(); else if (tab !== 'estado') { tab = 'estado'; render(); } else App.exitApp(); }); } catch (e) {} }
+if (App) { try { App.addListener('backButton', () => { if (abierto()) cerrar(); else if (vista !== 'garaje' && tab !== 'estado') { tab = 'estado'; render(); } else if (vista !== 'garaje') alGaraje(); else App.exitApp(); }); } catch (e) {} }
 const LN0 = plugin('LocalNotifications');
-if (LN0) { try { LN0.addListener('localNotificationActionPerformed', () => { tab = 'estado'; render(); }); } catch (e) {} }
+if (LN0) { try { LN0.addListener('localNotificationActionPerformed', () => { cerrar(); vista = 'garaje'; render(); }); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !abierto()) render(); });
 
 cargar().then(() => { if (!D.actual && D.vehiculos[0]) D.actual = D.vehiculos[0].id; render(); programarAvisos(); });

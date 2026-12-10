@@ -314,6 +314,7 @@ function plantilla(f) {
   }
   const cuatro = f.traccion === '4x4';
   const banda = f.dist === 'banda' || !f.dist;
+  const plCad = f.dist === 'cadena' ? P('cadena', 'Revisión de cadena de tiempo', 100000, null, ['Escuchar golpeteo al arrancar en frío', 'Escuchar zumbido que sube con las revoluciones', 'Escanear códigos de sincronía (P0011, P0016, P0021)', 'Si hay síntomas: revisar guías, tensores y cadena']) : null;
   const plDist = banda ? P('distribucion', 'Banda de tiempo y bomba de agua', f.dk || 100000, 60, ['Banda de tiempo', 'Tensor y polea loca', 'Bomba de agua', 'Termostato', !f.dist && 'Si el motor lleva cadena o engranes, apaga este punto']) : null;
   if (t === 'camion') {
     const L = [
@@ -350,6 +351,7 @@ function plantilla(f) {
       x.includes('dpf') && 'Revisar DPF y regeneraciones con escáner', f.dist === 'cadena' && 'Escuchar ruido de cadena al arrancar en frío',
       cuatro && 'Revisar manzanas de rueda libre y homocinéticas', 'Banda de accesorios y tensor', man && 'Revisar embrague (juego y patinaje)', 'Alineación y balanceo', 'Batería y alternador'], ['menor']),
     plDist,
+    plCad,
     man ? P('caja', 'Aceite de caja manual', 60000, null, ['Cambio de aceite de caja'])
         : x.includes('dsg') ? P('caja', 'Aceite y filtro DSG', 60000, null, ['Aceite DSG y filtro', 'Si es caja manual, cambia este punto'])
         : P('caja', 'Aceite y filtro de caja automática', 50000, null, ['Aceite ATF de la norma correcta', 'Filtro y empaque del cárter', 'Revisar nivel a temperatura']),

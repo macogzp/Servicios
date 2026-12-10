@@ -153,8 +153,21 @@ const DIST = { banda: 'Banda', cadena: 'Cadena', engranes: 'Engranes' };
 const DIA = { moto: 30, cuatri: 10, carro: 60, pickup: 60, camion: 120, tractor: 3 };
 const esMoto = t => t === 'moto' || t === 'cuatri';
 const transDe = t => esMoto(t) ? TRANS_MOTO : t === 'tractor' ? TRANS_TRAC : TRANS_AUTO;
-const uni = v => v && v.tipo === 'tractor' ? 'h' : 'km';
-const fU = (n, v) => fN(n) + ' ' + uni(v);
+// todo se guarda en km; si el vehículo usa millas solo se convierte al mostrar y al escribir
+const MI = 1.609344;
+const facU = u => u === 'mi' ? 1 / MI : 1;
+const fac = v => v && v.tipo !== 'tractor' ? facU(v.unidad) : 1;
+const uni = v => v && v.tipo === 'tractor' ? 'h' : (v && v.unidad === 'mi' ? 'mi' : 'km');
+const nomUni = v => uni(v) === 'h' ? 'horas' : uni(v) === 'mi' ? 'millas' : 'km';
+const fV = (n, v) => fN(n * fac(v));
+const fU = (n, v) => fV(n, v) + ' ' + uni(v);
+const enU = (n, v) => n == null || n === '' ? '' : Math.round(n * fac(v));
+const deU = (n, v) => n == null ? null : n / fac(v);
+const UNIDAD = { km: 'Kilómetros', mi: 'Millas' };
+function redondearMillas(planes) {
+  planes.forEach(p => { if (p.km) { const m = p.km / MI, paso = m < 2000 ? 100 : m < 10000 ? 500 : 1000; p.km = Math.max(paso, Math.round(m / paso) * paso) * MI; } });
+  return planes;
+}
 const ICON = {
   moto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 17h6l3-6h-4l-2-3H8M15 6h3l1 5"/></svg>',
   carro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
@@ -513,7 +526,7 @@ function vistaGaraje() {
     else linea = '<span class="dot" style="background:' + COLOR.none + '"></span><span class="muted">Anota los últimos servicios</span>';
     h += '<button class="gar" data-act="abrirVeh" data-id="' + esc(v.id) + '"><span class="ic">' + iconDe(v.tipo) + '</span><span class="tx"><span class="nm"><span>' + esc(v.nombre) + '</span>' + (v.placa ? '<span class="placa">' + esc(v.placa) + '</span>' : '') + '</span>' +
       '<span class="ds" style="display:block">' + esc([[v.marca, v.linea].filter(Boolean).join(' '), v.anio].filter(Boolean).join(' ') || descVeh(v)) + '</span><span class="px">' + linea + '</span></span>' +
-      '<span class="lec">' + (u ? fN(u.km) + '<small>' + uni(v) + '</small>' : '<small>sin lectura</small>') + '</span></button>';
+      '<span class="lec">' + (u ? fV(u.km, v) + '<small>' + uni(v) + '</small>' : '<small>sin lectura</small>') + '</span></button>';
   });
   return h + '<div class="brand">Desarrollo GF</div>';
 }
@@ -526,9 +539,9 @@ function vistaEstado(v) {
   const act = v.planes.filter(p => p.activo).map(p => ({ p, e: estadoPlan(v, p) })).sort((a, b) => a.e.orden - b.e.orden);
   const prox = act.find(x => !x.e.sin);
   const hace = u ? diffDays(parseD(u.f), new Date()) : null;
-  let h = '<div class="hd"><div class="r"><div><div class="n">' + (u ? fN(u.km) : '—') + ' <small>' + U + '</small></div><div class="s">' +
-    (u ? (hace === 0 ? 'Anotado hoy' : 'Hace ' + hace + ' días') : 'Sin lecturas') + ' · ' + (Math.round(r.val * 10) / 10) + ' ' + U + '/día ' + (r.fuente === 'calc' ? 'calculado' : r.fuente === 'fijo' ? 'fijo' : 'estimado') + '</div></div>' +
-    '<button class="btn acc" data-act="km">' + (U === 'h' ? 'Anotar horas' : 'Anotar km') + '</button></div>';
+  let h = '<div class="hd"><div class="r"><div><div class="n">' + (u ? fV(u.km, v) : '—') + ' <small>' + U + '</small></div><div class="s">' +
+    (u ? (hace === 0 ? 'Anotado hoy' : 'Hace ' + hace + ' días') : 'Sin lecturas') + ' · ' + (Math.round(r.val * fac(v) * 10) / 10) + ' ' + U + '/día ' + (r.fuente === 'calc' ? 'calculado' : r.fuente === 'fijo' ? 'fijo' : 'estimado') + '</div></div>' +
+    '<button class="btn acc" data-act="km">' + (U === 'h' ? 'Anotar horas' : U === 'mi' ? 'Anotar millas' : 'Anotar km') + '</button></div>';
   if (prox) {
     const venc = prox.e.diasEst <= 0;
     const otros = act.filter(x => x !== prox && !x.e.sin && (venc ? x.e.nivel === 'bad' || x.e.diasEst <= 0 : Math.abs(diffDays(x.e.fecha, prox.e.fecha)) <= 7)).map(x => x.p.nombre);
@@ -540,7 +553,7 @@ function vistaEstado(v) {
     let der = '', lin2 = '';
     if (e.sin) { der = '<em style="color:var(--mut);font-weight:600">anotar</em>'; lin2 = intervaloTxt(p, v); }
     else {
-      der = '<em style="color:' + COLOR[e.nivel] + '">' + (e.kmFalta != null ? (e.kmFalta > 0 ? fN(e.kmFalta) + ' ' + U : '+' + fN(-e.kmFalta) + ' ' + U) : (e.diasEst > 0 ? e.diasEst + ' d' : 'vencido')) + '</em>';
+      der = '<em style="color:' + COLOR[e.nivel] + '">' + (e.kmFalta != null ? (e.kmFalta > 0 ? fV(e.kmFalta, v) + ' ' + U : '+' + fV(-e.kmFalta, v) + ' ' + U) : (e.diasEst > 0 ? e.diasEst + ' d' : 'vencido')) + '</em>';
       lin2 = (e.diasEst > 0 ? '~' + fCorta(e.fecha) : 'toca ya') + (e.kmTope ? ' · a ' + fU(e.kmTope, v) : '') + ' · último ' + fCorta(e.last.f);
     }
     h += '<button class="it" data-act="reg" data-plan="' + esc(p.id) + '"><div class="a"><span class="dot" style="background:' + COLOR[e.nivel] + '"></span><b>' + esc(p.nombre) + '</b>' + der + '</div><div class="b">' + esc(lin2) + '</div>' +
@@ -576,7 +589,7 @@ function fichaTxt(v) {
   if (v.placa) filas.push(['Placa', v.placa]);
   if (v.anio) filas.push(['Año', v.anio]);
   if (!esMoto(v.tipo)) filas.push(['Tracción', v.traccion || '4x2']);
-  if (v.dist && !esMoto(v.tipo) && v.tipo !== 'tractor') filas.push(['Distribución', DIST[v.dist] + (v.dist === 'banda' && v.dk ? ', cambio cada ' + fN(v.dk) + ' km' : '')]);
+  if (v.dist && !esMoto(v.tipo) && v.tipo !== 'tractor') filas.push(['Distribución', DIST[v.dist] + (v.dist === 'banda' && v.dk ? ', cambio cada ' + fU(v.dk, v) : '')]);
   if (v.ac) filas.push(['Aceite', v.ac]);
   if (v.pala) filas.push(['Implemento', 'Pala hidráulica']);
   if (v.notas) filas.push(['Notas', v.notas]);
@@ -600,12 +613,12 @@ const abierto = () => !!$('#modal').firstChild;
 
 function hojaKm() {
   const v = veh(), u = ultimaLectura(v), H = uni(v) === 'h';
-  abrir('<h3>' + (H ? 'Anotar horómetro' : 'Anotar kilometraje') + '</h3><div class="row"><div><label class="f" for="kmV">' + (H ? 'Horas' : 'Kilometraje') + '</label><input class="i" id="kmV" inputmode="numeric" placeholder="' + (u ? fN(u.km) : '0') + '"></div><div><label class="f" for="kmF">Fecha</label><input class="i" id="kmF" type="date" value="' + hoyStr() + '"></div></div>' +
+  abrir('<h3>' + (H ? 'Anotar horómetro' : uni(v) === 'mi' ? 'Anotar millaje' : 'Anotar kilometraje') + '</h3><div class="row"><div><label class="f" for="kmV">' + (H ? 'Horas' : 'Tablero (' + nomUni(v) + ')') + '</label><input class="i" id="kmV" inputmode="numeric" placeholder="' + (u ? fV(u.km, v) : '0') + '"></div><div><label class="f" for="kmF">Fecha</label><input class="i" id="kmF" type="date" value="' + hoyStr() + '"></div></div>' +
     '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarKm">Guardar</button></div>');
   setTimeout(() => $('#kmV') && $('#kmV').focus(), 150);
 }
 function guardarKm() {
-  const v = veh(), km = num($('#kmV').value), f = $('#kmF').value || hoyStr();
+  const v = veh(), km = deU(num($('#kmV').value), v), f = $('#kmF').value || hoyStr();
   if (km == null || km < 0) return toast('Escribe la lectura');
   const u = ultimaLectura(v);
   if (u && km < u.km && f >= u.f) return toast('Es menor que la última lectura (' + fU(u.km, v) + ')');
@@ -618,7 +631,7 @@ function hojaRegistro(planId, servId) {
   regSel = new Set(s ? s.planes : (planId ? [planId] : []));
   const hechos = new Set(s ? s.items : []);
   let h = '<h3>' + (s ? 'Editar servicio' : 'Registrar servicio') + '</h3>';
-  h += '<div class="row"><div><label class="f" for="rF">Fecha</label><input class="i" id="rF" type="date" value="' + (s ? s.f : hoyStr()) + '"></div><div><label class="f" for="rK">' + (uni(v) === 'h' ? 'Horómetro' : 'Kilometraje') + '</label><input class="i" id="rK" inputmode="numeric" value="' + (s && s.km != null ? s.km : (u ? u.km : '')) + '"></div></div>';
+  h += '<div class="row"><div><label class="f" for="rF">Fecha</label><input class="i" id="rF" type="date" value="' + (s ? s.f : hoyStr()) + '"></div><div><label class="f" for="rK">' + (uni(v) === 'h' ? 'Horómetro' : 'Tablero (' + nomUni(v) + ')') + '</label><input class="i" id="rK" inputmode="numeric" value="' + enU(s && s.km != null ? s.km : (u ? u.km : ''), v) + '"></div></div>';
   h += '<label class="f">¿Qué se hizo?</label>';
   v.planes.forEach(p => {
     const on = regSel.has(p.id);
@@ -632,7 +645,7 @@ function hojaRegistro(planId, servId) {
 }
 function guardarReg(servId) {
   const v = veh(); if (!regSel.size) return toast('Marca al menos un servicio');
-  const f = $('#rF').value || hoyStr(), km = num($('#rK').value);
+  const f = $('#rF').value || hoyStr(), km = deU(num($('#rK').value), v);
   const items = [...document.querySelectorAll('.itm')].filter(x => x.checked && regSel.has(x.closest('.sub').id.slice(4))).map(x => x.value);
   const datos = { f, km, planes: [...regSel], items, costo: num($('#rC').value) || 0, taller: $('#rT').value.trim(), notas: $('#rN').value.trim() };
   if (servId) Object.assign(v.servicios.find(x => x.id === servId), datos); else v.servicios.push(Object.assign({ id: uid() }, datos));
@@ -651,13 +664,16 @@ let F = null, editando = false, busca = '';
 function hojaVehiculo(edit) {
   editando = edit; busca = '';
   const v = edit ? veh() : null;
-  F = v ? { elegida: !!(v.marca && !v.cat), autoNombre: null, nombre: v.nombre, tipo: v.tipo, combustible: v.combustible, trans: v.trans, traccion: v.traccion || '4x2', dist: v.dist || '', dk: v.dk || '', ac: v.ac || '', bk: v.bk || null, anio: v.anio || '', placa: v.placa || '', marca: v.marca || '', linea: v.linea || '', motorTxt: v.motorTxt || '', vel: v.vel || '', notas: v.notas || '', cat: v.cat || null, motor: v.motor || null, esp: v.esp || null, x: v.x || [], pala: !!v.pala, kmd: v.kmDiaFijo || '', kmIni: '' }
-        : { nombre: '', tipo: 'carro', combustible: 'gasolina', trans: 'manual', traccion: '4x2', dist: '', dk: '', ac: '', bk: null, anio: '', placa: '', marca: '', linea: '', motorTxt: '', vel: '', notas: '', cat: null, motor: null, esp: null, x: [], pala: false, kmd: '', kmIni: '' };
+  F = v ? { elegida: !!(v.marca && !v.cat), autoNombre: null, nombre: v.nombre, tipo: v.tipo, combustible: v.combustible, trans: v.trans, traccion: v.traccion || '4x2', unidad: v.unidad || 'km', dist: v.dist || '', dk: v.dk || '', ac: v.ac || '', bk: v.bk || null, anio: v.anio || '', placa: v.placa || '', marca: v.marca || '', linea: v.linea || '', motorTxt: v.motorTxt || '', vel: v.vel || '', notas: v.notas || '', cat: v.cat || null, motor: v.motor || null, esp: v.esp || null, x: v.x || [], pala: !!v.pala, kmd: v.kmDiaFijo || '', kmIni: '' }
+        : { nombre: '', tipo: 'carro', combustible: 'gasolina', trans: 'manual', traccion: '4x2', unidad: 'km', dist: '', dk: '', ac: '', bk: null, anio: '', placa: '', marca: '', linea: '', motorTxt: '', vel: '', notas: '', cat: null, motor: null, esp: null, x: [], pala: false, kmd: '', kmIni: '' };
   pintarVeh();
 }
 function leerCampos() {
   const g = id => { const el = $('#' + id); return el ? el.value : null; };
-  [['vN', 'nombre'], ['vA', 'anio'], ['vP', 'placa'], ['vMa', 'marca'], ['vLi', 'linea'], ['vMo', 'motorTxt'], ['vVe', 'vel'], ['vO', 'notas'], ['vAc', 'ac'], ['vDk', 'dk'], ['vK', 'kmIni'], ['vD', 'kmd']].forEach(([id, k]) => { const x = g(id); if (x !== null) F[k] = x; });
+  [['vN', 'nombre'], ['vA', 'anio'], ['vP', 'placa'], ['vMa', 'marca'], ['vLi', 'linea'], ['vMo', 'motorTxt'], ['vVe', 'vel'], ['vO', 'notas'], ['vAc', 'ac'], ['vK', 'kmIni']].forEach(([id, k]) => { const x = g(id); if (x !== null) F[k] = x; });
+  // banda y km/día se guardan en km aunque se escriban en millas
+  const fu = F.tipo === 'tractor' ? 1 : facU(F.unidad);
+  [['vDk', 'dk'], ['vD', 'kmd']].forEach(([id, k]) => { const x = g(id); if (x !== null) F[k] = num(x) != null ? num(x) / fu : ''; });
   const pl = $('#vPala'); if (pl) F.pala = pl.checked;
 }
 function aplicarCat(c, m) {
@@ -696,15 +712,16 @@ function pintarVeh() {
   h += '<label class="f">Transmisión</label>' + seg('trans', T);
   if (!esMoto(F.tipo) || F.trans === 'cadena') h += '<label class="f" for="vVe">Número de velocidades</label><input class="i" id="vVe" inputmode="numeric" placeholder="Ej. 5" value="' + esc(F.vel) + '" style="max-width:140px">';
   if (!esMoto(F.tipo)) h += '<label class="f">Tracción</label>' + seg('traccion', TRAC);
+  if (F.tipo !== 'tractor') h += '<label class="f">El tablero marca</label>' + seg('unidad', UNIDAD) + (editando && F.unidad !== (veh().unidad || 'km') ? '<div class="muted" style="margin-top:4px">Las lecturas y los intervalos de este vehículo se convierten a ' + (F.unidad === 'mi' ? 'millas' : 'kilómetros') + '. Los demás vehículos no cambian.</div>' : '');
   if (!esMoto(F.tipo) && F.tipo !== 'tractor') {
     h += '<label class="f">Distribución del motor</label>' + seg('dist', DIST);
-    if (F.dist === 'banda') h += '<label class="f" for="vDk">Cambiar banda cada (km)</label><input class="i" id="vDk" inputmode="numeric" placeholder="100000" value="' + esc(F.dk) + '">';
+    if (F.dist === 'banda') h += '<label class="f" for="vDk">Cambiar banda cada (' + (F.unidad === 'mi' ? 'millas' : 'km') + ')</label><input class="i" id="vDk" inputmode="numeric" placeholder="' + (F.unidad === 'mi' ? '60000' : '100000') + '" value="' + (F.dk ? Math.round(F.dk * facU(F.unidad)) : '') + '">';
   }
   if (F.tipo === 'tractor') h += '<label class="chk"><input type="checkbox" id="vPala"' + (F.pala ? ' checked' : '') + '><span>Tiene pala o cargador frontal</span></label>';
   h += '<label class="f" for="vAc">Aceite de motor (tipo y cantidad)</label><input class="i" id="vAc" placeholder="Ej. 5W-30 · 5.4 L con filtro" value="' + esc(F.ac) + '">';
   h += '<div class="row"><div><label class="f" for="vA">Año</label><input class="i" id="vA" inputmode="numeric" value="' + esc(F.anio) + '"></div>' +
-    (editando ? '<div><label class="f" for="vD">' + (F.tipo === 'tractor' ? 'Horas' : 'Km') + ' por día (fijo)</label><input class="i" id="vD" inputmode="numeric" placeholder="automático" value="' + esc(F.kmd) + '"></div>'
-              : '<div><label class="f" for="vK">' + (F.tipo === 'tractor' ? 'Horómetro actual' : 'Kilometraje actual') + '</label><input class="i" id="vK" inputmode="numeric" value="' + esc(F.kmIni) + '"></div>') + '</div>';
+    (editando ? '<div><label class="f" for="vD">' + (F.tipo === 'tractor' ? 'Horas' : F.unidad === 'mi' ? 'Millas' : 'Km') + ' por día (fijo)</label><input class="i" id="vD" inputmode="numeric" placeholder="automático" value="' + (F.kmd ? Math.round(F.kmd * (F.tipo === 'tractor' ? 1 : facU(F.unidad))) : '') + '"></div>'
+              : '<div><label class="f" for="vK">' + (F.tipo === 'tractor' ? 'Horómetro actual' : F.unidad === 'mi' ? 'Millaje actual' : 'Kilometraje actual') + '</label><input class="i" id="vK" inputmode="numeric" value="' + esc(F.kmIni) + '"></div>') + '</div>';
   h += '<label class="f" for="vO">Notas (serie, color, etc.)</label><input class="i" id="vO" value="' + esc(F.notas) + '">';
   if (editando) h += '<label class="chk"><input type="checkbox" id="vRe"><span>Rehacer el plan con esta ficha (se pierden los cambios hechos a mano; el historial se conserva)</span></label>';
   h += '<div class="acts"><button class="btn lt" data-act="cerrar">Cancelar</button><button class="btn acc" data-act="guardarVeh">Guardar</button></div>';
@@ -726,15 +743,15 @@ function guardarVeh() {
   leerCampos();
   if (!F.nombre.trim() && !F.placa.trim()) return toast('Ponle un nombre o la placa');
   if (!F.nombre.trim()) F.nombre = F.placa;
-  const ficha = { nombre: F.nombre.trim(), tipo: F.tipo, combustible: F.combustible, trans: F.trans, traccion: esMoto(F.tipo) ? '4x2' : F.traccion, dist: F.dist || '', dk: num(F.dk) || null, ac: F.ac.trim(), bk: F.bk, anio: F.anio.trim(), placa: F.placa.trim().toUpperCase(), marca: F.marca.trim(), linea: F.linea.trim(), motorTxt: F.motorTxt.trim(), vel: num(F.vel) || null, notas: F.notas.trim(), cat: F.cat, motor: F.motor, esp: F.esp, x: F.x, pala: F.tipo === 'tractor' && F.pala };
+  const ficha = { nombre: F.nombre.trim(), tipo: F.tipo, combustible: F.combustible, trans: F.trans, traccion: esMoto(F.tipo) ? '4x2' : F.traccion, unidad: F.tipo === 'tractor' ? 'km' : F.unidad, dist: F.dist || '', dk: num(F.dk) || null, ac: F.ac.trim(), bk: F.bk, anio: F.anio.trim(), placa: F.placa.trim().toUpperCase(), marca: F.marca.trim(), linea: F.linea.trim(), motorTxt: F.motorTxt.trim(), vel: num(F.vel) || null, notas: F.notas.trim(), cat: F.cat, motor: F.motor, esp: F.esp, x: F.x, pala: F.tipo === 'tractor' && F.pala };
   if (editando) {
     const v = veh(); const re = $('#vRe') && $('#vRe').checked;
     Object.assign(v, ficha, { kmDiaFijo: num(F.kmd) || null });
-    if (re) v.planes = plantilla(v);
+    if (re) v.planes = v.unidad === 'mi' ? redondearMillas(plantilla(v)) : plantilla(v);
   } else {
     const v = Object.assign({ id: uid(), kmDiaFijo: null, lecturas: [], servicios: [] }, ficha);
-    v.planes = plantilla(v);
-    const km = num(F.kmIni); if (km != null) v.lecturas.push({ id: uid(), f: hoyStr(), km });
+    v.planes = v.unidad === 'mi' ? redondearMillas(plantilla(v)) : plantilla(v);
+    const km = deU(num(F.kmIni), v); if (km != null) v.lecturas.push({ id: uid(), f: hoyStr(), km });
     D.vehiculos.push(v); D.actual = v.id; tab = 'estado'; vista = 'veh';
     permisoAvisos();
   }
@@ -755,7 +772,7 @@ function hojaPlan(pid) {
   const v = veh(), p = pid ? v.planes.find(x => x.id === pid) : null, U = uni(v);
   let h = '<h3>' + (p ? 'Editar mantenimiento' : 'Nuevo mantenimiento') + '</h3>';
   h += '<label class="f" for="pN">Nombre</label><input class="i" id="pN" value="' + esc(p ? p.nombre : '') + '">';
-  h += '<div class="row"><div><label class="f" for="pK">Cada cuántos ' + (U === 'h' ? 'horas' : 'km') + '</label><input class="i" id="pK" inputmode="numeric" placeholder="sin ' + U + '" value="' + (p && p.km ? p.km : '') + '"></div><div><label class="f" for="pM">Cada cuántos meses</label><input class="i" id="pM" inputmode="numeric" placeholder="sin plazo" value="' + (p && p.meses ? p.meses : '') + '"></div></div>';
+  h += '<div class="row"><div><label class="f" for="pK">Cada cuántos ' + nomUni(v) + '</label><input class="i" id="pK" inputmode="numeric" placeholder="sin ' + U + '" value="' + (p && p.km ? enU(p.km, v) : '') + '"></div><div><label class="f" for="pM">Cada cuántos meses</label><input class="i" id="pM" inputmode="numeric" placeholder="sin plazo" value="' + (p && p.meses ? p.meses : '') + '"></div></div>';
   h += '<p class="muted" style="margin:4px 0 0">Toca lo que se cumpla primero.</p>';
   h += '<label class="f" for="pI">Qué incluye (uno por línea)</label><textarea class="i" id="pI">' + esc(p ? p.items.join('\n') : '') + '</textarea>';
   h += '<label class="chk"><input type="checkbox" id="pA"' + (!p || p.activo ? ' checked' : '') + '><span>Activo (mostrar y avisar)</span></label>';
@@ -765,7 +782,7 @@ function hojaPlan(pid) {
 }
 function guardarPlan(pid) {
   const v = veh(); const nombre = $('#pN').value.trim(); if (!nombre) return toast('Ponle nombre');
-  const km = num($('#pK').value), meses = num($('#pM').value);
+  const km = deU(num($('#pK').value), v), meses = num($('#pM').value);
   if (!km && !meses) return toast('Pon ' + uni(v) + ', meses o los dos');
   const datos = { nombre, km: km || null, meses: meses || null, items: $('#pI').value.split('\n').map(s => s.trim()).filter(Boolean), activo: $('#pA').checked };
   if (pid) Object.assign(v.planes.find(x => x.id === pid), datos); else v.planes.push(Object.assign({ id: uid(), incluye: [] }, datos));
@@ -800,7 +817,7 @@ function csv() {
   const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
   const filas = [['Vehículo', 'Fecha', 'Lectura', 'Unidad', 'Servicios', 'Detalle', 'Costo Q', 'Taller', 'Notas'].map(q).join(',')];
   D.vehiculos.forEach(v => v.servicios.slice().sort((a, b) => a.f < b.f ? -1 : 1).forEach(s => {
-    filas.push([v.nombre, s.f, s.km ?? '', uni(v), (s.planes || []).map(id => (v.planes.find(p => p.id === id) || { nombre: id }).nombre).join(' + '), (s.items || []).join('; '), s.costo || '', s.taller, s.notas].map(q).join(','));
+    filas.push([v.nombre, s.f, enU(s.km, v), uni(v), (s.planes || []).map(id => (v.planes.find(p => p.id === id) || { nombre: id }).nombre).join(' + '), (s.items || []).join('; '), s.costo || '', s.taller, s.notas].map(q).join(','));
   }));
   compartirArchivo('historial-servicios-' + hoyStr() + '.csv', '﻿' + filas.join('\r\n'), 'text/csv');
 }
@@ -848,7 +865,7 @@ document.addEventListener('click', async ev => {
     case 'borrarPlan': pendiente = el.dataset.plan; confirmar('Se elimina este mantenimiento del plan. El historial se conserva.', 'confBorrarPlan'); break;
     case 'confBorrarPlan': v.planes = v.planes.filter(p => p.id !== pendiente); guardar(); cerrar(); render(); break;
     case 'resetPlan': confirmar('El plan vuelve a la lista recomendada según la ficha del vehículo. Se pierden los cambios hechos a mano; el historial se conserva.', 'confReset', 'Sí, restablecer'); break;
-    case 'confReset': v.planes = plantilla(v); guardar(); cerrar(); render(); break;
+    case 'confReset': v.planes = v.unidad === 'mi' ? redondearMillas(plantilla(v)) : plantilla(v); guardar(); cerrar(); render(); break;
     case 'guardarCfg': D.cfg.hora = +$('#cH').value; D.cfg.avisoDias = num($('#cD').value) ?? 7; D.cfg.avisoKm = num($('#cK').value) ?? 500; D.cfg.avisoH = num($('#cHh').value) ?? 10; guardar(); cerrar(); toast('Ajustes guardados'); break;
     case 'probar': {
       const LN = plugin('LocalNotifications'); if (!LN) { toast('Los avisos solo funcionan en la app instalada'); break; }

@@ -120,7 +120,7 @@ textarea.i{min-height:110px}
 </nav>
 <div id="modal"></div>
 <input type="file" id="fileIn" accept="application/json,.json" hidden>
-
+<script src="marcas.js"></script>
 <script>
 {
 /* ================= Utilidades ================= */
@@ -230,6 +230,16 @@ const CAT = [
   { id: 'bajaj', m: 'Bajaj Boxer / Pulsar 150', a: '', t: 'moto', tr: 'cadena', mot: [{ id: '150', n: '100–150 cc', c: 'gasolina' }] }
 ];
 const catPor = id => CAT.find(c => c.id === id);
+const MARCAS = window.MARCAS || {};
+const nomMarca = k => k.replace(' (tractor)', '');
+const LINEAS = [];
+Object.entries(MARCAS).forEach(([mk, g]) => Object.entries(g).forEach(([t, s]) => s.split(',').map(x => x.trim()).filter(Boolean).forEach(l => LINEAS.push({ marca: nomMarca(mk), linea: l, t }))));
+const NOMBRES_MARCA = [...new Set(Object.keys(MARCAS).map(nomMarca))].sort();
+const sinAcento = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function marcaLineaDe(c) {
+  const k = NOMBRES_MARCA.filter(m => c.m.toLowerCase().startsWith(m.toLowerCase())).sort((a, b) => b.length - a.length)[0];
+  return k ? { marca: k, linea: c.m.slice(k.length).trim() } : { marca: c.m.split(' ')[0], linea: c.m.split(' ').slice(1).join(' ') };
+}
 
 /* ================= Plantillas ================= */
 const P = (id, nombre, km, meses, items, incluye) => ({ id, nombre, km: km || null, meses: meses || null, items: (items || []).filter(Boolean), incluye: incluye || [], activo: true });
@@ -494,7 +504,7 @@ function vistaGaraje() {
     if (prox) linea = '<span class="dot" style="background:' + COLOR[prox.e.nivel] + '"></span><span>' + (venc > 1 ? venc + ' servicios vencidos' : esc(prox.p.nombre) + ' · ' + (prox.e.diasEst > 0 ? '~' + fCorta(prox.e.fecha) : 'ya toca')) + '</span>';
     else linea = '<span class="dot" style="background:' + COLOR.none + '"></span><span class="muted">Anota los últimos servicios</span>';
     h += '<button class="gar" data-act="abrirVeh" data-id="' + esc(v.id) + '"><span class="ic">' + iconDe(v.tipo) + '</span><span class="tx"><span class="nm"><span>' + esc(v.nombre) + '</span>' + (v.placa ? '<span class="placa">' + esc(v.placa) + '</span>' : '') + '</span>' +
-      '<span class="ds" style="display:block">' + esc(descVeh(v)) + '</span><span class="px">' + linea + '</span></span>' +
+      '<span class="ds" style="display:block">' + esc([[v.marca, v.linea].filter(Boolean).join(' '), v.anio].filter(Boolean).join(' ') || descVeh(v)) + '</span><span class="px">' + linea + '</span></span>' +
       '<span class="lec">' + (u ? fN(u.km) + '<small>' + uni(v) + '</small>' : '<small>sin lectura</small>') + '</span></button>';
   });
   return h + '<div class="brand">Desarrollo GF</div>';
@@ -551,8 +561,10 @@ function vistaHistorial(v) {
 function fichaTxt(v) {
   const c = v.cat ? catPor(v.cat) : null, m = c && c.mot.find(x => x.id === v.motor);
   const filas = [];
-  if (c) filas.push(['Modelo', c.m + (c.a ? ' (' + c.a + ')' : '')]);
-  if (m) filas.push(['Motor', m.n]);
+  if (v.marca || v.linea) filas.push(['Marca y línea', [v.marca, v.linea].filter(Boolean).join(' ')]);
+  else if (c) filas.push(['Modelo', c.m + (c.a ? ' (' + c.a + ')' : '')]);
+  if (v.motorTxt || m) filas.push(['Motor', v.motorTxt || m.n]);
+  filas.push(['Transmisión', transDe(v.tipo)[v.trans] + (v.vel ? ' de ' + v.vel + ' velocidades' : '')]);
   if (v.placa) filas.push(['Placa', v.placa]);
   if (v.anio) filas.push(['Año', v.anio]);
   if (!esMoto(v.tipo)) filas.push(['Tracción', v.traccion || '4x2']);
@@ -631,19 +643,20 @@ let F = null, editando = false, busca = '';
 function hojaVehiculo(edit) {
   editando = edit; busca = '';
   const v = edit ? veh() : null;
-  F = v ? { nombre: v.nombre, tipo: v.tipo, combustible: v.combustible, trans: v.trans, traccion: v.traccion || '4x2', dist: v.dist || '', dk: v.dk || '', ac: v.ac || '', bk: v.bk || null, anio: v.anio || '', placa: v.placa || '', notas: v.notas || '', cat: v.cat || null, motor: v.motor || null, esp: v.esp || null, x: v.x || [], pala: !!v.pala, kmd: v.kmDiaFijo || '', kmIni: '' }
-        : { nombre: '', tipo: 'carro', combustible: 'gasolina', trans: 'manual', traccion: '4x2', dist: '', dk: '', ac: '', bk: null, anio: '', placa: '', notas: '', cat: null, motor: null, esp: null, x: [], pala: false, kmd: '', kmIni: '' };
+  F = v ? { elegida: !!(v.marca && !v.cat), autoNombre: null, nombre: v.nombre, tipo: v.tipo, combustible: v.combustible, trans: v.trans, traccion: v.traccion || '4x2', dist: v.dist || '', dk: v.dk || '', ac: v.ac || '', bk: v.bk || null, anio: v.anio || '', placa: v.placa || '', marca: v.marca || '', linea: v.linea || '', motorTxt: v.motorTxt || '', vel: v.vel || '', notas: v.notas || '', cat: v.cat || null, motor: v.motor || null, esp: v.esp || null, x: v.x || [], pala: !!v.pala, kmd: v.kmDiaFijo || '', kmIni: '' }
+        : { nombre: '', tipo: 'carro', combustible: 'gasolina', trans: 'manual', traccion: '4x2', dist: '', dk: '', ac: '', bk: null, anio: '', placa: '', marca: '', linea: '', motorTxt: '', vel: '', notas: '', cat: null, motor: null, esp: null, x: [], pala: false, kmd: '', kmIni: '' };
   pintarVeh();
 }
 function leerCampos() {
   const g = id => { const el = $('#' + id); return el ? el.value : null; };
-  [['vN', 'nombre'], ['vA', 'anio'], ['vP', 'placa'], ['vO', 'notas'], ['vAc', 'ac'], ['vDk', 'dk'], ['vK', 'kmIni'], ['vD', 'kmd']].forEach(([id, k]) => { const x = g(id); if (x !== null) F[k] = x; });
+  [['vN', 'nombre'], ['vA', 'anio'], ['vP', 'placa'], ['vMa', 'marca'], ['vLi', 'linea'], ['vMo', 'motorTxt'], ['vVe', 'vel'], ['vO', 'notas'], ['vAc', 'ac'], ['vDk', 'dk'], ['vK', 'kmIni'], ['vD', 'kmd']].forEach(([id, k]) => { const x = g(id); if (x !== null) F[k] = x; });
   const pl = $('#vPala'); if (pl) F.pala = pl.checked;
 }
 function aplicarCat(c, m) {
   F.cat = c.id; F.motor = m.id; F.tipo = c.t; F.combustible = m.c; F.esp = m.esp || null; F.x = m.x || [];
   F.dist = m.d || ''; F.dk = m.dk || ''; F.ac = m.ac || ''; F.bk = m.bk || null;
   if (c.tr) F.trans = c.tr; if (c.trac) F.traccion = c.trac; if (c.pala) F.pala = true;
+  const ml = marcaLineaDe(c); F.marca = ml.marca; F.linea = ml.linea.split(' / ')[0]; F.motorTxt = m.n;
   const auto = m.nom || c.m.split(' / ')[0];
   if (!F.nombre || F.nombre === F.autoNombre) F.nombre = auto;
   F.autoNombre = auto;
@@ -657,17 +670,23 @@ function pintarVeh() {
   const c = F.cat ? catPor(F.cat) : null, m = c && c.mot.find(x => x.id === F.motor);
   let h = '<h3>' + (editando ? 'Editar vehículo' : 'Nuevo vehículo') + '</h3>';
   // catálogo
-  h += '<label class="f" for="vBus">Buscar modelo en el catálogo (opcional)</label>';
-  if (c) {
-    h += '<div class="chip"><span><b>' + esc(c.m) + '</b>' + (c.a ? ' ' + esc(c.a) : '') + (m ? '<br>' + esc(m.n) : '') + '</span><button data-act="quitarCat">Quitar</button></div>';
+  h += '<label class="f" for="vBus">Buscar en el catálogo</label>';
+  if (c || F.elegida) {
+    h += c ? '<div class="chip"><span><b>' + esc(c.m) + '</b>' + (c.a ? ' ' + esc(c.a) : '') + (m ? '<br>' + esc(m.n) : '') + '<br><span style="font-size:12px">Con datos técnicos</span></span><button data-act="quitarCat">Cambiar</button></div>'
+           : '<div class="chip"><span><b>' + esc(F.marca + ' ' + F.linea) + '</b><br><span style="font-size:12px">' + esc(TIPOS[F.tipo]) + ' · completa los datos abajo</span></span><button data-act="quitarCat">Cambiar</button></div>';
+    if (c)
     if (c.mot.length > 1) h += '<label class="f">Motor</label><div class="seg">' + c.mot.map(x => '<button type="button" data-act="motor" data-id="' + esc(x.id) + '" class="' + (x.id === F.motor ? 'on' : '') + '">' + esc(x.n) + '</button>').join('') + '</div>';
   } else {
-    h += '<input class="i" id="vBus" placeholder="Ej. Tacoma, Hilux, NPR, John Deere…" value="' + esc(busca) + '" autocomplete="off"><div class="cat" id="catList">' + listaCat() + '</div>';
+    h += '<input class="i" id="vBus" placeholder="Marca o línea: Ford Focus, Mercedes, Hilux, NPR…" value="' + esc(busca) + '" autocomplete="off"><div class="cat" id="catList">' + listaCat() + '</div>';
   }
   h += '<div class="row"><div><label class="f" for="vN">Nombre (como tú le dices)</label><input class="i" id="vN" placeholder="Ej. La Tacoma" value="' + esc(F.nombre) + '"></div><div><label class="f" for="vP">Placa</label><input class="i" id="vP" placeholder="Ej. P123ABC" autocapitalize="characters" value="' + esc(F.placa) + '"></div></div>';
+  h += '<div class="row"><div><label class="f" for="vMa">Marca</label><input class="i" id="vMa" list="dlMarcas" value="' + esc(F.marca) + '"><datalist id="dlMarcas">' + NOMBRES_MARCA.map(x => '<option value="' + esc(x) + '">').join('') + '</datalist></div>' +
+    '<div><label class="f" for="vLi">Línea</label><input class="i" id="vLi" list="dlLineas" value="' + esc(F.linea) + '"><datalist id="dlLineas">' + LINEAS.filter(x => sinAcento(x.marca) === sinAcento(F.marca)).map(x => '<option value="' + esc(x.linea) + '">').join('') + '</datalist></div></div>';
   h += '<label class="f">Tipo</label>' + seg('tipo', TIPOS);
   if (!esMoto(F.tipo) && F.tipo !== 'tractor') h += '<label class="f">Combustible</label>' + seg('combustible', COMB);
+  h += '<label class="f" for="vMo">Motor</label><input class="i" id="vMo" placeholder="Ej. 2.4 L diésel 4 cil. turbo" value="' + esc(F.motorTxt) + '">';
   h += '<label class="f">Transmisión</label>' + seg('trans', T);
+  if (!esMoto(F.tipo) || F.trans === 'cadena') h += '<label class="f" for="vVe">Número de velocidades</label><input class="i" id="vVe" inputmode="numeric" placeholder="Ej. 5" value="' + esc(F.vel) + '" style="max-width:140px">';
   if (!esMoto(F.tipo)) h += '<label class="f">Tracción</label>' + seg('traccion', TRAC);
   if (!esMoto(F.tipo) && F.tipo !== 'tractor') {
     h += '<label class="f">Distribución del motor</label>' + seg('dist', DIST);
@@ -686,16 +705,20 @@ function pintarVeh() {
   const b = $('#vBus'); if (b) b.addEventListener('input', () => { busca = b.value; $('#catList').innerHTML = listaCat(); });
 }
 function listaCat() {
-  const q = busca.trim().toLowerCase();
-  const L = CAT.filter(c => !q || (c.m + ' ' + c.a + ' ' + TIPOS[c.t] + ' ' + c.mot.map(m => m.n).join(' ')).toLowerCase().includes(q));
-  if (!L.length) return '<div class="muted" style="padding:10px">No está en el catálogo. Llena la ficha abajo y el plan se arma igual.</div>';
-  return L.map(c => '<button type="button" data-act="elegirCat" data-id="' + esc(c.id) + '"><b>' + esc(c.m) + '</b> ' + esc(c.a) + '<small>' + esc(TIPOS[c.t] + ' · ' + c.mot.map(m => m.n).join(', ')) + '</small></button>').join('');
+  const pal = sinAcento(busca.trim()).split(/\s+/).filter(Boolean);
+  if (!pal.length) return '<div class="muted" style="padding:10px">Escribe la marca o la línea. Hay ' + NOMBRES_MARCA.length + ' marcas y ' + LINEAS.length + ' líneas de carros, pickups, camiones, motos y tractores.</div>';
+  const ok = s => { s = sinAcento(s); return pal.every(w => s.includes(w)); };
+  const A = CAT.filter(c => ok(c.m + ' ' + c.a + ' ' + TIPOS[c.t] + ' ' + c.mot.map(m => m.n).join(' ')));
+  const B = LINEAS.filter(x => ok(x.marca + ' ' + x.linea + ' ' + TIPOS[x.t])).slice(0, 80);
+  if (!A.length && !B.length) return '<div class="muted" style="padding:10px">No está en el catálogo. Escribe la marca y la línea abajo y llena la ficha; el plan se arma igual.</div>';
+  return A.map(c => '<button type="button" data-act="elegirCat" data-id="' + esc(c.id) + '"><b>' + esc(c.m) + '</b> ' + esc(c.a) + ' <span style="color:var(--acc);font-size:12px;font-weight:700">con datos</span><small>' + esc(TIPOS[c.t] + ' · ' + c.mot.map(m => m.n).join(', ')) + '</small></button>').join('') +
+    B.map(x => '<button type="button" data-act="elegirLinea" data-m="' + esc(x.marca) + '" data-l="' + esc(x.linea) + '" data-t="' + x.t + '"><b>' + esc(x.marca) + ' ' + esc(x.linea) + '</b><small>' + esc(TIPOS[x.t]) + '</small></button>').join('');
 }
 function guardarVeh() {
   leerCampos();
   if (!F.nombre.trim() && !F.placa.trim()) return toast('Ponle un nombre o la placa');
   if (!F.nombre.trim()) F.nombre = F.placa;
-  const ficha = { nombre: F.nombre.trim(), tipo: F.tipo, combustible: F.combustible, trans: F.trans, traccion: esMoto(F.tipo) ? '4x2' : F.traccion, dist: F.dist || '', dk: num(F.dk) || null, ac: F.ac.trim(), bk: F.bk, anio: F.anio.trim(), placa: F.placa.trim().toUpperCase(), notas: F.notas.trim(), cat: F.cat, motor: F.motor, esp: F.esp, x: F.x, pala: F.tipo === 'tractor' && F.pala };
+  const ficha = { nombre: F.nombre.trim(), tipo: F.tipo, combustible: F.combustible, trans: F.trans, traccion: esMoto(F.tipo) ? '4x2' : F.traccion, dist: F.dist || '', dk: num(F.dk) || null, ac: F.ac.trim(), bk: F.bk, anio: F.anio.trim(), placa: F.placa.trim().toUpperCase(), marca: F.marca.trim(), linea: F.linea.trim(), motorTxt: F.motorTxt.trim(), vel: num(F.vel) || null, notas: F.notas.trim(), cat: F.cat, motor: F.motor, esp: F.esp, x: F.x, pala: F.tipo === 'tractor' && F.pala };
   if (editando) {
     const v = veh(); const re = $('#vRe') && $('#vRe').checked;
     Object.assign(v, ficha, { kmDiaFijo: num(F.kmd) || null });
@@ -792,7 +815,9 @@ document.addEventListener('click', async ev => {
     case 'seg': leerCampos(); F[el.dataset.campo] = el.dataset.val; pintarVeh(); break;
     case 'elegirCat': { leerCampos(); const c = catPor(el.dataset.id); aplicarCat(c, c.mot[0]); pintarVeh(); break; }
     case 'motor': { leerCampos(); const c = catPor(F.cat); aplicarCat(c, c.mot.find(m => m.id === el.dataset.id)); pintarVeh(); break; }
-    case 'quitarCat': leerCampos(); F.cat = null; F.motor = null; F.esp = null; F.x = []; pintarVeh(); break;
+    case 'quitarCat': leerCampos(); F.cat = null; F.motor = null; F.esp = null; F.x = []; F.elegida = false; busca = ''; pintarVeh(); break;
+    case 'elegirLinea': { leerCampos(); F.cat = null; F.motor = null; F.esp = null; F.x = []; F.elegida = true; F.marca = el.dataset.m; F.linea = el.dataset.l; F.tipo = el.dataset.t;
+      const auto = F.marca + ' ' + F.linea; if (!F.nombre || F.nombre === F.autoNombre) F.nombre = auto; F.autoNombre = auto; pintarVeh(); break; }
     case 'guardarVeh': guardarVeh(); break;
     case 'borrarVeh': confirmar('Se borra ' + v.nombre + ' con todo su historial.', 'confBorrarVeh'); break;
     case 'confBorrarVeh': D.vehiculos = D.vehiculos.filter(x => x.id !== v.id); D.actual = D.vehiculos[0] ? D.vehiculos[0].id : null; vista = 'garaje'; guardar(); cerrar(); render(); break;

@@ -1,96 +1,153 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-tema="oscuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16181b">
 <title>Servicios</title>
 <style>
-:root{--bg:#f2f2f0;--card:#fff;--ink:#16181b;--mut:#5d626a;--line:#e6e7e9;--acc:#d9480f;--ok:#1f7a4d;--warn:#b7791f;--bad:#c53030;--dark:#16181b}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--acc:#d9480f;--acc2:#e8642a;--ok:#3fbf73;--warn:#e0a33a;--bad:#e5484d}
+html[data-tema=oscuro]{--bg:#0e1013;--card:#181b20;--card2:#1d2026;--ink:#eef0f2;--mut:#8f959e;--line:#262a31;--inp:#14171b;--ib:rgba(255,255,255,.08);--okT:#8fd9ab;--warnT:#e8c17a;--badT:#f1999b;--nxBg:#2a2316;--nxBd:#4a3c1f;color-scheme:dark}
+html[data-tema=claro]{--bg:#f2f3f5;--card:#fff;--card2:#f7f8f9;--ink:#16181b;--mut:#5d636b;--line:#e3e5e8;--inp:#fff;--ib:rgba(0,0,0,.06);--okT:#1f7a4d;--warnT:#9a6411;--badT:#c53030;--nxBg:#fdf3e1;--nxBd:#f1dcb2;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
-.top{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;align-items:center;gap:8px}
-.top .veh{flex:1;min-width:0;background:none;border:0;color:#fff;text-align:left;padding:2px 0;display:flex;flex-direction:column}
-.top .veh b{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top .veh span{font-size:12px;color:#b9bdc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{width:40px;height:40px;border-radius:10px;border:0;background:#2a2d32;color:#fff;display:grid;place-items:center;flex:none}
+button{cursor:pointer}
+#main{max-width:720px;margin:0 auto;min-height:100vh}
+.pad{padding:8px 12px calc(env(safe-area-inset-bottom) + 84px)}
+/* portada del garaje */
+.hero{position:relative;height:228px;background:#111 center 58%/cover;padding-top:env(safe-area-inset-top)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.55) 0%,rgba(10,11,13,0) 32%,rgba(10,11,13,.35) 62%,var(--bg) 100%)}
+.hero .t{position:absolute;left:16px;bottom:12px;z-index:2}
+.hero h1{margin:0;font-size:27px;font-weight:800;color:#fff;letter-spacing:-.2px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+html[data-tema=claro] .hero h1{color:var(--ink);text-shadow:none}
+.hero p{margin:2px 0 0;font-size:12.5px;color:#d5d8dc}
+html[data-tema=claro] .hero p{color:var(--mut)}
+.icons{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);display:flex;gap:6px;justify-content:flex-end;z-index:3}
+.ib{width:40px;height:40px;border-radius:11px;border:0;background:var(--ib);color:var(--ink);display:grid;place-items:center;flex:none}
+.hero .ib{background:rgba(0,0,0,.42);color:#fff}
+.ib.on{background:var(--acc)!important;color:#fff}
 .ib svg{width:20px;height:20px}
-main{padding:10px 10px calc(env(safe-area-inset-bottom) + 130px);max-width:720px;margin:0 auto}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{border:0;background:none;padding:7px 0 8px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
-.tabs button svg{width:20px;height:20px}
-.tabs button.on{color:var(--acc);font-weight:700}
-.fab{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 64px);z-index:6;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;padding:11px 16px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;gap:6px;align-items:center;font-size:14px}
-.card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:8px}
-.hd{background:var(--dark);color:#fff;border-radius:12px;padding:12px;margin-bottom:8px}
-.hd .r{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hd .n{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.hd .n small{font-size:14px;font-weight:600;color:#b9bdc4}
-.hd .s{font-size:12px;color:#b9bdc4;margin-top:3px}
-.hd .nx{margin-top:10px;padding-top:9px;border-top:1px solid #33363b;font-size:13px;color:#d9dce0}
-.hd .nx b{color:#fff;font-size:15px}
-.btn{border:0;border-radius:10px;padding:9px 14px;min-height:40px;font-weight:700;background:var(--dark);color:#fff;font-size:14px}
-.btn.acc{background:var(--acc)}.btn.lt{background:#ebeced;color:var(--ink)}.btn.red{background:#fde8e8;color:var(--bad)}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--acc);border-radius:12px;height:44px;padding:0 6px 0 12px;margin-bottom:8px;color:var(--mut)}
+.srch input{flex:1;border:0;background:none;outline:none;font-size:16px;color:var(--ink);height:40px}
+.srch button{border:0;background:none;color:var(--mut);width:36px;height:36px;font-size:16px}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:42px;border:1.5px dashed var(--line);background:none;border-radius:12px;font-weight:700;color:var(--acc2);margin-bottom:8px;font-size:14.5px}
+html[data-tema=claro] .add{border-color:#c9cdd2}
+.cv{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 10px;margin-bottom:6px}
+.cv.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.cv .sl{width:64px;flex:none;display:block}
+.cv .sl svg{display:block;width:100%}
+.cv .tx{flex:1;min-width:0}
+.nm{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px}
+.nm>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl{font-size:10px;font-weight:800;border:1.3px solid currentColor;border-radius:4px;padding:0 4px;letter-spacing:.03em;opacity:.85;white-space:nowrap;flex:none}
+.ds{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{display:flex;align-items:center;gap:5px;font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden}
+.st span:last-child{overflow:hidden;text-overflow:ellipsis}
+.dot,.d{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block}
+.kmv{text-align:right;font-weight:700;font-size:13.5px;flex:none}
+.kmv small{display:block;font-weight:500;font-size:10.5px;color:var(--mut)}
+.c-ok{color:var(--okT)}.c-warn{color:var(--warnT)}.c-bad{color:var(--badT)}.c-none{color:var(--mut)}
+.brand{text-align:center;color:var(--mut);font-size:11.5px;margin:12px 0 4px}
+/* vehículo */
+.vtop{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 10px) 12px 4px}
+.vtop .sp{flex:1}
+.vh{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px 12px;margin-bottom:8px}
+.vh .izq{flex:1;min-width:0}
+.vh h1{margin:0;font-size:19px;font-weight:800;line-height:1.15}
+.vh .pl{display:inline-block;margin-top:4px;font-size:10.5px}
+.vh .ds2{font-size:11.5px;color:var(--mut);margin-top:3px}
+.sel2{display:flex;align-items:center;gap:2px;margin-top:8px}
+.sel2 button{border:0;background:var(--ib);color:var(--ink);width:28px;height:32px;border-radius:8px;font-size:17px;flex:none}
+.sel2 div{flex:1;min-width:0;font-size:11.5px;color:var(--mut);padding:0 4px}
+.sel2 b{display:block;font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gw{width:160px;flex:none}
+.gw svg{display:block;width:100%}
+.vt{padding:0 2px 8px}
+.vt h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:7px}
+.vt p{margin:2px 0 0;font-size:12px;color:var(--mut)}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.minis div{padding:7px 4px;text-align:center;font-size:10.5px;color:var(--mut)}
+.minis div+div{border-left:1px solid var(--line)}
+.minis b{display:block;color:var(--ink);font-size:13.5px;white-space:nowrap}
+.anot{display:flex;gap:8px;margin-bottom:6px}
+.anot .btn{flex:1}
+.nxbox{background:var(--nxBg);border:1px solid var(--nxBd);border-radius:14px;padding:14px 16px}
+.nxbox small{color:var(--warnT);font-size:12px}
+.nxbox h3{margin:4px 0 2px;font-size:22px}
+.nxbox p{margin:0;color:var(--warnT);font-size:13.5px}
+/* comunes */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.btn{border:0;border-radius:10px;padding:9px 14px;min-height:42px;font-weight:700;background:var(--card2);color:var(--ink);font-size:14px;border:1px solid var(--line)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}.btn.lt{background:var(--card);color:var(--ink)}.btn.red{background:rgba(229,72,77,.12);color:var(--badT);border-color:transparent}
 .btn.full{width:100%}
-.h{font-size:12px;font-weight:700;color:var(--mut);margin:12px 4px 6px;display:flex;justify-content:space-between}
-.list{background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:8px}
-.it{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-bottom:1px solid var(--line)}
+.h{font-size:12px;font-weight:700;color:var(--mut);margin:10px 4px 6px;display:flex;justify-content:space-between}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.it{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-bottom:1px solid var(--line)}
 .it:last-child{border-bottom:0}
 .it .a{display:flex;align-items:center;gap:8px}
-.it .a b{flex:1;min-width:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.it .a em{font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.it .b{font-size:12px;color:var(--mut);margin:2px 0 0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dot{width:8px;height:8px;border-radius:50%;flex:none}
-.bar{height:3px;background:#ebeced;border-radius:3px;margin:6px 0 0 16px;overflow:hidden}
-.bar i{display:block;height:100%}
+.it .a b{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .a em{font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap}
+.it .b{font-size:11.5px;color:var(--mut);margin:1px 0 0 15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:3px;background:var(--line);border-radius:3px;margin:5px 0 0 15px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
 .empty{text-align:center;color:var(--mut);padding:30px 16px}
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom) + 14px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:7px 0 8px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button svg{width:20px;height:20px}
+.tabs button.on{color:var(--acc2);font-weight:700}
+.segT{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.segT button{border:0;background:none;padding:7px 16px;border-radius:8px;font-size:13.5px;color:var(--mut)}
+.segT button.on{background:var(--acc);color:#fff;font-weight:700}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom) + 14px)}
+@media (min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:16px}}
 .sheet h3{margin:0 0 8px;font-size:18px}
 label.f{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 3px}
-input.i,select.i,textarea.i{width:100%;min-height:42px;border:1px solid #cfd2d6;border-radius:10px;padding:8px 10px;background:#fff;font-size:16px}
+input.i,select.i,textarea.i{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--inp);color:var(--ink);font-size:16px}
 textarea.i{min-height:110px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{border:1px solid #cfd2d6;background:#fff;border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
-.seg button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.seg button{border:1px solid var(--line);background:var(--inp);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
 .chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--acc);flex:none}
 .sub{margin:0 0 4px 30px}
 .sub .chk{padding:4px 0;border:0;font-size:14px}
 .acts{display:flex;gap:8px;margin-top:14px}.acts .btn{flex:1}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 118px);background:var(--dark);color:#fff;padding:9px 14px;border-radius:10px;z-index:40;font-size:14px;max-width:90vw}
-.vl{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;width:100%;background:#fff;text-align:left}
-.vl.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.vl .ic{width:34px;height:34px;border-radius:8px;background:#ebeced;display:grid;place-items:center;flex:none}
-.vl .ic svg{width:22px;height:22px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 76px);background:#16181b;color:#fff;padding:9px 14px;border-radius:10px;z-index:40;font-size:14px;max-width:90vw}
 .muted{color:var(--mut);font-size:13px}
-.brand{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
 .lec{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .lec:last-child{border:0}
-.lec button{border:0;background:none;color:var(--bad);min-width:40px;min-height:30px}
+.lec button{border:0;background:none;color:var(--badT);min-width:40px;min-height:30px}
 .cat{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px}
-.cat button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:8px 10px}
+.cat button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--inp);padding:8px 10px}
 .cat button small{display:block;color:var(--mut);font-size:12px}
-.chip{display:inline-flex;gap:6px;align-items:center;background:#fdf0e9;color:#9a3412;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px;width:100%}
-.chip button{margin-left:auto;border:0;background:none;color:#9a3412;font-weight:700;min-height:28px}
+.chip{display:flex;gap:6px;align-items:center;background:var(--nxBg);color:var(--warnT);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px;width:100%}
+.chip b{color:var(--ink)}
+.chip button{margin-left:auto;border:0;background:none;color:var(--acc2);font-weight:700;min-height:28px}
 .ficha{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.5}
 .ficha b{color:var(--ink);font-weight:600}
-.gar{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--card);border-radius:12px;padding:12px;margin-bottom:8px}
-.gar .ic{width:44px;height:44px;border-radius:10px;background:var(--dark);color:#fff;display:grid;place-items:center;flex:none}
-.gar .ic svg{width:26px;height:26px}
-.gar .tx{flex:1;min-width:0}
-.gar .nm{display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px}
-.gar .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.placa{font-size:11px;font-weight:800;letter-spacing:.04em;border:1.5px solid var(--ink);border-radius:5px;padding:1px 5px;white-space:nowrap;flex:none}
-.gar .ds{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gar .px{font-size:13px;margin-top:4px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
-.gar .px span:last-child{overflow:hidden;text-overflow:ellipsis}
-.gar .lec{font-size:13px;font-weight:700;text-align:right;flex:none;border:0;padding:0;display:block}
-.gar .lec small{display:block;font-weight:500;color:var(--mut);font-size:11px}
-.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:2px dashed #c9ccd0;background:none;border-radius:12px;padding:12px;font-weight:700;color:var(--acc);margin-bottom:10px;font-size:15px}
-.splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--dark);transition:opacity .55s ease}
+.ports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ports div{position:relative;aspect-ratio:16/10;border-radius:10px;background:#222 center/cover;border:2px solid transparent}
+.ports div.on{border-color:var(--acc)}
+.ports button{position:absolute;inset:0;border:0;background:none}
+.ports .x{position:absolute;top:3px;right:3px;inset:auto;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:12px;top:4px;right:4px}
+/* tablet y pantallas anchas: garaje y vehículo lado a lado */
+@media (min-width:900px){
+  #main.ancho{max-width:none;display:grid;grid-template-columns:380px minmax(0,1fr);height:100vh;overflow:hidden}
+  #main.ancho .colG{border-right:1px solid var(--line);overflow:auto;height:100vh}
+  #main.ancho .colV{overflow:auto;height:100vh}
+  #main.ancho .colV .pad{padding:4px 22px 30px}
+  #main.ancho .tabs{display:none}
+  #main.ancho .row2{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;margin-bottom:6px}
+  #main.ancho .gbig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  #main.ancho .side{display:flex;flex-direction:column;gap:10px}
+  #main.ancho .side .minis,#main.ancho .side .anot{margin:0}
+  #main.ancho .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+  #main.ancho .vtop{padding-top:calc(env(safe-area-inset-top) + 16px)}
+}
+.splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#16181b;transition:opacity .55s ease}
 .splash.out{opacity:0;pointer-events:none}
 .splash svg{width:132px;height:132px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
 .stitle{color:#fff;font-size:26px;font-weight:700}
@@ -106,21 +163,13 @@ textarea.i{min-height:110px}
   <div class="stitle">Desarrollo GF</div>
   <div class="ssub">Servicios</div>
 </div>
-<div class="top">
-  <button class="ib" id="backBtn" aria-label="Volver al garaje" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-  <button class="veh" id="vehBtn" aria-label="Cambiar de vehículo"><b id="vehNom">Servicios</b><span id="vehSub">Toca para elegir vehículo</span></button>
-  <button class="ib" id="cfgBtn" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-</div>
 <main id="main"></main>
-<button class="fab" id="fab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Servicio</button>
-<nav class="tabs" id="tabs">
-  <button data-tab="estado" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 18 0"/><path d="M12 12l4-4"/><path d="M3 16h18"/></svg>Estado</button>
-  <button data-tab="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Historial</button>
-  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Plan</button>
-</nav>
 <div id="modal"></div>
 <input type="file" id="fileIn" accept="application/json,.json" hidden>
 <script src="marcas.js"></script>
+<script src="siluetas.js"></script>
+<script src="gauge.js"></script>
+<input type="file" id="fotoIn" accept="image/*" hidden>
 <script>
 {
 /* ================= Utilidades ================= */
@@ -143,14 +192,14 @@ const plugin = n => { try { return (window.Capacitor && window.Capacitor.Plugins
 function toast(t) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2600); }
 
 /* ================= Tipos ================= */
-const TIPOS = { moto: 'Moto', cuatri: 'Cuatrimoto', carro: 'Carro', pickup: 'Pickup', camion: 'Camión', tractor: 'Tractor' };
+const TIPOS = { carro: 'Carro', camioneta: 'Camioneta', pickup: 'Pickup', camion: 'Camión', moto: 'Moto', cuatri: 'Cuatrimoto', tractor: 'Tractor' };
 const COMB = { gasolina: 'Gasolina', diesel: 'Diésel' };
 const TRANS_MOTO = { cadena: 'Cadena', cvt: 'Automática (CVT)' };
 const TRANS_AUTO = { manual: 'Manual', auto: 'Automática' };
 const TRANS_TRAC = { manual: 'Mecánica', semi: 'Semiautomática', auto: 'Powershift / CVT' };
 const TRAC = { '4x2': '4x2', '4x4': '4x4' };
 const DIST = { banda: 'Banda', cadena: 'Cadena', engranes: 'Engranes' };
-const DIA = { moto: 30, cuatri: 10, carro: 60, pickup: 60, camion: 120, tractor: 3 };
+const DIA = { moto: 30, cuatri: 10, carro: 60, camioneta: 60, pickup: 60, camion: 120, tractor: 3 };
 const esMoto = t => t === 'moto' || t === 'cuatri';
 const transDe = t => esMoto(t) ? TRANS_MOTO : t === 'tractor' ? TRANS_TRAC : TRANS_AUTO;
 // todo se guarda en km; si el vehículo usa millas solo se convierte al mostrar y al escribir
@@ -252,7 +301,8 @@ const catPor = id => CAT.find(c => c.id === id);
 const MARCAS = window.MARCAS || {};
 const nomMarca = k => k.replace(' (tractor)', '');
 const LINEAS = [];
-Object.entries(MARCAS).forEach(([mk, g]) => Object.entries(g).forEach(([t, s]) => s.split(',').map(x => x.trim()).filter(Boolean).forEach(l => LINEAS.push({ marca: nomMarca(mk), linea: l, t }))));
+const SUVS = new Set(('RDX,MDX,Q2,Q3,Q5,Q7,Q8,e-tron,X1,X2,X3,X4,X5,X6,X7,iX,Song Plus,Song Pro,Atto 3,Tang,Yuan Plus,CS15,CS35,CS55,CS75,UNI-T,UNI-K,Tiggo 2,Tiggo 3,Tiggo 4,Tiggo 7,Tiggo 8,Captiva,Equinox,Tracker,Trax,Blazer,Trailblazer,Tahoe,Suburban,Groove,Spin,Pacifica,Town & Country,Terios,Feroza,Rocky,Durango,Journey,Nitro,Caravan,Glory 330,Glory 500,Glory 560,Glory 580,Pulse,EcoSport,Escape,Edge,Explorer,Expedition,Bronco,Bronco Sport,Territory,View,Gratour,Coolray,Azkarra,Okavango,GX3,Terrain,Acadia,Yukon,Envoy,Jimmy,Haval H2,Haval H6,Haval Jolion,Haval Dargo,HR-V,CR-V,WR-V,BR-V,Pilot,Odyssey,Element,Passport,Venue,Creta,Kona,Tucson,Santa Fe,Palisade,Galloper,Terracan,H-1,Staria,Trooper,Rodeo,Amigo,MU-X,Vehicross,JS2,JS3,JS4,JS6,JS8,S2,S3,S4,Wrangler,Cherokee,Grand Cherokee,Compass,Patriot,Liberty,Renegade,Commander,CJ-5,CJ-7,Wagoneer,Soul,Stonic,Seltos,Sonet,Sportage,Sorento,Carnival,Sedona,Mohave,Niro,Defender,Discovery,Discovery Sport,Freelander,Range Rover,Range Rover Sport,Range Rover Evoque,Range Rover Velar,UX,NX,RX,GX,LX,XUV300,XUV500,Scorpio,CX-3,CX-30,CX-5,CX-50,CX-7,CX-9,CX-90,Tribute,MPV,Clase G,Clase ML,GLA,GLB,GLC,GLE,GLK,GLS,Clase GLA,Vito,Clase V,ZS,ZS EV,HS,RX5,RX8,Marvel R,ASX,Outlander,Eclipse Cross,Montero,Montero Sport,Pajero,Nativa,Xpander,Space Wagon,Kicks,Juke,Qashqai,X-Trail,Rogue,Murano,Pathfinder,Patrol,Xterra,Armada,Terrano,Urvan,NV350,Mokka,Zafira,2008,3008,5008,Rifter,Cayenne,Macan,Captur,Duster,Koleos,Kangoo,Arona,Ateca,Tarraco,Outback,Forester,XV,Crosstrek,Tribeca,Vitara,Grand Vitara,Jimny,Samurai,S-Cross,Ertiga,XL7,APV,Fronx,Corolla Cross,Rush,Raize,RAV4,Fortuner,4Runner,Land Cruiser,Land Cruiser Prado,FJ Cruiser,Sequoia,Highlander,Sienna,Hiace,Avanza,Innova,C-HR,Tiguan,Taos,T-Cross,Nivus,Touareg,Teramont,Atlas,Sharan,Transporter,Kombi,CrossFox,XC40,XC60,XC90').split(','));
+Object.entries(MARCAS).forEach(([mk, g]) => Object.entries(g).forEach(([t, s]) => s.split(',').map(x => x.trim()).filter(Boolean).forEach(l => LINEAS.push({ marca: nomMarca(mk), linea: l, t: t === 'carro' && SUVS.has(l) ? 'camioneta' : t }))));
 const NOMBRES_MARCA = [...new Set(Object.keys(MARCAS).map(nomMarca))].sort();
 const sinAcento = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function marcaLineaDe(c) {
@@ -381,7 +431,7 @@ function plantilla(f) {
 }
 
 /* ================= Datos ================= */
-const CFG0 = { hora: 8, avisoKm: 500, avisoH: 10, avisoDias: 7 };
+const CFG0 = { hora: 8, avisoKm: 500, avisoH: 10, avisoDias: 7, tema: 'oscuro', portadaModo: 'abrir', portadaFija: 0, portadaCont: 0, portadasExtra: [] };
 let D = { v: 2, vehiculos: [], actual: null, cfg: Object.assign({}, CFG0) };
 let tab = 'estado', vista = 'garaje';
 const CLAVE = 'servicios-datos';
@@ -502,76 +552,144 @@ async function programarAvisos() {
 
 /* ================= Vistas ================= */
 const descVeh = v => [TIPOS[v.tipo], v.tipo !== 'tractor' && !esMoto(v.tipo) ? COMB[v.combustible] : '', v.traccion === '4x4' && !esMoto(v.tipo) ? '4x4' : '', transDe(v.tipo)[v.trans]].filter(Boolean).join(' · ');
-function render() {
-  const v = veh();
-  const enGaraje = vista === 'garaje' || !v;
-  $('#backBtn').style.display = enGaraje ? 'none' : 'grid';
-  $('#vehNom').textContent = enGaraje ? 'Mi garaje' : v.nombre;
-  $('#vehSub').textContent = enGaraje ? (D.vehiculos.length ? D.vehiculos.length + (D.vehiculos.length === 1 ? ' vehículo' : ' vehículos') + ' · Desarrollo GF' : 'Desarrollo GF') : [v.placa, descVeh(v)].filter(Boolean).join(' · ');
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  $('#fab').style.display = !enGaraje && tab !== 'plan' ? 'flex' : 'none';
-  $('#tabs').style.display = enGaraje ? 'none' : 'grid';
-  if (enGaraje) { $('#main').innerHTML = vistaGaraje(); return; }
-  $('#main').innerHTML = tab === 'estado' ? vistaEstado(v) : tab === 'historial' ? vistaHistorial(v) : vistaPlan(v);
+const HEX = { ok: '#3fbf73', warn: '#e0a33a', bad: '#e5484d', none: '#8f959e' };
+const SVG = {
+  lupa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  luna: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  sol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  eng: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  mas: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+};
+const TAB_ICON = {
+  estado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15a9 9 0 1 1 18 0"/><path d="M12 15l4-5"/></svg>',
+  historial: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>'
+};
+const tema = () => D.cfg.tema === 'claro' ? 'claro' : 'oscuro';
+const ancho = () => window.innerWidth >= 900;
+let buscando = false, qGar = '', portadaHoy = null;
+const gSel = {};
+
+/* portadas: dos de fábrica más las que agregues */
+const PORT_FAB = ['portada_jetta.jpg', 'portada_xterra.jpg'];
+const portadas = () => PORT_FAB.concat(D.cfg.portadasExtra || []);
+function elegirPortada() {
+  const L = portadas(), n = L.length, c = D.cfg;
+  let i;
+  if (c.portadaModo === 'fija') i = Math.min(c.portadaFija || 0, n - 1);
+  else if (c.portadaModo === 'semana') { const d = new Date(); i = Math.floor((d - new Date(2024, 0, 1)) / (7 * 86400000)) % n; }
+  else { i = (c.portadaCont || 0) % n; c.portadaCont = ((c.portadaCont || 0) + 1) % 1000; }
+  portadaHoy = L[i];
+}
+
+function estadosDe(v) { return v.planes.filter(p => p.activo).map(p => ({ p, e: estadoPlan(v, p) })).sort((a, b) => a.e.orden - b.e.orden); }
+function tarjeta(v) {
+  const u = ultimaLectura(v), act = estadosDe(v);
+  const prox = act.find(x => !x.e.sin), venc = act.filter(x => x.e.nivel === 'bad').length;
+  let st;
+  if (prox) st = '<span class="dot" style="background:' + HEX[prox.e.nivel] + '"></span><span class="c-' + prox.e.nivel + '">' +
+    (venc > 1 ? venc + ' servicios vencidos' : prox.e.nivel === 'ok' ? 'Al día · ' + esc(prox.p.nombre) + ' ~' + fCorta(prox.e.fecha) : esc(prox.p.nombre) + ' · ' + (prox.e.diasEst > 0 ? '~' + fCorta(prox.e.fecha) : 'ya toca')) + '</span>';
+  else st = '<span class="dot" style="background:' + HEX.none + '"></span><span class="c-none">Anota los últimos servicios</span>';
+  const sel = ancho() && v.id === D.actual;
+  return '<button class="cv' + (sel ? ' sel' : '') + '" data-act="abrirVeh" data-id="' + esc(v.id) + '"><span class="sl">' + silueta(v.tipo, { tema: tema(), chica: true }) + '</span><span class="tx"><span class="nm"><span>' + esc(v.nombre) + '</span>' + (v.placa ? '<span class="pl">' + esc(v.placa) + '</span>' : '') + '</span>' +
+    '<span class="ds">' + esc([[v.marca, v.linea].filter(Boolean).join(' '), v.anio].filter(Boolean).join(' ') || descVeh(v)) + (v.traccion === '4x4' && !esMoto(v.tipo) ? ' · 4x4' : '') + '</span><span class="st">' + st + '</span></span>' +
+    '<span class="kmv">' + (u ? fV(u.km, v) + '<small>' + uni(v) + '</small>' : '<small>sin lectura</small>') + '</span></button>';
+}
+function listaGaraje() {
+  const pal = sinAcento(qGar.trim()).split(/\s+/).filter(Boolean);
+  const L = D.vehiculos.filter(v => !pal.length || pal.every(w => sinAcento([v.nombre, v.placa, v.marca, v.linea, v.anio, TIPOS[v.tipo]].join(' ')).includes(w)));
+  let h = L.map(tarjeta).join('');
+  if (buscando) h += '<div class="brand">' + (L.length ? L.length + ' de ' + D.vehiculos.length + ' vehículos' : 'Ningún vehículo coincide') + '</div>';
+  else h += '<div class="brand">Desarrollo GF</div>';
+  return h;
 }
 function vistaGaraje() {
-  let h = '<button class="add" data-act="nuevoVeh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar vehículo</button>';
-  if (!D.vehiculos.length) return h + vistaInicio();
-  D.vehiculos.forEach(v => {
-    const u = ultimaLectura(v);
-    const act = v.planes.filter(p => p.activo).map(p => ({ p, e: estadoPlan(v, p) })).sort((a, b) => a.e.orden - b.e.orden);
-    const prox = act.find(x => !x.e.sin), venc = act.filter(x => x.e.nivel === 'bad').length;
-    let linea;
-    if (prox) linea = '<span class="dot" style="background:' + COLOR[prox.e.nivel] + '"></span><span>' + (venc > 1 ? venc + ' servicios vencidos' : esc(prox.p.nombre) + ' · ' + (prox.e.diasEst > 0 ? '~' + fCorta(prox.e.fecha) : 'ya toca')) + '</span>';
-    else linea = '<span class="dot" style="background:' + COLOR.none + '"></span><span class="muted">Anota los últimos servicios</span>';
-    h += '<button class="gar" data-act="abrirVeh" data-id="' + esc(v.id) + '"><span class="ic">' + iconDe(v.tipo) + '</span><span class="tx"><span class="nm"><span>' + esc(v.nombre) + '</span>' + (v.placa ? '<span class="placa">' + esc(v.placa) + '</span>' : '') + '</span>' +
-      '<span class="ds" style="display:block">' + esc([[v.marca, v.linea].filter(Boolean).join(' '), v.anio].filter(Boolean).join(' ') || descVeh(v)) + '</span><span class="px">' + linea + '</span></span>' +
-      '<span class="lec">' + (u ? fV(u.km, v) + '<small>' + uni(v) + '</small>' : '<small>sin lectura</small>') + '</span></button>';
-  });
-  return h + '<div class="brand">Desarrollo GF</div>';
+  const n = D.vehiculos.length;
+  let h = '<div class="hero" style="background-image:url(\'' + esc(portadaHoy) + '\')"><div class="icons">' +
+    (n ? '<button class="ib' + (buscando ? ' on' : '') + '" data-act="buscar" aria-label="Buscar">' + SVG.lupa + '</button>' : '') +
+    '<button class="ib" data-act="tema" aria-label="' + (tema() === 'oscuro' ? 'Modo claro' : 'Modo oscuro') + '">' + (tema() === 'oscuro' ? SVG.sol : SVG.luna) + '</button>' +
+    '<button class="ib" data-act="ajustes" aria-label="Ajustes">' + SVG.eng + '</button></div>' +
+    '<div class="t"><h1>Mi garaje</h1><p>' + (n ? n + (n === 1 ? ' vehículo' : ' vehículos') + ' · ' : '') + 'Desarrollo GF</p></div></div><div class="pad" style="padding-bottom:24px">';
+  if (buscando) h += '<div class="srch">' + '<span style="width:18px;display:grid">' + SVG.lupa + '</span><input id="qGar" placeholder="Nombre, placa, marca o línea" value="' + esc(qGar) + '" autocomplete="off"><button data-act="cerrarBusca" aria-label="Cerrar búsqueda">✕</button></div>';
+  else h += '<button class="add" data-act="nuevoVeh">' + SVG.mas + 'Agregar vehículo</button>';
+  if (!n) return h + vistaInicio() + '</div>';
+  return h + '<div id="garList">' + listaGaraje() + '</div></div>';
 }
 function vistaInicio() {
-  return '<div class="card" style="margin-top:14px"><h2 style="margin:0 0 4px;font-size:20px">Bienvenido</h2><p class="muted" style="margin:0 0 12px">Toca Agregar vehículo para registrar tus carros, motos, camiones y tractores, con el nombre que tú quieras y su placa. Elige el modelo del catálogo o llena la ficha, y la app arma el plan de mantenimiento, calcula cuándo toca cada servicio con tus lecturas y te avisa.</p>' +
-    '</div><div class="brand">Desarrollo GF</div>';
+  return '<div class="card" style="margin-top:6px"><h2 style="margin:0 0 4px;font-size:19px">Bienvenido</h2><p class="muted" style="margin:0">Toca Agregar vehículo para registrar tus carros, camionetas, pickups, motos, camiones y tractores, con el nombre que tú quieras y su placa. La app arma el plan de mantenimiento, calcula cuándo toca cada servicio con tus lecturas y te avisa.</p></div><div class="brand">Desarrollo GF</div>';
+}
+function barraVeh(v) {
+  return '<div class="vtop">' + (ancho() ? '' : '<button class="ib" data-act="garaje" aria-label="Volver al garaje">' + SVG.back + '</button>') + '<span class="sp"></span>' +
+    (ancho() ? '<div class="segT">' + ['estado', 'historial', 'plan'].map(t => '<button data-tab="' + t + '" class="' + (tab === t ? 'on' : '') + '">' + { estado: 'Estado', historial: 'Historial', plan: 'Plan' }[t] + '</button>').join('') + '</div>'
+      : '<button class="ib" data-act="tema" aria-label="Cambiar tema">' + (tema() === 'oscuro' ? SVG.sol : SVG.luna) + '</button><button class="ib" data-act="ajustes" aria-label="Ajustes">' + SVG.eng + '</button>') + '</div>';
+}
+function tituloVeh(v) {
+  return '<div class="vt"><h1>' + esc(v.nombre) + (v.placa ? ' <span class="pl" style="font-size:10.5px">' + esc(v.placa) + '</span>' : '') + '</h1><p>' + esc([[v.marca, v.linea, v.anio].filter(Boolean).join(' '), descVeh(v)].filter(Boolean).join(' · ')) + '</p></div>';
+}
+// datos del velocímetro para un mantenimiento
+function datosGauge(v, x, grande) {
+  const U = uni(v), t = tema();
+  if (!x || x.e.sin) return gauge({ frac: 0, faltaTxt: '—', sub: 'anota el último servicio', desde: '', hasta: '', tema: t, color: HEX.none });
+  const e = x.e, col = HEX[e.nivel];
+  if (e.kmTope != null) {
+    const f = e.kmFalta > 0;
+    return gauge({ frac: e.fracKm, color: col, tema: t, faltaTxt: (f ? '' : '+') + fV(Math.abs(e.kmFalta), v) + (grande ? ' ' + U : ''), sub: (grande ? '' : U + ' ') + (f ? 'faltan' : 'pasado') + (grande ? ' · ' + (e.diasEst > 0 ? '~' + fCorta(e.fecha) : 'ya toca') : ''), desde: fV(e.last.km, v), hasta: fV(e.kmTope, v) });
+  }
+  const f = e.diasFalta > 0;
+  return gauge({ frac: e.fracT, color: col, tema: t, faltaTxt: f ? String(e.diasFalta) : 'vencido', sub: f ? 'días faltan' : 'desde el ' + fCorta(e.fechaTope), desde: fCorta(e.last.f), hasta: fCorta(e.fechaTope) });
+}
+function lineaPlan(v, x) {
+  const e = x.e;
+  if (e.sin) return 'Toca abajo para anotar el último';
+  return (e.diasEst > 0 ? '~' + fCorta(e.fecha) : 'ya toca') + (e.kmTope ? ' · a ' + fU(e.kmTope, v) : '');
+}
+function itemPlan(v, x) {
+  const { p, e } = x, U = uni(v);
+  let der, lin2;
+  if (e.sin) { der = '<em class="c-none">anotar</em>'; lin2 = intervaloTxt(p, v); }
+  else {
+    der = '<em class="c-' + e.nivel + '">' + (e.kmFalta != null ? (e.kmFalta > 0 ? fV(e.kmFalta, v) + ' ' + U : '+' + fV(-e.kmFalta, v) + ' ' + U) : (e.diasFalta > 0 ? (e.diasFalta > 60 ? Math.round(e.diasFalta / 30) + ' meses' : e.diasFalta + ' días') : 'vencido')) + '</em>';
+    lin2 = (e.diasEst > 0 ? '~' + fCorta(e.fecha) : (e.diasFalta != null && e.diasFalta <= 0 ? 'venció el ' + fFecha(e.fechaTope) : 'toca ya')) + (e.kmTope ? ' · a ' + fU(e.kmTope, v) : '');
+  }
+  return '<button class="it" data-act="reg" data-plan="' + esc(p.id) + '"><div class="a"><span class="dot" style="background:' + HEX[e.nivel] + '"></span><b>' + esc(p.nombre) + '</b>' + der + '</div><div class="b">' + esc(lin2) + '</div>' +
+    (e.sin ? '' : '<div class="bar"><i style="width:' + Math.min(100, Math.max(3, Math.round(e.frac * 100))) + '%;background:' + HEX[e.nivel] + '"></i></div>') + '</button>';
 }
 function vistaEstado(v) {
   const u = ultimaLectura(v), r = ritmo(v), U = uni(v);
-  const act = v.planes.filter(p => p.activo).map(p => ({ p, e: estadoPlan(v, p) })).sort((a, b) => a.e.orden - b.e.orden);
-  const prox = act.find(x => !x.e.sin);
-  const hace = u ? diffDays(parseD(u.f), new Date()) : null;
-  let h = '<div class="hd"><div class="r"><div><div class="n">' + (u ? fV(u.km, v) : '—') + ' <small>' + U + '</small></div><div class="s">' +
-    (u ? (hace === 0 ? 'Anotado hoy' : 'Hace ' + hace + ' días') : 'Sin lecturas') + ' · ' + (Math.round(r.val * fac(v) * 10) / 10) + ' ' + U + '/día ' + (r.fuente === 'calc' ? 'calculado' : r.fuente === 'fijo' ? 'fijo' : 'estimado') + '</div></div>' +
-    '<button class="btn acc" data-act="km">' + (U === 'h' ? 'Anotar horas' : U === 'mi' ? 'Anotar millas' : 'Anotar km') + '</button></div>';
-  if (prox) {
-    const venc = prox.e.diasEst <= 0;
-    const otros = act.filter(x => x !== prox && !x.e.sin && (venc ? x.e.nivel === 'bad' || x.e.diasEst <= 0 : Math.abs(diffDays(x.e.fecha, prox.e.fecha)) <= 7)).map(x => x.p.nombre);
-    h += '<div class="nx">Próximo: <b>' + esc(prox.p.nombre) + '</b><br>' + (venc ? 'Ya toca' : '~' + fFecha(prox.e.fecha) + ' (' + prox.e.diasEst + ' días)') + (prox.e.kmTope ? ' · a ' + fU(prox.e.kmTope, v) : '') +
-      (otros.length ? '<br><span style="color:#b9bdc4">' + (venc ? 'También vencidos: ' : 'Junto con: ') + esc(otros.join(', ')) + '</span>' : '') + '</div>';
-  } else if (act.length) h += '<div class="nx">Toca cada mantenimiento y anota cuándo se hizo por última vez para calcular el próximo.</div>';
-  h += '</div><div class="h"><span>Mantenimientos</span><span>' + act.length + '</span></div><div class="list">';
-  act.forEach(({ p, e }) => {
-    let der = '', lin2 = '';
-    if (e.sin) { der = '<em style="color:var(--mut);font-weight:600">anotar</em>'; lin2 = intervaloTxt(p, v); }
-    else {
-      der = '<em style="color:' + COLOR[e.nivel] + '">' + (e.kmFalta != null ? (e.kmFalta > 0 ? fV(e.kmFalta, v) + ' ' + U : '+' + fV(-e.kmFalta, v) + ' ' + U) : (e.diasEst > 0 ? e.diasEst + ' d' : 'vencido')) + '</em>';
-      lin2 = (e.diasEst > 0 ? '~' + fCorta(e.fecha) : 'toca ya') + (e.kmTope ? ' · a ' + fU(e.kmTope, v) : '') + ' · último ' + fCorta(e.last.f);
-    }
-    h += '<button class="it" data-act="reg" data-plan="' + esc(p.id) + '"><div class="a"><span class="dot" style="background:' + COLOR[e.nivel] + '"></span><b>' + esc(p.nombre) + '</b>' + der + '</div><div class="b">' + esc(lin2) + '</div>' +
-      (e.sin ? '' : '<div class="bar"><i style="width:' + Math.min(100, Math.max(3, Math.round(e.frac * 100))) + '%;background:' + COLOR[e.nivel] + '"></i></div>') + '</button>';
-  });
-  return h + '</div>';
+  const act = estadosDe(v), con = act.filter(x => !x.e.sin);
+  const n = con.length; let i = gSel[v.id] || 0; if (i >= n) i = 0; gSel[v.id] = i;
+  const x = con[i];
+  const ult = v.servicios.reduce((m, s) => !m || s.f > m.f ? s : m, null);
+  const minis = '<div class="minis"><div>' + (U === 'h' ? 'Horómetro' : U === 'mi' ? 'Millaje' : 'Kilometraje') + '<b>' + (u ? fV(u.km, v) : '—') + '</b></div><div>Ritmo<b>' + (Math.round(r.val * fac(v) * 10) / 10) + ' ' + U + '/día</b></div><div>Último servicio<b>' + (ult ? fCorta(ult.f) : '—') + '</b></div></div>';
+  const botones = '<div class="anot"><button class="btn acc" data-act="km">' + (U === 'h' ? 'Anotar horas' : U === 'mi' ? 'Anotar millas' : 'Anotar km') + '</button><button class="btn" data-act="regNuevo">+ Servicio</button></div>';
+  const selector = n > 1 ? '<button data-act="gPrev" aria-label="Anterior">‹</button>' : '';
+  const selector2 = n > 1 ? '<button data-act="gNext" aria-label="Siguiente">›</button>' : '';
+  let h = '';
+  if (ancho()) {
+    h += tituloVeh(v) + '<div class="row2"><div class="gbig"><div class="sel2" style="margin:0 0 2px">' + selector + '<div style="text-align:center"><b>' + (x ? esc(x.p.nombre) : 'Sin registros') + '</b>' + (n ? (i + 1) + ' de ' + n : '') + '</div>' + selector2 + '</div>' + datosGauge(v, x, true) + '</div>' +
+      '<div class="side">' + (x ? '<div class="nxbox" style="' + (x.e.nivel === 'ok' ? 'background:var(--card);border-color:var(--line)' : '') + '"><small>Próximo servicio</small><h3>' + esc(con[0].p.nombre) + '</h3><p>' + esc(lineaPlan(v, con[0])) + '</p></div>' : '<div class="nxbox"><small>Para empezar</small><h3>Anota los últimos servicios</h3><p>Toca cada mantenimiento de la lista.</p></div>') +
+      minis + botones + '<div class="minis"><div>Vencidos<b class="c-bad">' + act.filter(y => y.e.nivel === 'bad').length + '</b></div><div>Pronto<b class="c-warn">' + act.filter(y => y.e.nivel === 'warn').length + '</b></div><div>Al día<b class="c-ok">' + act.filter(y => y.e.nivel === 'ok').length + '</b></div></div></div></div>';
+  } else {
+    h += '<div class="vh"><div class="izq"><h1>' + esc(v.nombre) + '</h1>' + (v.placa ? '<span class="pl">' + esc(v.placa) + '</span>' : '') + '<div class="ds2">' + esc([[v.marca, v.linea, v.anio].filter(Boolean).join(' '), descVeh(v)].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="sel2">' + selector + '<div><b>' + (x ? esc(x.p.nombre) : 'Sin registros') + '</b>' + (x ? esc(lineaPlan(v, x)) : 'Anota el último servicio') + '</div>' + selector2 + '</div></div><div class="gw">' + datosGauge(v, x, false) + '</div></div>' + minis + botones;
+  }
+  h += '<div class="h"><span>Mantenimientos</span><span>' + act.length + '</span></div>';
+  if (ancho()) { const m = Math.ceil(act.length / 2); h += '<div class="dos"><div class="list">' + act.slice(0, m).map(y => itemPlan(v, y)).join('') + '</div><div class="list">' + act.slice(m).map(y => itemPlan(v, y)).join('') + '</div></div>'; }
+  else h += '<div class="list">' + act.map(y => itemPlan(v, y)).join('') + '</div>';
+  return h;
 }
 function vistaHistorial(v) {
   const S = v.servicios.slice().sort((a, b) => a.f < b.f ? 1 : a.f > b.f ? -1 : (b.km || 0) - (a.km || 0));
   const total = S.reduce((t, s) => t + (s.costo || 0), 0);
-  let h = '<div class="hd"><div class="r"><div><div class="s">Servicios</div><div class="n">' + S.length + '</div></div><div style="text-align:right"><div class="s">Gastado</div><div class="n">Q' + fN(total) + '</div></div></div></div>';
+  let h = tituloVeh(v) + '<div class="minis"><div>Servicios<b>' + S.length + '</b></div><div>Gastado<b>Q' + fN(total) + '</b></div><div>Lecturas<b>' + v.lecturas.length + '</b></div></div>';
   h += '<div class="h"><span>Servicios</span></div>';
   if (!S.length) h += '<div class="empty">Todavía no hay servicios registrados.</div>';
   else {
     h += '<div class="list">';
     S.forEach(s => {
       const nombres = (s.planes || []).map(id => (v.planes.find(p => p.id === id) || { nombre: id }).nombre);
-      h += '<button class="it" data-act="verServ" data-id="' + esc(s.id) + '"><div class="a"><b style="margin-left:0">' + esc(nombres.join(' + ') || 'Servicio') + '</b><em>' + (s.costo ? 'Q' + fN(s.costo) : '') + '</em></div><div class="b" style="margin-left:0">' + fFecha(s.f) + (s.km != null ? ' · ' + fU(s.km, v) : '') + (s.taller ? ' · ' + esc(s.taller) : '') + '</div></button>';
+      h += '<button class="it" data-act="verServ" data-id="' + esc(s.id) + '"><div class="a"><b>' + esc(nombres.join(' + ') || 'Servicio') + '</b><em>' + (s.costo ? 'Q' + fN(s.costo) : '') + '</em></div><div class="b" style="margin-left:0">' + fFecha(s.f) + (s.km != null ? ' · ' + fU(s.km, v) : '') + (s.taller ? ' · ' + esc(s.taller) : '') + '</div></button>';
     });
     h += '</div>';
   }
@@ -595,8 +713,29 @@ function fichaTxt(v) {
   if (v.notas) filas.push(['Notas', v.notas]);
   return filas.map(f => '<b>' + esc(f[0]) + ':</b> ' + esc(f[1])).join('<br>');
 }
+function render() {
+  document.documentElement.dataset.tema = tema();
+  const v = veh(), M = $('#main'), wide = ancho() && !!v;
+  M.classList.toggle('ancho', wide);
+  const enGaraje = !wide && (vista === 'garaje' || !v);
+  if (enGaraje) { M.innerHTML = vistaGaraje(); conectarBusca(); return; }
+  const cuerpo = tab === 'estado' ? vistaEstado(v) : tab === 'historial' ? vistaHistorial(v) : vistaPlan(v);
+  const vehHtml = barraVeh(v) + '<div class="pad">' + cuerpo + '</div>' +
+    (wide ? '' : '<nav class="tabs">' + ['estado', 'historial', 'plan'].map(t => '<button data-tab="' + t + '" class="' + (tab === t ? 'on' : '') + '">' + TAB_ICON[t] + { estado: 'Estado', historial: 'Historial', plan: 'Plan' }[t] + '</button>').join('') + '</nav>');
+  if (wide) {
+    const sg = M.querySelector('.colG') ? M.querySelector('.colG').scrollTop : 0;
+    M.innerHTML = '<div class="colG">' + vistaGaraje() + '</div><div class="colV">' + vehHtml + '</div>';
+    M.querySelector('.colG').scrollTop = sg; conectarBusca();
+  } else M.innerHTML = vehHtml;
+}
+function conectarBusca() {
+  const q = $('#qGar'); if (!q) return;
+  q.addEventListener('input', () => { qGar = q.value; const g = $('#garList'); if (g) g.innerHTML = listaGaraje(); });
+}
+let tRes = null;
+window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => { if (!abierto()) render(); }, 150); });
 function vistaPlan(v) {
-  let h = '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="min-width:0"><b style="font-size:16px">' + esc(v.nombre) + '</b><div class="muted">' + esc(descVeh(v)) + '</div></div><button class="btn lt" data-act="editVeh">Editar</button></div><div class="ficha">' + fichaTxt(v) + '</div>' +
+  let h = tituloVeh(v) + '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="min-width:0"><b style="font-size:16px">' + esc(v.nombre) + '</b><div class="muted">' + esc(descVeh(v)) + '</div></div><button class="btn lt" data-act="editVeh">Editar</button></div><div class="ficha">' + fichaTxt(v) + '</div>' +
     (v.cat ? '<div class="muted" style="margin-top:6px;font-size:12px">Datos de referencia del catálogo. Confírmalos con el manual de tu unidad.</div>' : '') + '</div>';
   h += '<div class="h"><span>Plan de mantenimiento</span><span>toca para editar</span></div><div class="list">';
   v.planes.forEach(p => {
@@ -680,7 +819,7 @@ function aplicarCat(c, m) {
   F.cat = c.id; F.motor = m.id; F.tipo = c.t; F.combustible = m.c; F.esp = m.esp || null; F.x = m.x || [];
   F.dist = m.d || ''; F.dk = m.dk || ''; F.ac = m.ac || ''; F.bk = m.bk || null;
   if (c.tr) F.trans = c.tr; if (c.trac) F.traccion = c.trac; if (c.pala) F.pala = true;
-  const ml = marcaLineaDe(c); F.marca = ml.marca; F.linea = ml.linea.split(' / ')[0]; F.motorTxt = m.n;
+  const ml = marcaLineaDe(c); F.marca = ml.marca; F.linea = m.nom && m.nom.startsWith(ml.marca) ? m.nom.slice(ml.marca.length).trim() : ml.linea.split(' / ')[0]; F.motorTxt = m.n;
   const auto = m.nom || c.m.split(' / ')[0];
   if (!F.nombre || F.nombre === F.autoNombre) F.nombre = auto;
   F.autoNombre = auto;
@@ -799,6 +938,11 @@ function hojaAjustes() {
     '<div><label class="f" for="cD">Días de anticipación</label><input class="i" id="cD" inputmode="numeric" value="' + c.avisoDias + '"></div></div>' +
     '<div class="row"><div><label class="f" for="cK">Km de anticipación</label><input class="i" id="cK" inputmode="numeric" value="' + c.avisoKm + '"></div><div><label class="f" for="cHh">Horas de anticipación (tractores)</label><input class="i" id="cHh" inputmode="numeric" value="' + c.avisoH + '"></div></div>' +
     '<div class="acts"><button class="btn acc" data-act="guardarCfg">Guardar ajustes</button></div>' +
+    '<div class="h"><span>Apariencia</span></div><div class="seg">' + [['oscuro', 'Oscuro'], ['claro', 'Claro']].map(([k, t]) => '<button data-act="setTema" data-val="' + k + '" class="' + (tema() === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>' +
+    '<div class="h"><span>Portada del garaje</span></div><div class="seg">' + [['abrir', 'Alternar al abrir'], ['semana', 'Cada semana'], ['fija', 'Fija']].map(([k, t]) => '<button data-act="setModo" data-val="' + k + '" class="' + ((c.portadaModo || 'abrir') === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>' +
+    '<div class="ports" style="margin-top:8px">' + portadas().map((src, i) => '<div class="' + (c.portadaModo === 'fija' && (c.portadaFija || 0) === i ? 'on' : '') + '" style="background-image:url(\'' + esc(src) + '\')"><button data-act="fijarPortada" data-i="' + i + '" aria-label="Usar esta portada"></button>' + (i >= PORT_FAB.length ? '<button class="x" data-act="quitarPortada" data-i="' + i + '" aria-label="Quitar foto">✕</button>' : '') + '</div>').join('') + '</div>' +
+    '<div style="height:8px"></div><button class="btn full" data-act="agregarPortada">+ Agregar foto desde la galería</button>' +
+    '<p class="muted" style="margin:6px 0 0;font-size:12px">Toca una foto para dejarla fija.</p>' +
     '<div class="h"><span>Avisos</span></div><button class="btn lt full" data-act="probar">Enviar un aviso de prueba</button>' +
     '<div class="h"><span>Respaldo</span></div><div class="row"><button class="btn lt" data-act="exportar">Exportar respaldo</button><button class="btn lt" data-act="importar">Importar respaldo</button></div><div style="height:8px"></div><button class="btn lt full" data-act="csv">Exportar historial a Excel (CSV)</button>' +
     '<div class="acts"><button class="btn" data-act="cerrar">Cerrar</button></div><div class="brand">Servicios · Desarrollo GF</div>');
@@ -830,12 +974,24 @@ $('#fileIn').addEventListener('change', async e => {
 /* ================= Eventos ================= */
 document.addEventListener('click', async ev => {
   const el = ev.target.closest('[data-act],[data-tab]'); if (!el) return;
-  if (el.dataset.tab) { tab = el.dataset.tab; render(); window.scrollTo(0, 0); return; }
+  if (el.dataset.tab) { tab = el.dataset.tab; render(); window.scrollTo(0, 0); const cv = $('.colV'); if (cv) cv.scrollTop = 0; return; }
   const a = el.dataset.act, v = veh();
   switch (a) {
     case 'cerrarFondo': if (ev.target === el) cerrar(); break;
     case 'cerrar': cerrar(); break;
     case 'nuevoVeh': hojaVehiculo(false); break;
+    case 'garaje': vista = 'garaje'; render(); window.scrollTo(0, 0); break;
+    case 'ajustes': hojaAjustes(); break;
+    case 'tema': D.cfg.tema = tema() === 'oscuro' ? 'claro' : 'oscuro'; guardar(); render(); break;
+    case 'setTema': D.cfg.tema = el.dataset.val; guardar(); render(); hojaAjustes(); break;
+    case 'buscar': buscando = !buscando; if (!buscando) qGar = ''; render(); if (buscando) setTimeout(() => $('#qGar') && $('#qGar').focus(), 50); break;
+    case 'cerrarBusca': buscando = false; qGar = ''; render(); break;
+    case 'gPrev': case 'gNext': { const n = estadosDe(v).filter(x => !x.e.sin).length || 1; gSel[v.id] = ((gSel[v.id] || 0) + (a === 'gNext' ? 1 : n - 1)) % n; render(); break; }
+    case 'regNuevo': hojaRegistro(null); break;
+    case 'setModo': D.cfg.portadaModo = el.dataset.val; guardar(); hojaAjustes(); break;
+    case 'fijarPortada': D.cfg.portadaModo = 'fija'; D.cfg.portadaFija = +el.dataset.i; portadaHoy = portadas()[+el.dataset.i]; guardar(); render(); hojaAjustes(); break;
+    case 'quitarPortada': { const i = +el.dataset.i - PORT_FAB.length; D.cfg.portadasExtra.splice(i, 1); if ((D.cfg.portadaFija || 0) >= portadas().length) D.cfg.portadaFija = 0; guardar(); hojaAjustes(); break; }
+    case 'agregarPortada': $('#fotoIn').click(); break;
     case 'editVeh': hojaVehiculo(true); break;
     case 'seg': leerCampos(); F[el.dataset.campo] = el.dataset.val; pintarVeh(); break;
     case 'elegirCat': { leerCampos(); const c = catPor(el.dataset.id); aplicarCat(c, c.mot[0]); pintarVeh(); break; }
@@ -846,7 +1002,7 @@ document.addEventListener('click', async ev => {
     case 'guardarVeh': guardarVeh(); break;
     case 'borrarVeh': confirmar('Se borra ' + v.nombre + ' con todo su historial.', 'confBorrarVeh'); break;
     case 'confBorrarVeh': D.vehiculos = D.vehiculos.filter(x => x.id !== v.id); D.actual = D.vehiculos[0] ? D.vehiculos[0].id : null; vista = 'garaje'; guardar(); cerrar(); render(); break;
-    case 'abrirVeh': D.actual = el.dataset.id; vista = 'veh'; tab = 'estado'; guardar(); render(); window.scrollTo(0, 0); break;
+    case 'abrirVeh': D.actual = el.dataset.id; vista = 'veh'; tab = 'estado'; guardar(); render(); if (!ancho()) window.scrollTo(0, 0); else { const cv = $('.colV'); if (cv) cv.scrollTop = 0; } break;
     case 'elegirVeh': D.actual = el.dataset.id; guardar(); cerrar(); render(); break;
     case 'km': hojaKm(); break;
     case 'guardarKm': guardarKm(); break;
@@ -880,18 +1036,29 @@ document.addEventListener('click', async ev => {
   }
 });
 const alGaraje = () => { vista = 'garaje'; render(); window.scrollTo(0, 0); };
-$('#vehBtn').addEventListener('click', () => { if (vista !== 'garaje') alGaraje(); });
-$('#backBtn').addEventListener('click', alGaraje);
-$('#cfgBtn').addEventListener('click', hojaAjustes);
-$('#fab').addEventListener('click', () => hojaRegistro(null));
+// foto nueva para la portada: se reduce a 1344 px de ancho
+$('#fotoIn').addEventListener('change', e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const w = Math.min(1344, img.naturalWidth), hh = Math.round(img.naturalHeight * w / img.naturalWidth);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = hh; cv.getContext('2d').drawImage(img, 0, 0, w, hh);
+    URL.revokeObjectURL(url);
+    D.cfg.portadasExtra = (D.cfg.portadasExtra || []).concat(cv.toDataURL('image/jpeg', 0.8));
+    D.cfg.portadaModo = 'fija'; D.cfg.portadaFija = portadas().length - 1; portadaHoy = portadas()[D.cfg.portadaFija];
+    guardar(); render(); hojaAjustes(); toast('Foto agregada como portada');
+  };
+  img.onerror = () => toast('No se pudo abrir esa foto');
+  img.src = url;
+});
 
 const App = plugin('App');
-if (App) { try { App.addListener('backButton', () => { if (abierto()) cerrar(); else if (vista !== 'garaje' && tab !== 'estado') { tab = 'estado'; render(); } else if (vista !== 'garaje') alGaraje(); else App.exitApp(); }); } catch (e) {} }
+if (App) { try { App.addListener('backButton', () => { if (abierto()) cerrar(); else if (buscando) { buscando = false; qGar = ''; render(); } else if (tab !== 'estado' && (ancho() || vista !== 'garaje')) { tab = 'estado'; render(); } else if (vista !== 'garaje' && !ancho()) alGaraje(); else App.exitApp(); }); } catch (e) {} }
 const LN0 = plugin('LocalNotifications');
 if (LN0) { try { LN0.addListener('localNotificationActionPerformed', () => { cerrar(); vista = 'garaje'; render(); }); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !abierto()) render(); });
 
-cargar().then(() => { if (!D.actual && D.vehiculos[0]) D.actual = D.vehiculos[0].id; render(); programarAvisos(); });
+cargar().then(() => { if (!D.actual && D.vehiculos[0]) D.actual = D.vehiculos[0].id; elegirPortada(); guardar(); render(); programarAvisos(); });
 { const sp = $('#splash'); let ido = false; const fuera = () => { if (ido) return; ido = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 700); }; setTimeout(fuera, 4000); sp.addEventListener('click', fuera); }
 }
 </script>

@@ -6,11 +6,18 @@
 <meta name="theme-color" content="#16181b">
 <title>Servicios</title>
 <style>
+@font-face{font-family:'Chakra Petch';src:url(fonts/chakra-petch-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Chakra Petch';src:url(fonts/chakra-petch-latin-600-normal.woff2) format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:'Chakra Petch';src:url(fonts/chakra-petch-latin-700-normal.woff2) format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Orbitron';src:url(fonts/orbitron-latin-600-normal.woff2) format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:'Orbitron';src:url(fonts/orbitron-latin-700-normal.woff2) format('woff2');font-weight:700 900;font-display:swap}
 :root{--acc:#d9480f;--acc2:#e8642a;--ok:#3fbf73;--warn:#e0a33a;--bad:#e5484d}
 html[data-tema=oscuro]{--bg:#0e1013;--card:#181b20;--card2:#1d2026;--ink:#eef0f2;--mut:#8f959e;--line:#262a31;--inp:#14171b;--ib:rgba(255,255,255,.08);--okT:#8fd9ab;--warnT:#e8c17a;--badT:#f1999b;--nxBg:#2a2316;--nxBd:#4a3c1f;color-scheme:dark}
 html[data-tema=claro]{--bg:#f2f3f5;--card:#fff;--card2:#f7f8f9;--ink:#16181b;--mut:#5d636b;--line:#e3e5e8;--inp:#fff;--ib:rgba(0,0,0,.06);--okT:#1f7a4d;--warnT:#9a6411;--badT:#c53030;--nxBg:#fdf3e1;--nxBd:#f1dcb2;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Chakra Petch",system-ui,Roboto,sans-serif}
+.num,.kmv,.minis b,.hero h1,.it .a em,.stitle{font-family:Orbitron,"Chakra Petch",sans-serif;letter-spacing:.02em}
+.minis b{font-size:12.5px}.kmv{font-size:12.5px}.it .a em{font-size:11.5px}.hero h1{font-size:25px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 #main{max-width:720px;margin:0 auto;min-height:100vh}
@@ -52,6 +59,9 @@ html[data-tema=claro] .add{border-color:#c9cdd2}
 /* vehículo */
 .vtop{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 10px) 12px 4px}
 .vtop .sp{flex:1}
+.uni{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:40px;flex:none}
+.uni button{border:0;background:var(--card);color:var(--mut);padding:0 12px;font-weight:700;font-size:13px}
+.uni button.on{background:var(--acc);color:#fff}
 .vh{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px 12px;margin-bottom:8px}
 .vh .izq{flex:1;min-width:0}
 .vh h1{margin:0;font-size:19px;font-weight:800;line-height:1.15}
@@ -150,7 +160,7 @@ textarea.i{min-height:110px}
 .splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#16181b;transition:opacity .55s ease}
 .splash.out{opacity:0;pointer-events:none}
 .splash svg{width:132px;height:132px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
-.stitle{color:#fff;font-size:26px;font-weight:700}
+.stitle{color:#fff;font-size:24px;font-weight:700}
 .ssub{color:rgba(255,255,255,.72);font-size:13px;font-weight:600;margin-top:-10px}
 </style>
 </head>
@@ -616,7 +626,8 @@ function vistaInicio() {
   return '<div class="card" style="margin-top:6px"><h2 style="margin:0 0 4px;font-size:19px">Bienvenido</h2><p class="muted" style="margin:0">Toca Agregar vehículo para registrar tus carros, camionetas, pickups, motos, camiones y tractores, con el nombre que tú quieras y su placa. La app arma el plan de mantenimiento, calcula cuándo toca cada servicio con tus lecturas y te avisa.</p></div><div class="brand">Desarrollo GF</div>';
 }
 function barraVeh(v) {
-  return '<div class="vtop">' + (ancho() ? '' : '<button class="ib" data-act="garaje" aria-label="Volver al garaje">' + SVG.back + '</button>') + '<span class="sp"></span>' +
+  const uniBtn = v.tipo === 'tractor' ? '' : '<div class="uni" role="group" aria-label="Unidad del tablero"><button data-act="unidadVeh" data-val="km" class="' + (uni(v) === 'km' ? 'on' : '') + '">km</button><button data-act="unidadVeh" data-val="mi" class="' + (uni(v) === 'mi' ? 'on' : '') + '">mi</button></div>';
+  return '<div class="vtop">' + (ancho() ? '' : '<button class="ib" data-act="garaje" aria-label="Volver al garaje">' + SVG.back + '</button>') + '<span class="sp"></span>' + uniBtn +
     (ancho() ? '<div class="segT">' + ['estado', 'historial', 'plan'].map(t => '<button data-tab="' + t + '" class="' + (tab === t ? 'on' : '') + '">' + { estado: 'Estado', historial: 'Historial', plan: 'Plan' }[t] + '</button>').join('') + '</div>'
       : '<button class="ib" data-act="tema" aria-label="Cambiar tema">' + (tema() === 'oscuro' ? SVG.sol : SVG.luna) + '</button><button class="ib" data-act="ajustes" aria-label="Ajustes">' + SVG.eng + '</button>') + '</div>';
 }
@@ -980,6 +991,7 @@ document.addEventListener('click', async ev => {
     case 'cerrarBusca': buscando = false; qGar = ''; render(); break;
     case 'gPrev': case 'gNext': { const n = estadosDe(v).filter(x => !x.e.sin).length || 1; gSel[v.id] = ((gSel[v.id] || 0) + (a === 'gNext' ? 1 : n - 1)) % n; render(); break; }
     case 'regNuevo': hojaRegistro(null); break;
+    case 'unidadVeh': if (v && v.unidad !== el.dataset.val && !(el.dataset.val === 'km' && !v.unidad)) { v.unidad = el.dataset.val; guardar(); render(); toast(v.nombre + ': ahora en ' + (v.unidad === 'mi' ? 'millas' : 'kilómetros')); } break;
     case 'editVeh': hojaVehiculo(true); break;
     case 'seg': leerCampos(); F[el.dataset.campo] = el.dataset.val; pintarVeh(); break;
     case 'elegirCat': { leerCampos(); const c = catPor(el.dataset.id); aplicarCat(c, c.mot[0]); pintarVeh(); break; }

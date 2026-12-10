@@ -22,11 +22,11 @@
     const an = ang(f), tip = pt(an, R - 30), b1 = pt(an + 90, 5), b2 = pt(an - 90, 5);
     s += `<path d="M${b1[0].toFixed(1)} ${b1[1].toFixed(1)} L${tip[0].toFixed(1)} ${tip[1].toFixed(1)} L${b2[0].toFixed(1)} ${b2[1].toFixed(1)} Z" fill="#d9480f"/>
       <circle cx="${CX}" cy="${CY}" r="9" fill="${dark ? '#181b20' : '#fff'}" stroke="#d9480f" stroke-width="3"/>
-      <text x="${CX}" y="${CY + 36}" text-anchor="middle" font-size="25" font-weight="800" fill="${txt}" font-family="system-ui,Roboto,sans-serif">${o.faltaTxt}</text>
-      <text x="${CX}" y="${CY + 54}" text-anchor="middle" font-size="11.5" fill="${mut}" font-family="system-ui,Roboto,sans-serif">${o.sub || ''}</text>`;
+      <text x="${CX}" y="${CY + 36}" text-anchor="middle" font-size="22" font-weight="700" fill="${txt}" font-family="Orbitron,Chakra Petch,sans-serif">${o.faltaTxt}</text>
+      <text x="${CX}" y="${CY + 54}" text-anchor="middle" font-size="11.5" fill="${mut}" font-family="Chakra Petch,system-ui,sans-serif">${o.sub || ''}</text>`;
     const pa = pt(A0, R + 2), pb = pt(A1, R + 2);
-    s += `<text x="${pa[0] + 6}" y="${pa[1] + 15}" text-anchor="middle" font-size="10.5" fill="${mut}" font-family="system-ui,Roboto,sans-serif">${o.desde}</text>
-      <text x="${pb[0] - 6}" y="${pb[1] + 15}" text-anchor="middle" font-size="10.5" fill="${mut}" font-family="system-ui,Roboto,sans-serif">${o.hasta}</text>`;
+    s += `<text x="${pa[0] + 6}" y="${pa[1] + 15}" text-anchor="middle" font-size="10.5" fill="${mut}" font-family="Chakra Petch,system-ui,sans-serif">${o.desde}</text>
+      <text x="${pb[0] - 6}" y="${pb[1] + 15}" text-anchor="middle" font-size="10.5" fill="${mut}" font-family="Chakra Petch,system-ui,sans-serif">${o.hasta}</text>`;
     return s + '</svg>';
   };
 })();

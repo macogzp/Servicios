@@ -169,7 +169,6 @@ textarea.i{min-height:110px}
 <script src="marcas.js"></script>
 <script src="siluetas.js"></script>
 <script src="gauge.js"></script>
-<input type="file" id="fotoIn" accept="image/*" hidden>
 <script>
 {
 /* ================= Utilidades ================= */
@@ -431,7 +430,7 @@ function plantilla(f) {
 }
 
 /* ================= Datos ================= */
-const CFG0 = { hora: 8, avisoKm: 500, avisoH: 10, avisoDias: 7, tema: 'oscuro', portadaModo: 'abrir', portadaFija: 0, portadaCont: 0, portadasExtra: [] };
+const CFG0 = { hora: 8, avisoKm: 500, avisoH: 10, avisoDias: 7, tema: 'oscuro', portadaCont: 0 };
 let D = { v: 2, vehiculos: [], actual: null, cfg: Object.assign({}, CFG0) };
 let tab = 'estado', vista = 'garaje';
 const CLAVE = 'servicios-datos';
@@ -572,15 +571,12 @@ let buscando = false, qGar = '', portadaHoy = null;
 const gSel = {};
 
 /* portadas: dos de fábrica más las que agregues */
-const PORT_FAB = ['portada_jetta.jpg', 'portada_xterra.jpg'];
-const portadas = () => PORT_FAB.concat(D.cfg.portadasExtra || []);
+const PORT_FAB = ['portada_jetta.jpg', 'portada_xterra.jpg', 'portada_tacoma.jpg'];
+const portadas = () => PORT_FAB;
 function elegirPortada() {
-  const L = portadas(), n = L.length, c = D.cfg;
-  let i;
-  if (c.portadaModo === 'fija') i = Math.min(c.portadaFija || 0, n - 1);
-  else if (c.portadaModo === 'semana') { const d = new Date(); i = Math.floor((d - new Date(2024, 0, 1)) / (7 * 86400000)) % n; }
-  else { i = (c.portadaCont || 0) % n; c.portadaCont = ((c.portadaCont || 0) + 1) % 1000; }
-  portadaHoy = L[i];
+  // las tres portadas se van turnando cada vez que se abre la app
+  const n = PORT_FAB.length, c = D.cfg.portadaCont || 0;
+  portadaHoy = PORT_FAB[c % n]; D.cfg.portadaCont = (c + 1) % 999;
 }
 
 function estadosDe(v) { return v.planes.filter(p => p.activo).map(p => ({ p, e: estadoPlan(v, p) })).sort((a, b) => a.e.orden - b.e.orden); }
@@ -939,10 +935,6 @@ function hojaAjustes() {
     '<div class="row"><div><label class="f" for="cK">Km de anticipación</label><input class="i" id="cK" inputmode="numeric" value="' + c.avisoKm + '"></div><div><label class="f" for="cHh">Horas de anticipación (tractores)</label><input class="i" id="cHh" inputmode="numeric" value="' + c.avisoH + '"></div></div>' +
     '<div class="acts"><button class="btn acc" data-act="guardarCfg">Guardar ajustes</button></div>' +
     '<div class="h"><span>Apariencia</span></div><div class="seg">' + [['oscuro', 'Oscuro'], ['claro', 'Claro']].map(([k, t]) => '<button data-act="setTema" data-val="' + k + '" class="' + (tema() === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>' +
-    '<div class="h"><span>Portada del garaje</span></div><div class="seg">' + [['abrir', 'Alternar al abrir'], ['semana', 'Cada semana'], ['fija', 'Fija']].map(([k, t]) => '<button data-act="setModo" data-val="' + k + '" class="' + ((c.portadaModo || 'abrir') === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>' +
-    '<div class="ports" style="margin-top:8px">' + portadas().map((src, i) => '<div class="' + (c.portadaModo === 'fija' && (c.portadaFija || 0) === i ? 'on' : '') + '" style="background-image:url(\'' + esc(src) + '\')"><button data-act="fijarPortada" data-i="' + i + '" aria-label="Usar esta portada"></button>' + (i >= PORT_FAB.length ? '<button class="x" data-act="quitarPortada" data-i="' + i + '" aria-label="Quitar foto">✕</button>' : '') + '</div>').join('') + '</div>' +
-    '<div style="height:8px"></div><button class="btn full" data-act="agregarPortada">+ Agregar foto desde la galería</button>' +
-    '<p class="muted" style="margin:6px 0 0;font-size:12px">Toca una foto para dejarla fija.</p>' +
     '<div class="h"><span>Avisos</span></div><button class="btn lt full" data-act="probar">Enviar un aviso de prueba</button>' +
     '<div class="h"><span>Respaldo</span></div><div class="row"><button class="btn lt" data-act="exportar">Exportar respaldo</button><button class="btn lt" data-act="importar">Importar respaldo</button></div><div style="height:8px"></div><button class="btn lt full" data-act="csv">Exportar historial a Excel (CSV)</button>' +
     '<div class="acts"><button class="btn" data-act="cerrar">Cerrar</button></div><div class="brand">Servicios · Desarrollo GF</div>');
@@ -988,10 +980,6 @@ document.addEventListener('click', async ev => {
     case 'cerrarBusca': buscando = false; qGar = ''; render(); break;
     case 'gPrev': case 'gNext': { const n = estadosDe(v).filter(x => !x.e.sin).length || 1; gSel[v.id] = ((gSel[v.id] || 0) + (a === 'gNext' ? 1 : n - 1)) % n; render(); break; }
     case 'regNuevo': hojaRegistro(null); break;
-    case 'setModo': D.cfg.portadaModo = el.dataset.val; guardar(); hojaAjustes(); break;
-    case 'fijarPortada': D.cfg.portadaModo = 'fija'; D.cfg.portadaFija = +el.dataset.i; portadaHoy = portadas()[+el.dataset.i]; guardar(); render(); hojaAjustes(); break;
-    case 'quitarPortada': { const i = +el.dataset.i - PORT_FAB.length; D.cfg.portadasExtra.splice(i, 1); if ((D.cfg.portadaFija || 0) >= portadas().length) D.cfg.portadaFija = 0; guardar(); hojaAjustes(); break; }
-    case 'agregarPortada': $('#fotoIn').click(); break;
     case 'editVeh': hojaVehiculo(true); break;
     case 'seg': leerCampos(); F[el.dataset.campo] = el.dataset.val; pintarVeh(); break;
     case 'elegirCat': { leerCampos(); const c = catPor(el.dataset.id); aplicarCat(c, c.mot[0]); pintarVeh(); break; }
@@ -1036,21 +1024,6 @@ document.addEventListener('click', async ev => {
   }
 });
 const alGaraje = () => { vista = 'garaje'; render(); window.scrollTo(0, 0); };
-// foto nueva para la portada: se reduce a 1344 px de ancho
-$('#fotoIn').addEventListener('change', e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  const img = new Image(), url = URL.createObjectURL(f);
-  img.onload = () => {
-    const w = Math.min(1344, img.naturalWidth), hh = Math.round(img.naturalHeight * w / img.naturalWidth);
-    const cv = document.createElement('canvas'); cv.width = w; cv.height = hh; cv.getContext('2d').drawImage(img, 0, 0, w, hh);
-    URL.revokeObjectURL(url);
-    D.cfg.portadasExtra = (D.cfg.portadasExtra || []).concat(cv.toDataURL('image/jpeg', 0.8));
-    D.cfg.portadaModo = 'fija'; D.cfg.portadaFija = portadas().length - 1; portadaHoy = portadas()[D.cfg.portadaFija];
-    guardar(); render(); hojaAjustes(); toast('Foto agregada como portada');
-  };
-  img.onerror = () => toast('No se pudo abrir esa foto');
-  img.src = url;
-});
 
 const App = plugin('App');
 if (App) { try { App.addListener('backButton', () => { if (abierto()) cerrar(); else if (buscando) { buscando = false; qGar = ''; render(); } else if (tab !== 'estado' && (ancho() || vista !== 'garaje')) { tab = 'estado'; render(); } else if (vista !== 'garaje' && !ancho()) alGaraje(); else App.exitApp(); }); } catch (e) {} }
